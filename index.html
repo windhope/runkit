@@ -449,6 +449,8 @@ button { cursor: pointer; }
 .rm-txt { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .pick { flex: 0 0 auto; width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid var(--line); background: transparent; font-size: 20px; font-weight: 700; color: var(--quiet); display: grid; place-items: center; line-height: 1; padding: 0; }
 .pick[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-on); }
+.race-ctl { flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; width: 44px; }
+.ctl-lbl { font-size: 10.5px; line-height: 1; font-weight: 700; color: var(--quiet); letter-spacing: -.02em; white-space: nowrap; }
 .race-more { padding: 10px 14px 12px; border-top: 1px dashed var(--line); }
 .rm-date { font-size: 12.5px; color: var(--quiet); font-weight: 700; }
 .rm-hl { margin-top: 4px; font-size: 14px; }
@@ -1713,7 +1715,8 @@ button { cursor: pointer; }
     var on = isAlert(r.id);
     var lbl = esc(r.name) + ' 접수 시작 알림 ' + (on ? '끄기' : '켜기');
     if (compact) {
-      return '<button type="button" class="bell-btn bell-ico" data-alert="' + esc(r.id) + '" aria-pressed="' + on + '" aria-label="' + lbl + '" title="접수 시작 알림">' + BELL_SVG + '</button>';
+      return '<div class="race-ctl"><span class="ctl-lbl" aria-hidden="true">알림</span>'
+        + '<button type="button" class="bell-btn bell-ico" data-alert="' + esc(r.id) + '" aria-pressed="' + on + '" aria-label="' + lbl + '" title="접수 시작 알림">' + BELL_SVG + '</button></div>';
     }
     return '<button type="button" class="bell-btn" data-alert="' + esc(r.id) + '" aria-pressed="' + on + '" aria-label="' + lbl + '">'
       + BELL_SVG + '<span>' + (on ? '알림 켬' : '알림') + '</span></button>';
@@ -2165,7 +2168,8 @@ button { cursor: pointer; }
       + '<span class="race-m"><span class="rm-txt">' + esc(r.city) + ' · ' + esc(r.courses.join(' · ')) + '</span>' + pill(r.regStatus, 'pill-sm') + '</span></span>'
       + '</button>'
       + bellHTML(r, true)
-      + '<button type="button" class="pick" data-pick="' + esc(r.id) + '" aria-pressed="' + sel + '" aria-label="' + (sel ? '내 대회에서 빼기' : '내 대회에 추가') + '">' + (sel ? '✓' : '＋') + '</button>'
+      + '<div class="race-ctl"><span class="ctl-lbl" aria-hidden="true">내 대회</span>'
+      + '<button type="button" class="pick" data-pick="' + esc(r.id) + '" aria-pressed="' + sel + '" aria-label="' + (sel ? '내 대회에서 빼기' : '내 대회에 추가') + '">' + (sel ? '✓' : '＋') + '</button></div>'
       + '</div>'
       + '<div class="race-more"' + (open ? '' : ' hidden') + '>'
       + '<p class="rm-date">' + esc(cleanDate(r)) + ' ' + (r.confirmed ? '<span class="ok">확정 일정</span>' : '<span class="est">예상 일정</span>') + '</p>'
