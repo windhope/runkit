@@ -451,10 +451,13 @@
   ],
   "regStatus": "접수중",
   "regOpenDate": "2026-12-28",
-  "regNote": "12-28 하프 · 12-29 10K · 12-30 5K·단체 · 12-31 11:00 잔여 일반(마감 공지 확인)",
+  "regNote": "1차(12/28~30) 조기 마감 → 하프 200·10K 300 추가모집(5K 없음 · 입금 1/8 16:00까지)",
   "url": "https://sjmelon.kr",
   "highlight": "성주 · 하프 2,000명 · 하프·10K·5K",
-  "note": ""
+  "note": "",
+  "updatedAt": "2027-01-01",
+  "updateTag": "추가모집",
+  "updateNote": "하프 200·10K 300 · 입금 1/8 16:00"
  },
  {
   "id": "pohang-steel-2027",
@@ -2556,12 +2559,15 @@
   "courses": [
    "100K"
   ],
-  "regStatus": "접수예정",
-  "regNote": "2027-01-01 10:00 ~ 2027-02-28 17:00 접수 예정",
+  "regStatus": "접수중",
+  "regNote": "2027-01-01 00:00 ~ 02-28 12:59 (입금순 선착순 900명 · 5일 내 미입금 자동취소)",
   "regOpenDate": "2027-01-01",
   "url": "https://cndu.kr/",
   "highlight": "청남대 · 100K 울트라",
-  "note": ""
+  "note": "",
+  "updatedAt": "2027-01-01",
+  "updateTag": "접수중 전환",
+  "updateNote": "2027-01-01 오픈 · 입금순 900명"
  },
  {
   "id": "yangcheon-marathon-2027",
@@ -2921,13 +2927,16 @@
    "10K",
    "6K"
   ],
-  "regStatus": "접수예정",
-  "regNote": "2027-01-01 10:00 ~ 2027-04-30 17:00 접수 예정",
+  "regStatus": "접수중",
+  "regNote": "2027-01-01 ~ 04-30 접수",
   "regOpenDate": "2027-01-01",
   "url": "http://www.bsama.co.kr/",
   "highlight": "성지곡 학생문화회관 · 하프·10K·6K",
   "note": "",
-  "infoUrl": "https://www.everytrail.co.kr/marathon/baegyangsan-forest-run-2027"
+  "infoUrl": "https://www.everytrail.co.kr/marathon/baegyangsan-forest-run-2027",
+  "updatedAt": "2027-01-01",
+  "updateTag": "접수중 전환",
+  "updateNote": "2027-01-01 ~ 04-30"
  },
  {
   "id": "yeongdeok-beach-2027",
@@ -2942,13 +2951,16 @@
    "10K",
    "5K"
   ],
-  "regStatus": "접수예정",
-  "regNote": "2027-01-01 접수 재개 (~2027-03-25) · 2026-12-09 공식 공지",
+  "regStatus": "접수중",
+  "regNote": "2027-01-01 ~ 03-25 접수 (runmp.kr)",
   "regOpenDate": "2027-01-01",
   "url": "http://www.runmp.kr",
   "highlight": "고래불해수욕장 해안도로 · 하프·10K·5K",
   "note": "공식 홈페이지 공지: 2026-12-09부터 잠시 접수 중단, 2027-01-01부터 재개",
-  "infoUrl": "https://www.everytrail.co.kr/marathon/yeongdeok-haebyeon-marathon-2027"
+  "infoUrl": "https://www.everytrail.co.kr/marathon/yeongdeok-haebyeon-marathon-2027",
+  "updatedAt": "2027-01-01",
+  "updateTag": "접수중 전환",
+  "updateNote": "2027-01-01 ~ 03-25"
  },
  {
   "id": "coolvalley-trail-2027",
