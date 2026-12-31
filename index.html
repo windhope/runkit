@@ -2923,15 +2923,15 @@ button { cursor: pointer; }
     var windy = w >= 5;
     var g = { top: '', bottom: '', outer: '', acc: '', tip: '', cold: false };
     if (eff <= -10) {
-      g.top = '두꺼운 기모 긴팔 + 발열 이너';
-      g.bottom = '기모 방풍 롱타이츠';
-      g.outer = '방풍 자켓 + 경량 패딩조끼';
-      g.acc = '비니 · 넥워머/바라클라바 · 두꺼운 방풍장갑';
+      g.top = '기능성 베이스(반팔/긴팔) + 긴팔 미드레이어 (하프집업·맨투맨·후리스 등)';
+      g.bottom = '롱타이츠 + 겉바지(조거·트레이닝바지·윈드팬츠) (기모 타이츠면 1겹 대체)';
+      g.outer = '방풍 자켓 (바람막이) — 상의 3겹';
+      g.acc = '비니 · 넥워머/버프 · 방풍장갑';
       g.tip = '체감 ' + Math.round(eff) + '°C 강추위예요. 실내 트레드밀을 먼저 고려하고, 야외 러닝이면 목·귀·손 보온에 신경 쓰세요.';
       g.cold = true;
     } else if (eff <= -3) {
-      g.top = '기모 긴팔 티셔츠 (또는 얇은 이너 + 기능성 긴팔)';
-      g.bottom = '기모 롱타이츠';
+      g.top = '얇은 이너 + 기능성 긴팔 (기모 긴팔 있으면 1겹)';
+      g.bottom = '롱타이츠 (추위 타면 조거·트레이닝 겉바지 추가)';
       g.outer = '방풍 자켓 (윈드브레이커)';
       g.acc = '얇은 러닝장갑 · 귀마개/비니 · 버프';
       g.tip = '초반 1~2km는 서늘하고 몸이 풀리면 적당해져요. 뛰기 전 동적 스트레칭을 충분히 하세요.';
@@ -3133,8 +3133,8 @@ button { cursor: pointer; }
     if (fig) {
       var gcode = wr.gender === 'f' ? 'f' : 'm';
       var tier = '7_hot', tLbl = '초경량 싱글렛 · 쇼츠';
-      if (eff <= -10) { tier = '1_super'; tLbl = '한파 풀레이어 · 패딩조끼'; }
-      else if (eff <= -3) { tier = '2_freezing'; tLbl = '기모 긴팔 · 방풍자켓'; }
+      if (eff <= -10) { tier = '1_super'; tLbl = '강추위 · 상의 3겹 / 하의 2겹'; }
+      else if (eff <= -3) { tier = '2_freezing'; tLbl = '영하권 · 겹쳐입기 / 방풍자켓'; }
       else if (eff <= 4) { tier = '3_cold'; tLbl = '긴팔 · 경량 방풍자켓'; }
       else if (eff <= 10) { tier = '4_cool'; tLbl = '기능성 긴팔 · 하프타이츠'; }
       else if (eff <= 15) { tier = '5_mild'; tLbl = '반팔 · 쇼츠 · 러닝캡'; }

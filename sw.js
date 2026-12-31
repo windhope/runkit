@@ -7,7 +7,7 @@
  *
  * 정적 파일을 크게 바꿔 배포할 때는 CACHE 이름의 버전(v1 → v2)을 올려 주세요.
  */
-var CACHE = 'runkit-v1';
+var CACHE = 'runkit-v2';
 
 var SHELL = [
   './',
