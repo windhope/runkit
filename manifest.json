@@ -1,0 +1,20 @@
+{
+  "id": "./",
+  "name": "런킷 — 마라톤 캘린더 & 러닝 도구",
+  "short_name": "런킷",
+  "description": "날씨별 러닝 복장, 2027 마라톤 대회 일정(D-DAY), 페이스 계산기, 보스턴 마라톤 BQ 판독기, 인기 러닝화 비교",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0E0F11",
+  "theme_color": "#121417",
+  "categories": ["health", "fitness", "sports", "utilities"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

@@ -1,0 +1,3103 @@
+[
+ {
+  "id": "jeonma-newyear-2027",
+  "name": "전마협 새해 동계 마라톤",
+  "date": "2027-01-10",
+  "confirmed": true,
+  "dateLabel": "2027-01-10 (일)",
+  "region": "domestic",
+  "city": "충남 금산",
+  "courses": [
+   "하프",
+   "10K",
+   "5K"
+  ],
+  "regStatus": "마감",
+  "regNote": "2026-12-22 접수 종료",
+  "url": "https://www.mara1080.com/event/2c881231-b5dd-4ae8-a587-c02d539566af",
+  "highlight": "금산 인삼엑스포장 · 겨울 하프",
+  "note": ""
+ },
+ {
+  "id": "yeosu-2027",
+  "name": "2027 여수해양마라톤",
+  "date": "2027-01-10",
+  "confirmed": true,
+  "dateLabel": "2027-01-10 (일)",
+  "region": "domestic",
+  "city": "전남 여수",
+  "courses": [
+   "풀",
+   "하프",
+   "10K",
+   "5K"
+  ],
+  "regStatus": "마감",
+  "regNote": "2026-11-09~12-18 종목별 접수 종료",
+  "url": "http://ysmarathon.co.kr/",
+  "highlight": "새해 첫 풀코스 · 여수 진남경기장 출발",
+  "note": "",
+  "infoUrl": "https://www.everytrail.co.kr/marathon/yeosu-haeyang-marathon-2027"
+ },
+ {
+  "id": "hongkong-2027",
+  "name": "홍콩 마라톤",
+  "date": "2027-01-17",
+  "confirmed": true,
+  "dateLabel": "2027-01-17 (일)",
+  "region": "intl",
+  "city": "홍콩",
+  "courses": [
+   "풀",
+   "하프",
+   "10K"
+  ],
+  "regStatus": "마감",
+  "regNote": "2027-01-17 개최 (AIMS) · 2026년 접수 종료",
+  "url": "https://www.hkmarathon.com/",
+  "highlight": "침사추이→홍콩섬 · 하버뷰 코스",
+  "note": ""
+ },
+ {
+  "id": "polarbear-2027",
+  "name": "북극곰 마라톤",
+  "date": "2027-01-23",
+  "confirmed": true,
+  "dateLabel": "2027-01-23 (토)",
+  "region": "domestic",
+  "city": "서울 신정교",
+  "courses": [
+   "하프",
+   "10K",
+   "5K"
+  ],
+  "regStatus": "접수중",
+  "regNote": "2027-01-17 접수 마감",
+  "url": "https://polarbearrun.kr",
+  "highlight": "한겨울 신정교 아래 한강 러닝",
+  "note": ""
+ },
+ {
+  "id": "hwaseong-winter-2027",
+  "name": "화성 궁평항 동계훈련마라톤",
+  "date": "2027-01-30",
+  "confirmed": true,
+  "dateLabel": "2027-01-30 (토)",
+  "region": "domestic",
+  "city": "경기 화성",
+  "courses": [
+   "32K",
+   "하프",
+   "10K"
+  ],
+  "regStatus": "접수중",
+  "regNote": "2026-11-23~2027-01-15 · 선착순 3,000명",
+  "url": "https://www.kihogprun.co.kr/",
+  "highlight": "봄 풀코스 준비용 32K 코스",
+  "note": ""
+ },
+ {
+  "id": "donggye-2027",
+  "name": "희망드림 동계마라톤대회",
+  "date": "2027-02-27",
+  "confirmed": true,
+  "dateLabel": "2027-02-27 (토)",
+  "region": "domestic",
+  "city": "서울 여의도",
+  "courses": [
+   "하프",
+   "32K",
+   "10K",
+   "5K"
+  ],
+  "regStatus": "접수중",
+  "regNote": "~2027-01-19 접수 (32K 마감·12/29~30 추가접수)",
+  "url": "https://dkrun.co.kr",
+  "highlight": "여의도 물빛광장 · 08:00 출발 · 봄 풀 대비 32K·하프",
+  "note": ""
+ },
+ {
+  "id": "haenam-2027",
+  "name": "해남땅끝 전국마라톤",
+  "date": "2027-02-14",
+  "confirmed": true,
+  "dateLabel": "2027-02-14 (일)",
+  "region": "domestic",
+  "city": "전남 해남",
+  "courses": [
+   "풀",
+   "하프",
+   "10K",
+   "5K"
+  ],
+  "regStatus": "공고전",
+  "regNote": "접수 일정 추후 공지 (2027 공식 페이지)",
+  "url": "http://haenammarathon.co.kr",
+  "highlight": "땅끝마을 코스 · 2월 풀코스",
+  "note": "",
+  "infoUrl": "https://marathonplus.co.kr/schedule/view.php?idx=109"
+ },
+ {
+  "id": "miryang-2027",
+  "name": "밀양아리랑마라톤",
+  "date": "2027-02-20",
+  "confirmed": true,
+  "dateLabel": "2027-02-20 (토)",
+  "region": "domestic",
+  "city": "경남 밀양",
+  "courses": [
+   "하프",
+   "10K",
+   "5K"
+  ],
+  "regStatus": "마감",
+  "regNote": "2026-11-02~12-18 접수 종료",
+  "url": "https://www.miryangmarathon.com/home.php",
+  "highlight": "밀양종합운동장 출발",
+  "note": "",
+  "infoUrl": "https://www.everytrail.co.kr/marathon/miryang-arirang-marathon-2027"
+ },
+ {
+  "id": "nangman-2027",
+  "name": "낭만러너 마라톤",
+  "date": "2027-02-20",
+  "confirmed": true,
+  "dateLabel": "2027-02-20 (토)",
+  "region": "domestic",
+  "city": "서울 신정교",
+  "courses": [
+   "32K",
+   "하프",
+   "10K",
+   "5K"
+  ],
+  "regStatus": "접수중",
+  "regNote": "2027-02-14 접수 마감",
+  "url": "https://hope-young.kr/",
+  "highlight": "신정교 억새구장 · 32K",
+  "note": ""
+ },
+ {
+  "id": "goguryeo-2027",
+  "name": "고구려마라톤 with XEXYMIX",
+  "date": "2027-02-21",
+  "confirmed": true,
+  "dateLabel": "2027-02-21 (일)",
+  "region": "domestic",
+  "city": "서울 성북",
+  "courses": [
+   "풀",
+   "32K",
+   "하프",
+   "10K"
+  ],
+  "regStatus": "마감",
+  "regNote": "2026-12-08 오픈 후 조기 마감",
+  "url": "https://runable.me/comp/21523",
+  "highlight": "우이천 다목적광장 출발 · 2월 풀코스",
+  "note": ""
+ },
+ {
+  "id": "kyoto-2027",
+  "name": "교토 마라톤",
+  "date": "2027-02-21",
+  "confirmed": true,
+  "dateLabel": "2027-02-21 (일)",
+  "region": "intl",
+  "city": "일본 교토",
+  "courses": [
+   "풀"
+  ],
+  "regStatus": "마감",
+  "regNote": "일반 접수 마감 · 페어역전 병행",
+  "url": "https://kyoto-marathon.com",
+  "highlight": "니시쿄쿠 스타디움→헤이안 신궁 · 고도 코스",
+  "note": ""
+ },
+ {
+  "id": "daegu-2027",
+  "name": "2027 대구마라톤",
+  "date": "2027-02-28",
+  "confirmed": true,
+  "dateLabel": "2027-02-28 (일)",
+  "region": "domestic",
+  "city": "대구",
+  "courses": [
+   "풀",
+   "10K",
+   "5K"
+  ],
+  "regStatus": "마감",
+  "regNote": "1~3차 접수 모두 마감 (3차 결제 12-24 종료)",
+  "url": "https://daegumarathon.daegu.go.kr",
+  "highlight": "2027년부터 국채보상공원 출발·도착 · 제한 6시간",
+  "note": ""
+ },
+ {
+  "id": "gyeonggi-suwon-2027",
+  "name": "경기수원국제하프마라톤",
+  "date": "2027-02-28",
+  "confirmed": true,
+  "dateLabel": "2027-02-28 (일)",
+  "region": "domestic",
+  "city": "경기 수원",
+  "courses": [
+   "하프",
+   "10K",
+   "5K"
+  ],
+  "regStatus": "접수중",
+  "regNote": "2026-11-20 오픈 · 하프 마감 · 10K·5K 추가접수 중",
+  "url": "https://ggimarathon.com/ggimarathon/",
+  "highlight": "수원종합운동장 출발",
+  "note": ""
+ },
+ {
+  "id": "jeonbuk-march1-2027",
+  "name": "전북특별자치도 3.1절 마라톤",
+  "date": "2027-02-28",
+  "confirmed": true,
+  "dateLabel": "2027-02-28 (일)",
+  "region": "domestic",
+  "city": "전북 전주",
+  "courses": [
+   "31K",
+   "하프",
+   "10K",
+   "5K"
+  ],
+  "regStatus": "접수중",
+  "regNote": "2차 접수 2026-12-17~2027-01-20 (통장입금만 가능)",
+  "url": "https://jbrun31.com/",
+  "highlight": "전주월드컵경기장 · 31K 종목",
+  "note": ""
+ },
+ {
+  "id": "osaka-2027",
+  "name": "오사카 마라톤",
+  "date": "2027-02-28",
+  "confirmed": true,
+  "dateLabel": "2027-02-28 (일)",
+  "region": "intl",
+  "city": "일본 오사카",
+  "courses": [
+   "풀"
+  ],
+  "regStatus": "추첨마감",
+  "regNote": "추첨 결과 2026-09-28 발표 · 마감",
+  "url": "https://www.osaka-marathon.com",
+  "highlight": "오사카성·미도스지 도심 · 약 3만 명",
+  "note": ""
+ },
+ {
+  "id": "moneytoday-march1-2027",
+  "name": "머니투데이방송 삼일절 마라톤",
+  "date": "2027-03-01",
+  "confirmed": true,
+  "dateLabel": "2027-03-01 (월)",
+  "region": "domestic",
+  "city": "서울 뚝섬",
+  "courses": [
+   "하프",
+   "10K",
+   "5K"
+  ],
+  "regStatus": "마감",
+  "regNote": "풀코스 취소 · 12-08 2차 접수 마감 (추가 접수 미정)",
+  "url": "https://mara1080.com/event/83acaaf1-1e30-411a-ac71-5e909ba1f7d9",
+  "highlight": "뚝섬한강공원 · 삼일절 아침",
+  "note": ""
+ },
+ {
+  "id": "losangeles-2027",
+  "name": "LA 마라톤",
+  "date": "2027-03-07",
+  "confirmed": true,
+  "dateLabel": "2027-03-07 (일)",
+  "region": "intl",
+  "city": "미국 로스앤젤레스",
+  "courses": [
+   "풀"
+  ],
+  "regStatus": "마감",
+  "regNote": "2027-03-07 개최 · 일반 접수 매진 (Sold out)",
+  "url": "https://www.lamarathon.com",
+  "highlight": "도지 스타디움→센추리시티",
+  "note": ""
+ },
+ {
+  "id": "muju-2027",
+  "name": "무주 반딧불 하프마라톤",
+  "date": "2027-03-07",
+  "confirmed": true,
+  "dateLabel": "2027-03-07 (일)",
+  "region": "domestic",
+  "city": "전북 무주",
+  "courses": [
+   "하프",
+   "10K",
+   "5K"
+  ],
+  "regStatus": "접수중",
+  "regNote": "2027-01-31 접수 마감",
+  "url": "https://mara1080.com/event/6b68a627-24cf-4844-ac1d-9358b2a54227",
+  "highlight": "무주 등나무운동장",
+  "note": ""
+ },
+ {
+  "id": "nanum-seoul-2027",
+  "name": "나눔레이스 in 서울",
+  "date": "2027-03-07",
+  "confirmed": true,
+  "dateLabel": "2027-03-07 (일)",
+  "region": "domestic",
+  "city": "서울 광화문",
+  "courses": [
+   "하프",
+   "10K"
+  ],
+  "regStatus": "공고전",
+  "regNote": "접수 일정 추후 공지",
+  "url": "https://k-player.or.kr/seoul2027",
+  "highlight": "광화문 출발 하프",
+  "note": ""
+ },
+ {
+  "id": "tokyo-2027",
+  "name": "도쿄 마라톤",
+  "date": "2027-03-07",
+  "confirmed": true,
+  "dateLabel": "2027-03-07 (일)",
+  "region": "intl",
+  "city": "일본 도쿄",
+  "courses": [
+   "풀"
+  ],
+  "regStatus": "추첨마감",
+  "regNote": "일반 추첨 결과 2026-09-18 · 마감",
+  "url": "https://www.marathon.tokyo/en/",
+  "highlight": "도쿄도청→도쿄역 · WMM 메이저",
+  "note": ""
+ },
+ {
+  "id": "changnyeong-2027",
+  "name": "창녕부곡온천마라톤",
+  "date": "2027-03-13",
+  "confirmed": true,
+  "dateLabel": "2027-03-13 (토)",
+  "region": "domestic",
+  "city": "경남 창녕",
+  "courses": [
+   "하프",
+   "10K",
+   "5K"
+  ],
+  "regStatus": "마감",
+  "regNote": "2026-12-07 오픈 · 6,000명 마감",
+  "url": "https://cngmarathon.co.kr",
+  "highlight": "창녕스포츠파크",
+  "note": ""
+ },
+ {
+  "id": "dadaepo-2027",
+  "name": "부산 다대포 마라톤",
+  "date": "2027-03-14",
+  "confirmed": true,
+  "dateLabel": "2027-03-14 (일)",
+  "region": "domestic",
+  "city": "부산",
+  "courses": [
+   "하프",
+   "10K",
+   "5K"
+  ],
+  "regStatus": "마감",
+  "regNote": "2026-11-17~12-04 접수 종료",
+  "url": "https://dadaeporun.kr",
+  "highlight": "다대포해수욕장",
+  "note": ""
+ },
+ {
+  "id": "icheon-2027",
+  "name": "이천 도자기 마라톤",
+  "date": "2027-03-14",
+  "confirmed": true,
+  "dateLabel": "2027-03-14 (일)",
+  "region": "domestic",
+  "city": "경기 이천",
+  "courses": [
+   "하프",
+   "10K",
+   "5K"
+  ],
+  "regStatus": "접수중",
+  "regNote": "2027-02-28 접수 마감",
+  "url": "https://mara1080.com/event/2b3a03c4-4fc6-4d34-8a33-2449fafcaa23",
+  "highlight": "이천종합운동장",
+  "note": ""
+ },
+ {
+  "id": "seongju-2027",
+  "name": "성주참외전국마라톤",
+  "date": "2027-03-14",
+  "confirmed": true,
+  "dateLabel": "2027-03-14 (일)",
+  "region": "domestic",
+  "city": "경북 성주",
+  "courses": [
+   "하프",
+   "10K",
+   "5K"
+  ],
+  "regStatus": "접수중",
+  "regOpenDate": "2026-12-28",
+  "regNote": "12-28 하프 · 12-29 10K · 12-30 5K·단체 · 12-31 11:00 잔여 일반(마감 공지 확인)",
+  "url": "https://sjmelon.kr",
+  "highlight": "성주 · 하프 2,000명",
+  "note": ""
+ },
+ {
+  "id": "pohang-steel-2027",
+  "name": "포항철강마라톤",
+  "date": "2027-03-20",
+  "confirmed": true,
+  "dateLabel": "2027-03-20 (토)",
+  "region": "domestic",
+  "city": "경북 포항",
+  "courses": [
+   "10K",
+   "5K"
+  ],
+  "regStatus": "공고전",
+  "regNote": "접수 일정 추후 안내",
+  "url": "http://phsteelrun.com/home/main.ubs",
+  "highlight": "송도해수욕장 일원",
+  "note": "",
+  "infoUrl": "https://www.everytrail.co.kr/marathon/pohang-steel-marathon-2027"
+ },
+ {
+  "id": "yeouido-cherry-2027",
+  "name": "여의도 벚꽃 마라톤대회",
+  "date": "2027-03-20",
+  "confirmed": true,
+  "dateLabel": "2027-03-20 (토)",
+  "region": "domestic",
+  "city": "서울",
+  "courses": [
+   "하프",
+   "10K",
+   "5K"
+  ],
+  "regStatus": "접수중",
+  "regNote": "2026-12-16~2027-02-22 12:00",
+  "url": "http://xn--js0bk9fwvdgzcd5e88r2kcx06a.kr/",
+  "highlight": "2027년은 신정교 하부 트랙(안양천) 출발",
+  "note": "",
+  "infoUrl": "https://www.everytrail.co.kr/marathon/yeouido-cherry-blossom-marathon-2027"
+ },
+ {
+  "id": "danang-2027",
+  "name": "다낭 인터내셔널 마라톤",
+  "date": "2027-03-21",
+  "confirmed": true,
+  "dateLabel": "2027-03-21 (일)",
+  "region": "intl",
+  "city": "베트남 다낭",
+  "courses": [
+   "풀",
+   "하프",
+   "10K"
+  ],
+  "regStatus": "공고전",
+  "regNote": "2027-03-21 개최 (AIMS) · 접수 공식 확인 필요",
+  "url": "https://rundanang.com/en/",
+  "highlight": "다낭 해변 코스",
+  "note": ""
+ },
+ {
+  "id": "montsaintmichel-2027",
+  "name": "몽생미셸 마라톤",
+  "date": "2027-03-21",
+  "confirmed": true,
+  "dateLabel": "2027-03-21 (일)",
+  "region": "intl",
+  "city": "프랑스 몽생미셸",
+  "courses": [
+   "풀",
+   "하프",
+   "10K"
+  ],
+  "regStatus": "추첨마감",
+  "regNote": "8년 만에 부활 · 마라톤 추첨 마감 (2026-11-01)",
+  "url": "https://www.mont-saint-michel.fr/evenements/marathon-du-mont-saint-michel-2027",
+  "highlight": "캉칼→몽생미셸 42.195km · 1,000명",
+  "note": ""
+ },
+ {
+  "id": "seoul-2027",
+  "name": "2027 서울마라톤",
+  "date": "2027-03-21",
+  "confirmed": true,
+  "dateLabel": "2027-03-21 (일)",
+  "region": "domestic",
+  "city": "서울",
+  "courses": [
+   "풀",
+   "10K"
+  ],
+  "regStatus": "마감",
+  "regNote": "국내 접수 2026-06-04 매진 · 환불 마감 11-30",
+  "url": "https://seoul-marathon.com",
+  "highlight": "제97회 동아마라톤 · 광화문→잠실 · 풀 제한 5시간",
+  "note": ""
+ },
+ {
+  "id": "taehwagang-2027",
+  "name": "태화강국제마라톤",
+  "date": "2027-03-27",
+  "confirmed": true,
+  "dateLabel": "2027-03-27 (토)",
+  "region": "domestic",
+  "city": "울산",
+  "courses": [
+   "풀",
+   "하프",
+   "10K",
+   "5K"
+  ],
+  "regStatus": "접수예정",
+  "regOpenDate": "2027-01-11",
+  "regNote": "2027-01-11 10:00 ~ 02-04 18:00 선착순",
+  "url": "https://marathon.iusm.co.kr/",
+  "highlight": "태화강국가정원 출발",
+  "note": ""
+ },
+ {
+  "id": "hapcheon-2027",
+  "name": "합천벚꽃마라톤",
+  "date": "2027-03-28",
+  "confirmed": true,
+  "dateLabel": "2027-03-28 (일)",
+  "region": "domestic",
+  "city": "경남 합천",
+  "courses": [
+   "풀",
+   "하프",
+   "10K",
+   "5K"
+  ],
+  "regStatus": "마감",
+  "regNote": "2026-12-01~02 종목별 접수 후 마감",
+  "url": "https://hcmrt.or.kr",
+  "highlight": "합천 · 벚꽃길 풀코스",
+  "note": ""
+ },
+ {
+  "id": "incheon-intl-half-2027",
+  "name": "인천국제하프마라톤",
+  "date": "2027-03-28",
+  "confirmed": true,
+  "dateLabel": "2027-03-28 (일)",
+  "region": "domestic",
+  "city": "인천",
+  "courses": [
+   "하프",
+   "10K",
+   "5K"
+  ],
+  "regStatus": "접수예정",
+  "regNote": "접수 2027년 1월 초 예정 (공식 안내)",
+  "url": "https://incheonmarathon.co.kr",
+  "highlight": "인천문학경기장 출발 · 제27회",
+  "note": ""
+ },
+ {
+  "id": "masan-315-2027",
+  "name": "3.15 마라톤대회",
+  "date": "2027-03-28",
+  "confirmed": true,
+  "dateLabel": "2027-03-28 (일)",
+  "region": "domestic",
+  "city": "경남 창원",
+  "courses": [
+   "10K",
+   "5K"
+  ],
+  "regStatus": "마감",
+  "regNote": "선착순 마감 · 결제 12-28 24:00까지",
+  "url": "https://www.masanmarathon.or.kr/marathon34/main.php",
+  "highlight": "마산 3.15해양누리공원",
+  "note": ""
+ },
+ {
+  "id": "yeonggwang-2027",
+  "name": "영광 광풍 마라톤",
+  "date": "2027-03-28",
+  "confirmed": true,
+  "dateLabel": "2027-03-28 (일)",
+  "region": "domestic",
+  "city": "전남 영광",
+  "courses": [
+   "하프",
+   "10K",
+   "5K"
+  ],
+  "regStatus": "접수중",
+  "regNote": "2026-12-31 접수 마감",
+  "url": "https://mara1080.com/event/92394e8e-a27c-4c3a-b286-7233340a9e7a",
+  "highlight": "영광스포티움",
+  "note": ""
+ },
+ {
+  "id": "gyeongju-cherry-2027",
+  "name": "경주벚꽃마라톤",
+  "date": "2027-04-03",
+  "confirmed": true,
+  "dateLabel": "2027-04-03 (토)",
+  "region": "domestic",
+  "city": "경북 경주",
+  "courses": [
+   "하프",
+   "10K",
+   "5K"
+  ],
+  "regStatus": "접수예정",
+  "regNote": "1/6(수) 10:00 하프(4천)·1/7 10K(7천)·1/8 5K(4천) · 결제 1/11~13 17:00",
+  "url": "https://www.cherrymarathon.co.kr",
+  "highlight": "보문호 벚꽃길",
+  "note": "2027-04-03(토) 확정 · 하프·10K 5만원 / 5K 3만원 · 선착순 15,000명",
+  "regOpenDate": "2027-01-06"
+ },
+ {
+  "id": "gunsan-2027",
+  "name": "군산새만금마라톤",
+  "date": "2027-04-04",
+  "confirmed": true,
+  "dateLabel": "2027-04-04 (일)",
+  "region": "domestic",
+  "city": "전북 군산",
+  "courses": [
+   "풀",
+   "10K",
+   "5K"
+  ],
+  "regStatus": "접수예정",
+  "regNote": "2027년 1월 중 오픈 예정",
+  "url": "https://www.gunsanmarathon.com",
+  "highlight": "군산 · 새만금 코스",
+  "note": ""
+ },
+ {
+  "id": "paris-2027",
+  "name": "파리 마라톤",
+  "date": "2027-04-04",
+  "confirmed": true,
+  "dateLabel": "2027-04-04 (일)",
+  "region": "intl",
+  "city": "프랑스 파리",
+  "courses": [
+   "풀"
+  ],
+  "regStatus": "추첨마감",
+  "regNote": "50회 대회 · 추첨 마감 (2026년 9월)",
+  "url": "https://www.asicsmarathondeparis.com/en",
+  "highlight": "샹제리제 출발 · 50주년 · ASICS 새 주최",
+  "note": ""
+ },
+ {
+  "id": "yeongju-2027",
+  "name": "영주소백산마라톤",
+  "date": "2027-04-04",
+  "confirmed": true,
+  "dateLabel": "2027-04-04 (일)",
+  "region": "domestic",
+  "city": "경북 영주",
+  "courses": [
+   "풀",
+   "하프",
+   "10K",
+   "5K"
+  ],
+  "regStatus": "접수중",
+  "regNote": "2026-11-23 오픈 · 종목별 선착순 15,000명",
+  "url": "https://www.sobaekmarathon.go.kr/yeongju/",
+  "highlight": "영주시민운동장 · 총 15,000명",
+  "note": ""
+ },
+ {
+  "id": "worldrun-2027",
+  "name": "월드런 마라톤 페스타",
+  "date": "2027-04-10",
+  "confirmed": true,
+  "dateLabel": "2027-04-10 (토)",
+  "region": "domestic",
+  "city": "충남 금산",
+  "courses": [
+   "풀",
+   "하프",
+   "10K",
+   "4K"
+  ],
+  "regStatus": "접수중",
+  "regNote": "2027-03-31 접수 마감",
+  "url": "https://mara1080.com/event/3dfc6737-6633-40a0-bffb-0d07c69d638a",
+  "highlight": "금산 인삼엑스포광장",
+  "note": ""
+ },
+ {
+  "id": "incheon-k-2027",
+  "name": "인천 K-마라톤",
+  "date": "2027-04-11",
+  "confirmed": true,
+  "dateLabel": "2027-04-11 (일)",
+  "region": "domestic",
+  "city": "인천",
+  "courses": [
+   "풀",
+   "10K",
+   "5K"
+  ],
+  "regStatus": "접수중",
+  "regNote": "추가 접수 중 · 정규 접수 11-12 마감 (환불 불가)",
+  "url": "https://k-player.or.kr/incheon2027",
+  "highlight": "아시아드주경기장 · 풀 8만 원",
+  "note": ""
+ },
+ {
+  "id": "rotterdam-2027",
+  "name": "로테르담 마라톤",
+  "date": "2027-04-11",
+  "confirmed": true,
+  "dateLabel": "2027-04-11 (일)",
+  "region": "intl",
+  "city": "네덜란드 로테르담",
+  "courses": [
+   "풀"
+  ],
+  "regStatus": "마감",
+  "regNote": "2027-04-10~11 개최 · 마라톤 매진 (Sold out)",
+  "url": "https://www.nnmarathonrotterdam.nl",
+  "highlight": "세계에서 가장 빠른 코스 중 하나",
+  "note": ""
+ },
+ {
+  "id": "yeongnam-half-2027",
+  "name": "영남일보 국제하프마라톤",
+  "date": "2027-04-11",
+  "confirmed": true,
+  "dateLabel": "2027-04-11 (일)",
+  "region": "domestic",
+  "city": "대구",
+  "courses": [
+   "하프",
+   "10K",
+   "5K"
+  ],
+  "regStatus": "접수예정",
+  "regNote": "2027년 1월 중 오픈 · 선착순 10,000명",
+  "url": "http://ynmarathon.kr",
+  "highlight": "대구스타디움",
+  "note": "",
+  "infoUrl": "https://www.everytrail.co.kr/marathon/yeongnam-ilbo-half-marathon-2027"
+ },
+ {
+  "id": "gijang-2027",
+  "name": "오션뷰 기장바다마라톤",
+  "date": "2027-04-18",
+  "confirmed": true,
+  "dateLabel": "2027-04-18 (일)",
+  "region": "domestic",
+  "city": "부산 기장",
+  "courses": [
+   "하프",
+   "10K",
+   "3K"
+  ],
+  "regStatus": "마감",
+  "regNote": "2026-11-01 오픈 · 11-04 선착순 9,500명 마감",
+  "url": "https://www.badarun.co.kr/ko/",
+  "highlight": "오시리아 해안 코스",
+  "note": ""
+ },
+ {
+  "id": "nagano-2027",
+  "name": "나가노 마라톤",
+  "date": "2027-04-18",
+  "confirmed": true,
+  "dateLabel": "2027-04-18 (일)",
+  "region": "intl",
+  "city": "일본 나가노",
+  "courses": [
+   "풀"
+  ],
+  "regStatus": "마감",
+  "regNote": "2026-09-12~10-28 접수 종료 (추첨)",
+  "url": "https://www.naganomarathon.gr.jp/",
+  "highlight": "나가노 올림픽 스타디움 출발",
+  "note": ""
+ },
+ {
+  "id": "songdo-leebongju-2027",
+  "name": "송도 이봉주 마라톤",
+  "date": "2027-04-18",
+  "confirmed": true,
+  "dateLabel": "2027-04-18 (일)",
+  "region": "domestic",
+  "city": "인천 송도",
+  "courses": [
+   "하프",
+   "10K",
+   "5K"
+  ],
+  "regStatus": "접수중",
+  "regNote": "2026-12-22~2027-03-05 접수",
+  "url": "https://runsongdo.co.kr",
+  "highlight": "인천대학교 송도캠퍼스",
+  "note": ""
+ },
+ {
+  "id": "vienna-2027",
+  "name": "비엔나 시티 마라톤",
+  "date": "2027-04-18",
+  "confirmed": true,
+  "dateLabel": "2027-04-18 (일)",
+  "region": "intl",
+  "city": "오스트리아 빈",
+  "courses": [
+   "풀",
+   "하프"
+  ],
+  "regStatus": "공고전",
+  "regNote": "2027-04-18 개최 (AIMS) · 접수 일정 확인 필요",
+  "url": "https://www.vienna-marathon.com",
+  "highlight": "호프부르크·링슈트라세 도심 코스",
+  "note": ""
+ },
+ {
+  "id": "gyeonggi-marathon-2027",
+  "name": "경기마라톤대회",
+  "date": "2027-04-11",
+  "confirmed": false,
+  "dateLabel": "2027-04-11 (일) 예상",
+  "region": "domestic",
+  "city": "경기 수원",
+  "courses": [
+   "풀",
+   "하프",
+   "10K",
+   "5K"
+  ],
+  "regStatus": "공고전",
+  "regNote": "경기일보 공고 기준 4/11 07:30 예정 · 접수 일정 미공지",
+  "url": "https://kgmarathon.co.kr/kgmarathon/",
+  "highlight": "수원종합운동장 출발",
+  "note": "경기일보 2027년도 스포츠 사업 입찰공고(2026-12-11) 기준 수원종합운동장 (공식 공고 전)"
+ },
+ {
+  "id": "boston-2027",
+  "name": "보스턴 마라톤",
+  "date": "2027-04-19",
+  "confirmed": true,
+  "dateLabel": "2027-04-19 (월)",
+  "region": "intl",
+  "city": "미국 보스턴",
+  "courses": [
+   "풀"
+  ],
+  "regStatus": "마감",
+  "regNote": "BQ 접수 2026-09-14~18 · 컷오프 5분 17초 · 마감",
+  "url": "https://www.baa.org/races/boston-marathon/",
+  "highlight": "제131회 · 애국자의 날 월요일 · 2030 목표 대회",
+  "note": ""
+ },
+ {
+  "id": "samcheok-2027",
+  "name": "삼척 황영조 국제마라톤",
+  "date": "2027-04-24",
+  "confirmed": false,
+  "dateLabel": "2027-04-24 (토) 예상",
+  "region": "domestic",
+  "city": "강원 삼척",
+  "courses": [
+   "풀",
+   "하프",
+   "10K",
+   "5K"
+  ],
+  "regStatus": "공고전",
+  "regNote": "접수 2026-12~2027-02 예상",
+  "url": "https://www.mara1080.com/",
+  "highlight": "삼척엑스포광장",
+  "note": "2026-04-25 개최 기준 예상 (공식 공고 전)"
+ },
+ {
+  "id": "bigsur-2027",
+  "name": "빅서 마라톤",
+  "date": "2027-04-25",
+  "confirmed": true,
+  "dateLabel": "2027-04-25 (일)",
+  "region": "intl",
+  "city": "미국 캘리포니아",
+  "courses": [
+   "풀",
+   "하프"
+  ],
+  "regStatus": "공고전",
+  "regNote": "2027-04-25 개최 (AIMS) · 2026년 기준 4월 추첨",
+  "url": "https://www.bigsurmarathon.org",
+  "highlight": "CA-1 해안 절벽 · 1인칭 풍경 코스",
+  "note": ""
+ },
+ {
+  "id": "hamburg-2027",
+  "name": "함부르크 마라톤",
+  "date": "2027-04-25",
+  "confirmed": true,
+  "dateLabel": "2027-04-25 (일)",
+  "region": "intl",
+  "city": "독일 함부르크",
+  "courses": [
+   "풀"
+  ],
+  "regStatus": "마감",
+  "regNote": "2026-10-02 매진 (41회 · 20,000명)",
+  "url": "https://haspa-marathon-hamburg.de/en/",
+  "highlight": "알스터 호수 도심 코스",
+  "note": ""
+ },
+ {
+  "id": "london-2027",
+  "name": "런던 마라톤",
+  "date": "2027-04-25",
+  "confirmed": true,
+  "dateLabel": "2027-04-25 (일)",
+  "region": "intl",
+  "city": "영국 런던",
+  "courses": [
+   "풀"
+  ],
+  "regStatus": "추첨마감",
+  "regNote": "2027년 한정 2일 개최 (4/24 토·4/25 일) · 추첨 마감",
+  "url": "https://www.londonmarathonevents.co.uk/london-marathon",
+  "highlight": "그리니치→웨스트민스터 · 10만 명 2일 대회",
+  "note": ""
+ },
+ {
+  "id": "pohang-peace-2027",
+  "name": "통일기원 포항마라톤",
+  "date": "2027-04-25",
+  "confirmed": true,
+  "dateLabel": "2027-04-25 (일)",
+  "region": "domestic",
+  "city": "경북 포항",
+  "courses": [
+   "하프",
+   "10K",
+   "5K"
+  ],
+  "regStatus": "마감",
+  "regNote": "1차 접수 12-17 마감 · 추가 접수 미정",
+  "url": "https://www.phrun.co.kr/",
+  "highlight": "포항해변마라톤 · 포항종합운동장",
+  "note": ""
+ },
+ {
+  "id": "seoul-half-2027",
+  "name": "서울하프마라톤",
+  "date": "2027-04-25",
+  "confirmed": false,
+  "dateLabel": "2027-04-25 (일) 예상",
+  "region": "domestic",
+  "city": "서울",
+  "courses": [
+   "하프",
+   "10K"
+  ],
+  "regStatus": "공고전",
+  "regNote": "접수 2026-12 중순 예상 · 선착순 수 분 마감",
+  "url": "https://www.seoulhalfmarathon.com",
+  "highlight": "광화문→상암 · 서울시 결재문서에 4/25 기재",
+  "note": "서울시 결재문서 기준 4월 25일 (주최 공식 공고 전)"
+ },
+ {
+  "id": "prague-2027",
+  "name": "프라하 마라톤",
+  "date": "2027-05-02",
+  "confirmed": true,
+  "dateLabel": "2027-05-02 (일)",
+  "region": "intl",
+  "city": "체코 프라하",
+  "courses": [
+   "풀"
+  ],
+  "regStatus": "마감",
+  "regNote": "2027-05-02 개최 · 매진 (Sold out)",
+  "url": "https://www.runczech.com",
+  "highlight": "카를교·블타바 강 코스",
+  "note": ""
+ },
+ {
+  "id": "boryeong-mud-2027",
+  "name": "보령머드임해마라톤",
+  "date": "2027-05-08",
+  "confirmed": false,
+  "dateLabel": "2027-05-08 (토) 예상",
+  "region": "domestic",
+  "city": "충남 보령",
+  "courses": [
+   "하프",
+   "10K",
+   "5K"
+  ],
+  "regStatus": "공고전",
+  "regNote": "접수 2027-02~04 예상",
+  "url": "https://www.brrun.co.kr/",
+  "highlight": "보령 바닷가 코스",
+  "note": "2026-05-09 개최 기준 예상 (공식 공고 전)"
+ },
+ {
+  "id": "greatwall-2027",
+  "name": "만리장성 마라톤",
+  "date": "2027-05-15",
+  "confirmed": true,
+  "dateLabel": "2027-05-15 (토)",
+  "region": "intl",
+  "city": "중국 톈진",
+  "courses": [
+   "풀",
+   "하프",
+   "8.5K"
+  ],
+  "regStatus": "공고전",
+  "regNote": "2027-05-15 개최 (AIMS)",
+  "url": "https://www.great-wall-marathon.com",
+  "highlight": "만리장성 계단 구간 포함",
+  "note": ""
+ },
+ {
+  "id": "seoul-citizen-2027",
+  "name": "서울시민마라톤",
+  "date": "2027-05-16",
+  "confirmed": true,
+  "dateLabel": "2027-05-16 (일)",
+  "region": "domestic",
+  "city": "서울 여의도",
+  "courses": [
+   "하프",
+   "10K",
+   "5K",
+   "3K 걷기"
+  ],
+  "regStatus": "접수예정",
+  "regOpenDate": "2027-01-18",
+  "regNote": "2027-01-18~02-22 선착순 3,000명",
+  "url": "https://soaam.runningdr.co.kr/",
+  "highlight": "소아암 환우 돕기 · 여의도 물빛광장",
+  "note": ""
+ },
+ {
+  "id": "ulsan-urun-2027",
+  "name": "울산런페스타 U-RUN",
+  "date": "2027-05-16",
+  "confirmed": true,
+  "dateLabel": "2027-05-16 (일)",
+  "region": "domestic",
+  "city": "울산",
+  "courses": [
+   "하프",
+   "10K",
+   "5K"
+  ],
+  "regStatus": "접수중",
+  "regNote": "2026-12-22~2027-02-26 · 선착순 8,000명",
+  "url": "https://www.ulsanrunfesta.com",
+  "highlight": "문수국제양궁장",
+  "note": ""
+ },
+ {
+  "id": "capetown-2027",
+  "name": "케이프타운 마라톤",
+  "date": "2027-05-23",
+  "confirmed": true,
+  "dateLabel": "2027-05-23 (일)",
+  "region": "intl",
+  "city": "남아공 케이프타운",
+  "courses": [
+   "풀"
+  ],
+  "regStatus": "추첨마감",
+  "regNote": "WMM 신규 메이저 · 추첨 마감 (2026-06-24)",
+  "url": "https://capetownmarathon.com",
+  "highlight": "아프리카 첫 WMM 메이저 · 테이블마운틴 뷰",
+  "note": ""
+ },
+ {
+  "id": "stockholm-2027",
+  "name": "스톡홀름 마라톤",
+  "date": "2027-05-29",
+  "confirmed": true,
+  "dateLabel": "2027-05-29 (토)",
+  "region": "intl",
+  "city": "스웨덴 스톡홀름",
+  "courses": [
+   "풀"
+  ],
+  "regStatus": "마감",
+  "regNote": "2027-05-29 개최 · 매진 (Sold out)",
+  "url": "https://stockholmmarathon.se/eng/",
+  "highlight": "올림픽 스타디움 피니시",
+  "note": ""
+ },
+ {
+  "id": "jeju-tour-2027",
+  "name": "제주국제관광마라톤축제",
+  "date": "2027-06-06",
+  "confirmed": false,
+  "dateLabel": "2027-06-06 (일) 예상",
+  "region": "domestic",
+  "city": "제주",
+  "courses": [
+   "풀",
+   "하프",
+   "10K"
+  ],
+  "regStatus": "공고전",
+  "regNote": "접수 2027-03~04 예상",
+  "url": "http://jejumarathon.com/",
+  "highlight": "구좌종합운동장~일출고성",
+  "note": "2026-06-07 개최 기준 예상 (공식 공고 전)",
+  "infoUrl": "https://myrace42.kr/race/%EC%A0%9C30%ED%9A%8C-%EC%A0%9C%EC%A3%BC%EA%B4%80%EA%B4%91%EB%A7%88%EB%9D%BC%ED%86%A4-%EC%B6%95%EC%A0%9C"
+ },
+ {
+  "id": "comrades-2027",
+  "name": "코미레이즈 마라톤",
+  "date": "2027-06-13",
+  "confirmed": true,
+  "dateLabel": "2027-06-13 (일)",
+  "region": "intl",
+  "city": "남아공 더반",
+  "courses": [
+   "울트라(약 90km)"
+  ],
+  "regStatus": "공고전",
+  "regNote": "2027-06-13 개최 (AIMS)",
+  "url": "https://www.comrades.com",
+  "highlight": "세계 최대 울트라 · 2027 다운런(피터마리츠버그→더반)",
+  "note": ""
+ },
+ {
+  "id": "zermatt-2027",
+  "name": "체르마트 고르너그라트 마라톤",
+  "date": "2027-07-03",
+  "confirmed": true,
+  "dateLabel": "2027-07-03 (토)",
+  "region": "intl",
+  "city": "스위스 체르마트",
+  "courses": [
+   "풀",
+   "하프",
+   "울트라"
+  ],
+  "regStatus": "공고전",
+  "regNote": "2027-07-02~03 개최 (AIMS)",
+  "url": "https://www.zermattmarathon.ch",
+  "highlight": "마터호른 아래 해발 1,800m 오르막",
+  "note": ""
+ },
+ {
+  "id": "goldcoast-2027",
+  "name": "골드코스트 마라톤",
+  "date": "2027-07-04",
+  "confirmed": true,
+  "dateLabel": "2027-07-04 (일)",
+  "region": "intl",
+  "city": "호주 골드코스트",
+  "courses": [
+   "풀",
+   "하프",
+   "10K"
+  ],
+  "regStatus": "접수중",
+  "regNote": "추첨 접수 2026-12-08~2027-01-08 · 발표 01-19",
+  "url": "https://goldcoastmarathon.com.au",
+  "highlight": "호주에서 가장 평탄한 PB 코스",
+  "note": ""
+ },
+ {
+  "id": "daegwallyeong-half-2027",
+  "name": "평창 대관령 전국하프",
+  "date": "2027-08-15",
+  "confirmed": false,
+  "dateLabel": "2027-08-15 (일) 예상",
+  "region": "domestic",
+  "city": "강원 평창",
+  "courses": [
+   "하프",
+   "10K"
+  ],
+  "regStatus": "공고전",
+  "regNote": "접수 2027-06~07 예상",
+  "url": "http://www.ifunrunkorea.co.kr/",
+  "highlight": "대관령 평창올림픽기념관",
+  "note": "2026-08-16 개최 기준 예상 (공식 공고 전)"
+ },
+ {
+  "id": "hokkaido-2027",
+  "name": "홋카이도 마라톤",
+  "date": "2027-08-29",
+  "confirmed": true,
+  "dateLabel": "2027-08-29 (일)",
+  "region": "intl",
+  "city": "일본 삿포로",
+  "courses": [
+   "풀"
+  ],
+  "regStatus": "공고전",
+  "regNote": "2027-08-29 확정 (공식 12-24) · 엔트리 3월 하순 예정",
+  "url": "https://hokkaido-marathon.com",
+  "highlight": "일본 유일 한여름 대규모 풀코스 · 2만 명",
+  "note": ""
+ },
+ {
+  "id": "sydney-2027",
+  "name": "시드니 마라톤",
+  "date": "2027-08-29",
+  "confirmed": true,
+  "dateLabel": "2027-08-29 (일)",
+  "region": "intl",
+  "city": "호주 시드니",
+  "courses": [
+   "풀"
+  ],
+  "regStatus": "추첨마감",
+  "regNote": "추첨 결과 2026-11-03 · 마감",
+  "url": "https://www.sydneymarathon.com",
+  "highlight": "하버브리지→오페라하우스 · WMM",
+  "note": ""
+ },
+ {
+  "id": "jungfrau-2027",
+  "name": "융프라우 마라톤",
+  "date": "2027-09-11",
+  "confirmed": true,
+  "dateLabel": "2027-09-11 (토)",
+  "region": "intl",
+  "city": "스위스 인터라켄",
+  "courses": [
+   "풀"
+  ],
+  "regStatus": "접수예정",
+  "regOpenDate": "2027-02-14",
+  "regNote": "2027-02-14 16:00 KST 오픈 · 선착순 4,000명 (179/199 CHF)",
+  "url": "https://www.jungfrau-marathon.ch/en/",
+  "highlight": "인터라켄→아이거 빙하 · 누적 1,953m · 피니시 2,320m",
+  "note": ""
+ },
+ {
+  "id": "gongju-2027",
+  "name": "공주백제마라톤",
+  "date": "2027-09-19",
+  "confirmed": false,
+  "dateLabel": "2027-09-19 (일) 예상",
+  "region": "domestic",
+  "city": "충남 공주",
+  "courses": [
+   "풀",
+   "32K",
+   "하프",
+   "10K"
+  ],
+  "regStatus": "공고전",
+  "regNote": "본접수 2027-05 중순 예상 · 2026년 16분 만에 마감",
+  "url": "https://www.gongjumarathon.com",
+  "highlight": "공주시민운동장 · 동아마라톤",
+  "note": "2026-09-20 개최 기준 예상 (공식 공고 전)"
+ },
+ {
+  "id": "berlin-2027",
+  "name": "베를린 마라톤",
+  "date": "2027-09-26",
+  "confirmed": true,
+  "dateLabel": "2027-09-26 (일)",
+  "region": "intl",
+  "city": "독일 베를린",
+  "courses": [
+   "풀"
+  ],
+  "regStatus": "추첨마감",
+  "regNote": "추첨 2026-10-01~11-12 · 결과 12-03",
+  "url": "https://www.generali-berlin-marathon.com",
+  "highlight": "가장 빠른 WMM 코스 · 2027년 Generali 타이틀",
+  "note": ""
+ },
+ {
+  "id": "chicago-2027",
+  "name": "시카고 마라톤",
+  "date": "2027-10-10",
+  "confirmed": true,
+  "dateLabel": "2027-10-10 (일)",
+  "region": "intl",
+  "city": "미국 시카고",
+  "courses": [
+   "풀"
+  ],
+  "regStatus": "추첨마감",
+  "regNote": "추첨 2026-10-08~29 · 결과 12-08",
+  "url": "https://www.chicagomarathon.com",
+  "highlight": "평지 WMM · 49회",
+  "note": ""
+ },
+ {
+  "id": "seoulrace-2027",
+  "name": "서울레이스",
+  "date": "2027-10-10",
+  "confirmed": false,
+  "dateLabel": "2027-10-10 (일) 예상",
+  "region": "domestic",
+  "city": "서울",
+  "courses": [
+   "풀",
+   "하프",
+   "10K"
+  ],
+  "regStatus": "공고전",
+  "regNote": "접수 2027-05 말 예상",
+  "url": "https://seoul-race.co.kr/",
+  "highlight": "서울 도심 풀코스",
+  "note": "2026-10-11 개최 기준 예상 (공식 공고 전)"
+ },
+ {
+  "id": "cheongwon-daegcheon-2027",
+  "name": "청원생명쌀 대청호마라톤",
+  "date": "2027-10-16",
+  "confirmed": false,
+  "dateLabel": "2027-10-16 (토) 예상",
+  "region": "domestic",
+  "city": "충북 청주",
+  "courses": [
+   "풀",
+   "하프",
+   "10K",
+   "5K"
+  ],
+  "regStatus": "공고전",
+  "regNote": "접수 2027-05 초 예상 · 2026년 풀·하프 4분 만에 마감",
+  "url": "https://race.cjsports.or.kr/",
+  "highlight": "문의체육공원",
+  "note": "2026-10-17 개최 기준 예상 (공식 공고 전)"
+ },
+ {
+  "id": "gyeongju-intl-2027",
+  "name": "경주국제마라톤",
+  "date": "2027-10-16",
+  "confirmed": false,
+  "dateLabel": "2027-10-16 (토) 예상",
+  "region": "domestic",
+  "city": "경북 경주",
+  "courses": [
+   "풀",
+   "하프",
+   "10K"
+  ],
+  "regStatus": "공고전",
+  "regNote": "우선접수 5월 · 일반접수 5월 말 예상 · 당일 마감",
+  "url": "https://www.gyeongjumarathon.com",
+  "highlight": "경주시민운동장 · 동아마라톤",
+  "note": "2026-10-17 개최 기준 예상 (공식 공고 전)"
+ },
+ {
+  "id": "daejeon-daegcheon-2027",
+  "name": "대전 대청호마라톤",
+  "date": "2027-10-17",
+  "confirmed": false,
+  "dateLabel": "2027-10-17 (일) 예상",
+  "region": "domestic",
+  "city": "대전",
+  "courses": [
+   "하프",
+   "10K",
+   "5K"
+  ],
+  "regStatus": "공고전",
+  "regNote": "접수 2027-06~07 예상",
+  "url": "https://www.dcmarathon.or.kr/",
+  "highlight": "대청공원",
+  "note": "2026-10-18 개최 기준 예상 (공식 공고 전)"
+ },
+ {
+  "id": "busan-sea-2027",
+  "name": "부산바다마라톤",
+  "date": "2027-10-24",
+  "confirmed": false,
+  "dateLabel": "2027-10-24 (일) 예상",
+  "region": "domestic",
+  "city": "부산",
+  "courses": [
+   "15K",
+   "10K",
+   "5K"
+  ],
+  "regStatus": "공고전",
+  "regNote": "접수 2027-07 말 예상",
+  "url": "https://busan.wizrun.com/",
+  "highlight": "벡스코~광안대교",
+  "note": "2026-10-25 개최 기준 예상 (공식 공고 전)"
+ },
+ {
+  "id": "chuncheon-2027",
+  "name": "춘천마라톤",
+  "date": "2027-10-24",
+  "confirmed": false,
+  "dateLabel": "2027-10-24 (일) 예상",
+  "region": "domestic",
+  "city": "강원 춘천",
+  "courses": [
+   "풀",
+   "10K"
+  ],
+  "regStatus": "공고전",
+  "regNote": "접수 2027-06~07 예상 · 2026년 7-14부터 단계별",
+  "url": "https://www.chuncheonmarathon.com",
+  "highlight": "공지천교 출발 · 국내 3대 가을 풀코스",
+  "note": "2024~2026년 10월 넷째 일요일 기준 예상 (공식 공고 전)"
+ },
+ {
+  "id": "kanazawa-2027",
+  "name": "가나자와 마라톤",
+  "date": "2027-10-31",
+  "confirmed": false,
+  "dateLabel": "2027-10-31 (일) 예상",
+  "region": "intl",
+  "city": "일본 가나자와",
+  "courses": [
+   "풀"
+  ],
+  "regStatus": "공고전",
+  "regNote": "2027-10-31 예정 보도 · 공식 공고 전",
+  "url": "https://www.kanazawa-marathon.jp",
+  "highlight": "겐로쿠엔·가나자와성 코스",
+  "note": "2026년 10월 말 개최 기준 예상 (공식 공고 전)"
+ },
+ {
+  "id": "yeongcheon-2027",
+  "name": "영천댐마라톤",
+  "date": "2027-11-06",
+  "confirmed": false,
+  "dateLabel": "2027-11-06 (토) 예상",
+  "region": "domestic",
+  "city": "경북 영천",
+  "courses": [
+   "하프",
+   "10K"
+  ],
+  "regStatus": "공고전",
+  "regNote": "접수 2027-09 초 예상",
+  "url": "",
+  "highlight": "영천댐",
+  "note": "공식 홈페이지(runyc.kr) 호스팅 만료 확인 (2026-12-28)"
+ },
+ {
+  "id": "nyc-2027",
+  "name": "뉴욕시티 마라톤",
+  "date": "2027-11-07",
+  "confirmed": true,
+  "dateLabel": "2027-11-07 (일)",
+  "region": "intl",
+  "city": "미국 뉴욕",
+  "courses": [
+   "풀"
+  ],
+  "regStatus": "접수예정",
+  "regOpenDate": "2027-02-03",
+  "regNote": "일반 추첨 2027-02-03~24 · 추첨일 2027-03-03",
+  "url": "https://www.nyrr.org/tcsnycmarathon",
+  "highlight": "5개 보로 잇는 WMM · 상승 294m",
+  "note": ""
+ },
+ {
+  "id": "jtbc-2027",
+  "name": "JTBC 서울마라톤",
+  "date": "2027-11-07",
+  "confirmed": false,
+  "dateLabel": "2027-11-07 (일) 예상",
+  "region": "domestic",
+  "city": "서울",
+  "courses": [
+   "풀",
+   "10K"
+  ],
+  "regStatus": "공고전",
+  "regNote": "본접수 2027-04 중순 예상 · 기록 기반 추첨",
+  "url": "https://marathon.jtbc.com",
+  "highlight": "광화문→잠실 · 2026년 11-01 개최",
+  "note": "2024~2026년 11월 첫째 일요일 기준 예상 (공식 공고 전)"
+ },
+ {
+  "id": "suncheon-2027",
+  "name": "순천 남승룡마라톤",
+  "date": "2027-11-13",
+  "confirmed": false,
+  "dateLabel": "2027-11-13 (토) 예상",
+  "region": "domestic",
+  "city": "전남 순천",
+  "courses": [
+   "풀",
+   "하프",
+   "10K",
+   "5K"
+  ],
+  "regStatus": "공고전",
+  "regNote": "접수 2027-08~10 예상",
+  "url": "http://sc-marathon.kr/",
+  "highlight": "순천팔마종합운동장",
+  "note": "2026-11-14 개최 기준 예상 (공식 공고 전)",
+  "infoUrl": "https://www.everytrail.co.kr/marathon/suncheon-namseungryong-marathon-2026"
+ },
+ {
+  "id": "busan-intl-2027",
+  "name": "부산국제마라톤",
+  "date": "2027-11-21",
+  "confirmed": false,
+  "dateLabel": "2027-11-21 (일) 예상",
+  "region": "domestic",
+  "city": "부산",
+  "courses": [
+   "풀",
+   "하프",
+   "10K"
+  ],
+  "regStatus": "공고전",
+  "regNote": "접수 2027-07월 예상 · 1만 명 선착순",
+  "url": "https://www.kjmarathon.com/ko/index.html",
+  "highlight": "부산",
+  "note": "2026-11-15 개최 기준 예상 (공식 공고 전)"
+ },
+ {
+  "id": "jeju-gamgyul-2027",
+  "name": "제주감귤국제마라톤",
+  "date": "2027-11-21",
+  "confirmed": false,
+  "dateLabel": "2027-11-21 (일) 예상",
+  "region": "domestic",
+  "city": "제주",
+  "courses": [
+   "풀",
+   "하프",
+   "10K"
+  ],
+  "regStatus": "공고전",
+  "regNote": "접수 2027-07월 예상 · 조기 마감",
+  "url": "https://marathon.ihalla.com/",
+  "highlight": "조천운동장",
+  "note": "2026-11-15 개최 기준 예상 (공식 공고 전)"
+ },
+ {
+  "id": "kobe-2027",
+  "name": "고베 마라톤",
+  "date": "2027-11-21",
+  "confirmed": false,
+  "dateLabel": "2027-11-21 (일) 예상",
+  "region": "intl",
+  "city": "일본 고베",
+  "courses": [
+   "풀"
+  ],
+  "regStatus": "공고전",
+  "regNote": "2027-11-21 공식 공고 전",
+  "url": "https://kobe-marathon.net",
+  "highlight": "고베항·야경 코스",
+  "note": "2026-11-15 개최 기준 예상 (공식 공고 전)"
+ },
+ {
+  "id": "mbn-seoul-2027",
+  "name": "MBN 서울마라톤",
+  "date": "2027-11-21",
+  "confirmed": false,
+  "dateLabel": "2027-11-21 (일) 예상",
+  "region": "domestic",
+  "city": "서울",
+  "courses": [
+   "풀",
+   "하프",
+   "10K"
+  ],
+  "regStatus": "공고전",
+  "regNote": "2026년 본접수 20분 만에 주요 종목 마감",
+  "url": "https://www.mbn-seoulmarathon.com/",
+  "highlight": "서울",
+  "note": "2026-11-15 개최 기준 예상 (공식 공고 전)"
+ },
+ {
+  "id": "sangju-2027",
+  "name": "상주곶감마라톤",
+  "date": "2027-11-21",
+  "confirmed": false,
+  "dateLabel": "2027-11-21 (일) 예상",
+  "region": "domestic",
+  "city": "경북 상주",
+  "courses": [
+   "풀",
+   "하프",
+   "10K",
+   "4.4K"
+  ],
+  "regStatus": "공고전",
+  "regNote": "접수 2027-08 말 예상",
+  "url": "https://www.mara1080.com/",
+  "highlight": "상주",
+  "note": "2026-11-15 개최 기준 예상 (공식 공고 전)"
+ },
+ {
+  "id": "sonkijeong-2027",
+  "name": "손기정평화마라톤",
+  "date": "2027-11-21",
+  "confirmed": false,
+  "dateLabel": "2027-11-21 (일) 예상",
+  "region": "domestic",
+  "city": "경기 파주",
+  "courses": [
+   "풀",
+   "하프",
+   "10K",
+   "6K"
+  ],
+  "regStatus": "공고전",
+  "regNote": "접수 2027-08~11 예상",
+  "url": "https://sonkeechungrun.com/",
+  "highlight": "임진각 · 민통선 코스",
+  "note": "2026-11-15 개최 기준 예상 (공식 공고 전)"
+ },
+ {
+  "id": "incheon-2027",
+  "name": "인천마라톤",
+  "date": "2027-11-28",
+  "confirmed": false,
+  "dateLabel": "2027-11-28 (일) 예상",
+  "region": "domestic",
+  "city": "인천",
+  "courses": [
+   "풀",
+   "10K",
+   "5K"
+  ],
+  "regStatus": "공고전",
+  "regNote": "접수 2027-09월 예상 · 2026년 9-07 14:00 오픈",
+  "url": "https://incheonmarathon.or.kr/",
+  "highlight": "인천 영종",
+  "note": "2026-11-22 개최 기준 예상 (공식 공고 전)"
+ },
+ {
+  "id": "wonju-2027",
+  "name": "원주 치악마라톤",
+  "date": "2027-11-28",
+  "confirmed": false,
+  "dateLabel": "2027-11-28 (일) 예상",
+  "region": "domestic",
+  "city": "강원 원주",
+  "courses": [
+   "하프",
+   "10K",
+   "5K"
+  ],
+  "regStatus": "공고전",
+  "regNote": "접수 2027-09~10 예상",
+  "url": "https://wonju.raceplan.co.kr/",
+  "highlight": "원주종합운동장",
+  "note": "2026-11-29 개최 기준 예상 (공식 공고 전)"
+ },
+ {
+  "id": "valencia-2027",
+  "name": "발렌시아 마라톤",
+  "date": "2027-12-05",
+  "confirmed": true,
+  "dateLabel": "2027-12-05 (일)",
+  "region": "intl",
+  "city": "스페인 발렌시아",
+  "courses": [
+   "풀"
+  ],
+  "regStatus": "공고전",
+  "regNote": "2027-12-05 개최 발표 (AIMS) · 접수 일정 추후",
+  "url": "https://www.valenciaciudaddelrunning.com/en/marathon/maraton/",
+  "highlight": "세계 최속 기록이 나오는 평지 코스",
+  "note": ""
+ },
+ {
+  "id": "busan-bridge-2027",
+  "name": "부산브릿지마라톤",
+  "date": "2027-12-05",
+  "confirmed": false,
+  "dateLabel": "2027-12-05 (일) 예상",
+  "region": "domestic",
+  "city": "부산 해운대",
+  "courses": [
+   "풀",
+   "10K"
+  ],
+  "regStatus": "공고전",
+  "regNote": "일정·접수 미공개",
+  "url": "https://www.busanmarathon.com/",
+  "highlight": "광안대교 코스",
+  "note": "2026년 기준 예상 (공식 공고 전)"
+ },
+ {
+  "id": "singapore-2027",
+  "name": "BYD 싱가포르 인터내셔널 마라톤",
+  "date": "2027-12-05",
+  "confirmed": false,
+  "dateLabel": "2027-12-05 (일) 예상",
+  "region": "intl",
+  "city": "싱가포르",
+  "courses": [
+   "풀",
+   "하프",
+   "10K"
+  ],
+  "regStatus": "공고전",
+  "regNote": "2027년 12월 첫 주말 개최 발표 · 세부 일정·접수 추후",
+  "url": "https://singaporeinternationalmarathon.com/",
+  "highlight": "밤 출발 · 마리나베이 야경 코스",
+  "note": "2026-12-06 개최 기준 예상 (공식 공고 전)"
+ },
+ {
+  "id": "honolulu-2027",
+  "name": "호놀룰루 마라톤",
+  "date": "2027-12-12",
+  "confirmed": true,
+  "dateLabel": "2027-12-12 (일)",
+  "region": "intl",
+  "city": "미국 하와이",
+  "courses": [
+   "풀",
+   "10K"
+  ],
+  "regStatus": "접수중",
+  "regNote": "2026-12-14 오픈 · 시간 제한 없음",
+  "url": "https://www.honolulumarathon.org",
+  "highlight": "와이키키 일출 · 세계에서 가장 경치 좋은 코스",
+  "note": ""
+ },
+ {
+  "id": "jinju-2027",
+  "name": "진주마라톤",
+  "date": "2027-12-12",
+  "confirmed": false,
+  "dateLabel": "2027-12-12 (일) 예상",
+  "region": "domestic",
+  "city": "경남 진주",
+  "courses": [
+   "풀",
+   "하프",
+   "10K",
+   "5K"
+  ],
+  "regStatus": "공고전",
+  "regNote": "접수 2027-10월 예상",
+  "url": "https://www.jinma.co.kr/ko/",
+  "highlight": "진주",
+  "note": "2026년 12월 개최 기준 예상 (공식 공고 전)"
+ },
+ {
+  "id": "season-final-2027",
+  "name": "시즌마감마라톤",
+  "date": "2027-12-12",
+  "confirmed": false,
+  "dateLabel": "2027-12-12 (일) 예상",
+  "region": "domestic",
+  "city": "인천",
+  "courses": [
+   "하프",
+   "10K",
+   "5K"
+  ],
+  "regStatus": "공고전",
+  "regNote": "접수 2027-11월 예상",
+  "url": "https://42195race.com/",
+  "highlight": "인천 아시아드경기장 북측 광장",
+  "note": "2026-12-13 개최 기준 예상 (공식 공고 전)"
+ },
+ {
+  "id": "chiangmai-2027",
+  "name": "치앙마이 마라톤",
+  "date": "2027-12-19",
+  "confirmed": true,
+  "dateLabel": "2027-12-19 (일)",
+  "region": "intl",
+  "city": "태국 치앙마이",
+  "courses": [
+   "풀",
+   "하프",
+   "10K"
+  ],
+  "regStatus": "공고전",
+  "regNote": "2027-12-19 개최 (AIMS) · 접수 일정 확인 필요",
+  "url": "https://www.chiangmaimarathon.com/",
+  "highlight": "올드시티 성벽 코스",
+  "note": ""
+ },
+ {
+  "id": "taipei-2027",
+  "name": "타이베이 마라톤",
+  "date": "2027-12-19",
+  "confirmed": true,
+  "dateLabel": "2027-12-19 (일)",
+  "region": "intl",
+  "city": "대만 타이베이",
+  "courses": [
+   "풀",
+   "하프"
+  ],
+  "regStatus": "공고전",
+  "regNote": "2027-12-19 개최 (AIMS) · 접수 일정 확인 필요",
+  "url": "https://www.taipeicitymarathon.com/",
+  "highlight": "시민대로→타이베이 아레나",
+  "note": ""
+ },
+ {
+  "id": "newyear-sunrise-2027",
+  "name": "2027 새해일출",
+  "date": "2027-01-01",
+  "confirmed": true,
+  "dateLabel": "2027-01-01 (금)",
+  "region": "domestic",
+  "city": "서울 신정교",
+  "courses": [
+   "하프",
+   "10K",
+   "5K"
+  ],
+  "regStatus": "마감",
+  "regNote": "2026-10-28~2026-12-08 접수 종료",
+  "url": "http://www.xn--zl2bt5ndwfh3g20k.kr/",
+  "highlight": "신정교하부육상트랙구장 · 새해 첫날",
+  "note": "",
+  "infoUrl": "https://www.everytrail.co.kr/marathon/new-year-sunrise-run-2027"
+ },
+ {
+  "id": "newyear-naked-2027",
+  "name": "제19회 전국새해알몸마라톤",
+  "date": "2027-01-03",
+  "confirmed": true,
+  "dateLabel": "2027-01-03 (일)",
+  "region": "domestic",
+  "city": "대구 수성",
+  "courses": [
+   "10K",
+   "5K"
+  ],
+  "regStatus": "마감",
+  "regNote": "2026-10-28~2026-12-10 접수 종료",
+  "url": "http://r.dgrunner.co.kr/",
+  "highlight": "대구 수성구 · 10K·5K",
+  "note": "",
+  "infoUrl": "https://www.everytrail.co.kr/marathon/marathon-20270103-303"
+ },
+ {
+  "id": "bangkok-2027",
+  "name": "방콕 마라톤 2027",
+  "date": "2027-01-10",
+  "confirmed": true,
+  "dateLabel": "2027-01-10 (일)",
+  "region": "intl",
+  "city": "태국 방콕",
+  "courses": [
+   "풀",
+   "하프",
+   "10K"
+  ],
+  "regStatus": "마감",
+  "regNote": "2026-09-29~2026-10-30 접수 종료",
+  "url": "https://www.bkkmarathon.com/",
+  "highlight": "방콕 · 풀·하프·10K",
+  "note": ""
+ },
+ {
+  "id": "cebu-2027",
+  "name": "세부 마라톤 2027",
+  "date": "2027-01-10",
+  "confirmed": true,
+  "dateLabel": "2027-01-10 (일)",
+  "region": "intl",
+  "city": "필리핀 세부",
+  "courses": [
+   "풀",
+   "하프",
+   "10K",
+   "5K"
+  ],
+  "regStatus": "마감",
+  "regNote": "2026-10-26~2026-11-11 접수 종료",
+  "url": "https://www.cebumarathon.com.ph/",
+  "highlight": "세부 · 풀·하프·10K·5K",
+  "note": ""
+ },
+ {
+  "id": "jecheon-naked-2027",
+  "name": "제19회 제천의림지삼한초록길 알몸마라톤",
+  "date": "2027-01-10",
+  "confirmed": true,
+  "dateLabel": "2027-01-10 (일)",
+  "region": "domestic",
+  "city": "충북 제천",
+  "courses": [
+   "7K"
+  ],
+  "regStatus": "접수중",
+  "regNote": "2026-11-14~2026-12-31 접수 중",
+  "url": "https://jcaaf.com/",
+  "highlight": "제천 의림지박물관 광장 · 7K",
+  "note": ""
+ },
+ {
+  "id": "ishigaki-2027",
+  "name": "이시가키섬 마라톤 2027",
+  "date": "2027-01-17",
+  "confirmed": true,
+  "dateLabel": "2027-01-17 (일)",
+  "region": "intl",
+  "city": "일본 이시가키섬",
+  "courses": [
+   "풀",
+   "하프",
+   "10K"
+  ],
+  "regStatus": "마감",
+  "regNote": "2026-09-08~2026-10-30 접수 종료",
+  "url": "https://www.ishigakijima-marathon.jp/",
+  "highlight": "이시가키섬 · 풀·하프·10K",
+  "note": ""
+ },
+ {
+  "id": "snowtrail-taebaek-2027",
+  "name": "스노우 트레일 런 태백 2027",
+  "date": "2027-01-24",
+  "confirmed": true,
+  "dateLabel": "2027-01-24 (일)",
+  "region": "domestic",
+  "city": "강원 태백",
+  "courses": [
+   "17K"
+  ],
+  "regStatus": "접수중",
+  "regNote": "2026-11-25~2026-12-31 접수 중",
+  "url": "https://snowtrail.kr/",
+  "highlight": "태백 고원체육관 · 17K 스노우 트레일",
+  "note": ""
+ },
+ {
+  "id": "daegwallyeong-winter-2027",
+  "name": "대관령시리즈 겨울편 트레일런&트레킹",
+  "date": "2027-01-30",
+  "confirmed": true,
+  "dateLabel": "2027-01-30 (토)",
+  "region": "domestic",
+  "city": "강원 평창",
+  "courses": [
+   "10K",
+   "5K",
+   "1.2K",
+   "0.6K"
+  ],
+  "regStatus": "접수중",
+  "regNote": "2026-11-23~2027-01-08 접수 중",
+  "url": "https://daegwallyeongrun.com/ko",
+  "highlight": "대관령 하늘목장 · 10K·5K·1.2K·0.6K",
+  "note": ""
+ },
+ {
+  "id": "pyeongchang-daegwallyeong-naked-2027",
+  "name": "2027 평창 대관령 알몸마라톤",
+  "date": "2027-01-31",
+  "confirmed": true,
+  "dateLabel": "2027-01-31 (일)",
+  "region": "domestic",
+  "city": "강원 평창",
+  "courses": [
+   "10K",
+   "5K"
+  ],
+  "regStatus": "접수중",
+  "regNote": "2026-11-19~2027-01-31 접수 중",
+  "url": "https://mara1080.com/event/d243ad5f-f193-4e72-9c7e-c46969437cf8",
+  "highlight": "대관령눈꽃축제장 · 10K·5K",
+  "note": ""
+ },
+ {
+  "id": "goheung-nuriho-2027",
+  "name": "2027 전마협 고흥 누리호 마라톤대회",
+  "date": "2027-02-13",
+  "confirmed": true,
+  "dateLabel": "2027-02-13 (토)",
+  "region": "domestic",
+  "city": "전남 고흥",
+  "courses": [
+   "10K",
+   "5K"
+  ],
+  "regStatus": "마감",
+  "regNote": "2026-10-16~2026-12-01 접수 종료",
+  "url": "https://mara1080.com/event/c0c0a4a4-eb54-4f93-a0b8-f21d9b2bd168",
+  "highlight": "고흥만 수변노을공원 · 10K·5K",
+  "note": ""
+ },
+ {
+  "id": "chocorun-2027",
+  "name": "초코런",
+  "date": "2027-02-14",
+  "confirmed": true,
+  "dateLabel": "2027-02-14 (일)",
+  "region": "domestic",
+  "city": "서울 신정교",
+  "courses": [
+   "10K",
+   "5K"
+  ],
+  "regStatus": "접수중",
+  "regNote": "2026-11-25 접수 시작 · 환불 마감 2027-01-27",
+  "url": "http://www.chocorun.kr/",
+  "highlight": "신정교하부육상트랙구장 · 10K·5K",
+  "note": "공식 홈페이지 공지: 2026-11-25 접수 시작",
+  "infoUrl": "https://www.everytrail.co.kr/marathon/choco-run-2027"
+ },
+ {
+  "id": "daegu-bungeoppang-trail-2027",
+  "name": "2027 대구 붕어빵트레일",
+  "date": "2027-02-14",
+  "confirmed": true,
+  "dateLabel": "2027-02-14 (일)",
+  "region": "domestic",
+  "city": "대구",
+  "courses": [
+   "22K"
+  ],
+  "regStatus": "접수중",
+  "regNote": "2026-12-01~2027-02-13 접수 중",
+  "url": "http://www.mtrailrun.kr/run/1000.asp?T=3&wgu=1&wma=339",
+  "highlight": "앞산 강당골입구 · 22K 트레일",
+  "note": ""
+ },
+ {
+  "id": "hope-youth-run-2027",
+  "name": "2027 희망 청춘 런",
+  "date": "2027-02-20",
+  "confirmed": true,
+  "dateLabel": "2027-02-20 (토)",
+  "region": "domestic",
+  "city": "서울 신정교",
+  "courses": [
+   "하프",
+   "10K",
+   "5K"
+  ],
+  "regStatus": "접수중",
+  "regNote": "2026-11-04~2027-02-11 접수 중",
+  "url": "https://hope-young.kr/",
+  "highlight": "신정교 하부 영롱이 억새구장 · 하프·10K·5K",
+  "note": ""
+ },
+ {
+  "id": "jeonma-cheongju-0220-2027",
+  "name": "2027 전마협 청주 무심천 투데이 마라톤 (2/20)",
+  "date": "2027-02-20",
+  "confirmed": true,
+  "dateLabel": "2027-02-20 (토)",
+  "region": "domestic",
+  "city": "충북 청주",
+  "courses": [
+   "하프",
+   "10K",
+   "5K"
+  ],
+  "regStatus": "마감",
+  "regNote": "2026-09-16~2026-12-20 접수 종료",
+  "url": "https://mara1080.com/event/3a1225a6-b473-4fb7-8f26-cda304cff617",
+  "highlight": "청주 무심천 롤러스케이트장 · 하프·10K·5K",
+  "note": "청주 무심천 2일 운영 (2/20 하프·10K·5K / 2/21 풀·하프·10K·5K)"
+ },
+ {
+  "id": "saipan-2027",
+  "name": "스케쳐스 사이판 마라톤 2027",
+  "date": "2027-02-20",
+  "confirmed": true,
+  "dateLabel": "2027-02-20 (토)",
+  "region": "intl",
+  "city": "사이판",
+  "courses": [
+   "풀",
+   "하프",
+   "10K",
+   "5K"
+  ],
+  "regStatus": "접수중",
+  "regNote": "2026-12-14~2027-02-17 접수 중",
+  "url": "https://www.mymarianas.com/saipan-marathon/",
+  "highlight": "사이판 · 풀·하프·10K·5K",
+  "note": "",
+  "infoUrl": "https://raceroster.com/events/2027/167829/skechers-saipan-marathon-2027"
+ },
+ {
+  "id": "jeonma-cheongju-0221-2027",
+  "name": "2027 전마협 청주 무심천 투데이 마라톤 (2/21)",
+  "date": "2027-02-21",
+  "confirmed": true,
+  "dateLabel": "2027-02-21 (일)",
+  "region": "domestic",
+  "city": "충북 청주",
+  "courses": [
+   "풀",
+   "하프",
+   "10K",
+   "5K"
+  ],
+  "regStatus": "접수중",
+  "regNote": "2026-09-17~2026-12-31 접수 중",
+  "url": "https://mara1080.com/event/b1aef378-cf4a-43b9-b2fd-a2d1ae33bc15",
+  "highlight": "청주 무심천 롤러스케이트장 · 풀·하프·10K·5K",
+  "note": "청주 무심천 2일 운영 (2/20 하프·10K·5K / 2/21 풀·하프·10K·5K)"
+ },
+ {
+  "id": "runten-sejong-10k-2027",
+  "name": "런텐 세종 전국 10K 대회",
+  "date": "2027-02-27",
+  "confirmed": true,
+  "dateLabel": "2027-02-27 (토)",
+  "region": "domestic",
+  "city": "세종",
+  "courses": [
+   "10K",
+   "5K"
+  ],
+  "regStatus": "접수중",
+  "regNote": "2026-11-24~2027-01-31 접수 중",
+  "url": "https://runten.co.kr/",
+  "highlight": "금강 러닝성지 · 10K·5K",
+  "note": ""
+ },
+ {
+  "id": "jeongeup-donghak-2027",
+  "name": "2027 정읍동학마라톤",
+  "date": "2027-02-28",
+  "confirmed": true,
+  "dateLabel": "2027-02-28 (일)",
+  "region": "domestic",
+  "city": "전북 정읍",
+  "courses": [
+   "풀",
+   "30K",
+   "10K",
+   "5K"
+  ],
+  "regStatus": "접수중",
+  "regNote": "2026-11-17~2027-01-20 접수 중",
+  "url": "https://jp.myrunup.kr/",
+  "highlight": "정읍 체육트레이닝센터 · 풀·30K·10K·5K",
+  "note": ""
+ },
+ {
+  "id": "nobul-seoul-2027",
+  "name": "제11회 산불조심한국 서울마라톤",
+  "date": "2027-02-28",
+  "confirmed": true,
+  "dateLabel": "2027-02-28 (일)",
+  "region": "domestic",
+  "city": "서울 수서",
+  "courses": [
+   "풀",
+   "하프",
+   "10K",
+   "6K"
+  ],
+  "regStatus": "접수중",
+  "regNote": "2026-11-08~2027-01-31 접수 중",
+  "url": "https://www.nobulrun.com/",
+  "highlight": "수서 광평교 · 풀·하프·10K·6K",
+  "note": ""
+ },
+ {
+  "id": "seodaemun-independence-2027",
+  "name": "서대문독립민주마라톤",
+  "date": "2027-03-01",
+  "confirmed": true,
+  "dateLabel": "2027-03-01 (월)",
+  "region": "domestic",
+  "city": "서울 서대문",
+  "courses": [
+   "10K",
+   "5K",
+   "3.1K"
+  ],
+  "regStatus": "접수중",
+  "regNote": "2026-12-17~2027-01-28 접수 중",
+  "url": "https://sdmrun.com/",
+  "highlight": "서대문형무소역사관 · 10K·5K·3.1K",
+  "note": ""
+ },
+ {
+  "id": "anyangcheon-spring-2027",
+  "name": "2027 안양천 새봄맞이 마라톤",
+  "date": "2027-03-06",
+  "confirmed": true,
+  "dateLabel": "2027-03-06 (토)",
+  "region": "domestic",
+  "city": "서울 신정교",
+  "courses": [
+   "하프",
+   "10K",
+   "5K"
+  ],
+  "regStatus": "접수중",
+  "regNote": "2026-12-09~2027-02-28 접수 중",
+  "url": "https://new-spring.kr/",
+  "highlight": "신정교 하부 영롱이 억새구장 · 하프·10K·5K",
+  "note": ""
+ },
+ {
+  "id": "ahn-junggeun-peace-2027",
+  "name": "제15회 안중근 평화 마라톤",
+  "date": "2027-03-07",
+  "confirmed": true,
+  "dateLabel": "2027-03-07 (일)",
+  "region": "domestic",
+  "city": "서울 여의도",
+  "courses": [
+   "하프",
+   "10K",
+   "5K"
+  ],
+  "regStatus": "접수중",
+  "regNote": "2026-12-04~2027-02-28 접수 중",
+  "url": "https://ajgrun.kr/",
+  "highlight": "여의도한강공원 물빛광장 · 하프·10K·5K",
+  "note": ""
+ },
+ {
+  "id": "bucheon-10k-2027",
+  "name": "2027 부천국제10km로드레이스",
+  "date": "2027-03-07",
+  "confirmed": true,
+  "dateLabel": "2027-03-07 (일)",
+  "region": "domestic",
+  "city": "경기 부천",
+  "courses": [
+   "10K",
+   "3.5K 건강달리기"
+  ],
+  "regStatus": "접수중",
+  "regNote": "2026-11-10~2027-01-06 접수 중",
+  "url": "https://bskrun.co.kr/",
+  "highlight": "부천시청 차없는거리 · 10K·3.5K 건강달리기",
+  "note": ""
+ },
+ {
+  "id": "geumsan-insam-wellbeing-2027",
+  "name": "2027 금산 인삼 웰빙 마라톤대회",
+  "date": "2027-03-13",
+  "confirmed": true,
+  "dateLabel": "2027-03-13 (토)",
+  "region": "domestic",
+  "city": "충남 금산",
+  "courses": [
+   "하프",
+   "10K",
+   "5K"
+  ],
+  "regStatus": "접수중",
+  "regNote": "2026-10-29~2026-12-31 접수 중",
+  "url": "https://mara1080.com/event/6397382b-be8d-4aee-b724-68f9fad03f29",
+  "highlight": "금산인삼엑스포주차장 · 하프·10K·5K",
+  "note": ""
+ },
+ {
+  "id": "korea-open-race-2027",
+  "name": "제5회 코리아 오픈 레이스",
+  "date": "2027-03-13",
+  "confirmed": true,
+  "dateLabel": "2027-03-13 (토)",
+  "region": "domestic",
+  "city": "서울 뚝섬",
+  "courses": [
+   "하프",
+   "10K",
+   "5K"
+  ],
+  "regStatus": "접수중",
+  "regNote": "2026-12-18~2027-01-31 접수 중",
+  "url": "https://www.koreaopenrace.com/",
+  "highlight": "뚝섬한강공원 수변광장 · 하프·10K·5K",
+  "note": ""
+ },
+ {
+  "id": "nagoya-women-2027",
+  "name": "나고야 위민스 마라톤 2027",
+  "date": "2027-03-14",
+  "confirmed": true,
+  "dateLabel": "2027-03-14 (일)",
+  "region": "intl",
+  "city": "일본 나고야",
+  "courses": [
+   "풀"
+  ],
+  "regStatus": "마감",
+  "regNote": "2026-10-12~2026-10-30 접수 종료",
+  "url": "https://womens-marathon.nagoya/en/",
+  "highlight": "나고야 · 풀",
+  "note": ""
+ },
+ {
+  "id": "namsan-woojeong-2027",
+  "name": "제15회 산불예방 남산 우정마라톤",
+  "date": "2027-03-14",
+  "confirmed": true,
+  "dateLabel": "2027-03-14 (일)",
+  "region": "domestic",
+  "city": "서울 중구",
+  "courses": [
+   "15K"
+  ],
+  "regStatus": "접수중",
+  "regNote": "2026-11-29~2027-02-14 접수 중",
+  "url": "http://koreatrail.net/home/main.php?link=event&einc=eindex&opp=20260326180029&csno=20220129141659",
+  "highlight": "장충단공원 · 15K",
+  "note": "",
+  "infoUrl": "https://www.everytrail.co.kr/marathon/namsan-wildfire-prevention-marathon-2027"
+ },
+ {
+  "id": "tokushima-2027",
+  "name": "도쿠시마 마라톤 2027",
+  "date": "2027-03-14",
+  "confirmed": true,
+  "dateLabel": "2027-03-14 (일)",
+  "region": "intl",
+  "city": "일본 도쿠시마",
+  "courses": [
+   "풀"
+  ],
+  "regStatus": "마감",
+  "regNote": "2026-11-06~2026-12-20 접수 종료",
+  "url": "https://ko.tokushima-marathon.jp/",
+  "highlight": "도쿠시마 · 풀",
+  "note": ""
+ },
+ {
+  "id": "youth-race-2027",
+  "name": "제2회 청춘레이스",
+  "date": "2027-03-14",
+  "confirmed": true,
+  "dateLabel": "2027-03-14 (일)",
+  "region": "domestic",
+  "city": "서울 성북",
+  "courses": [
+   "하프",
+   "10K",
+   "5K"
+  ],
+  "regStatus": "접수중",
+  "regNote": "2026-12-01~2027-03-07 접수 중",
+  "url": "https://youngrace.kr/",
+  "highlight": "우이천 다목적광장 · 하프·10K·5K",
+  "note": ""
+ },
+ {
+  "id": "asan-hope-sharing-2027",
+  "name": "2027 아산희망나눔 마라톤",
+  "date": "2027-03-21",
+  "confirmed": true,
+  "dateLabel": "2027-03-21 (일)",
+  "region": "domestic",
+  "city": "충남 아산",
+  "courses": [
+   "10K",
+   "5K",
+   "걷기"
+  ],
+  "regStatus": "접수중",
+  "regNote": "2026-12-04~2027-03-20 접수 중",
+  "url": "https://asanhope2027.imweb.me/",
+  "highlight": "아산 은행나무길 · 10K·5K·걷기",
+  "note": ""
+ },
+ {
+  "id": "chuncheon-soyanggang-2027",
+  "name": "제2회 입춘대길 춘천 소양강마라톤대회",
+  "date": "2027-03-27",
+  "confirmed": true,
+  "dateLabel": "2027-03-27 (토)",
+  "region": "domestic",
+  "city": "강원 춘천",
+  "courses": [
+   "10K",
+   "5K"
+  ],
+  "regStatus": "접수중",
+  "regNote": "2026-12-02~2027-02-12 접수 중",
+  "url": "https://ccpmarathon.kr/spring/",
+  "highlight": "춘천 · 10K·5K",
+  "note": ""
+ },
+ {
+  "id": "kimdaejung-peace-2027",
+  "name": "제12회 김대중 평화 마라톤",
+  "date": "2027-03-27",
+  "confirmed": true,
+  "dateLabel": "2027-03-27 (토)",
+  "region": "domestic",
+  "city": "서울 뚝섬",
+  "courses": [
+   "하프",
+   "10K",
+   "5K"
+  ],
+  "regStatus": "접수중",
+  "regNote": "2026-12-01~2027-03-21 접수 중",
+  "url": "https://kdjrun.kr/",
+  "highlight": "뚝섬한강공원 수변무대 · 하프·10K·5K",
+  "note": ""
+ },
+ {
+  "id": "goyang-half-2027",
+  "name": "2027 고양특례시 하프마라톤",
+  "date": "2027-03-28",
+  "confirmed": true,
+  "dateLabel": "2027-03-28 (일)",
+  "region": "domestic",
+  "city": "경기 고양",
+  "courses": [
+   "하프"
+  ],
+  "regStatus": "접수예정",
+  "regNote": "2027-01-14 14:00 ~ 2027-02-19 17:00 접수 예정",
+  "regOpenDate": "2027-01-14",
+  "url": "https://www.goyangmarathon.com/",
+  "highlight": "고양종합운동장 · 하프",
+  "note": ""
+ },
+ {
+  "id": "burningrun-2027",
+  "name": "버닝런 2027",
+  "date": "2027-04-03",
+  "confirmed": true,
+  "dateLabel": "2027-04-03 (토)",
+  "region": "domestic",
+  "city": "서울 여의도",
+  "courses": [
+   "10K",
+   "7K",
+   "5K"
+  ],
+  "regStatus": "접수예정",
+  "regNote": "2027-01-04 10:00 ~ 2027-03-02 17:00 접수 예정",
+  "regOpenDate": "2027-01-04",
+  "url": "https://www.burningrun.co.kr/",
+  "highlight": "여의도 한강공원 너른들판 · 10K·7K·5K",
+  "note": ""
+ },
+ {
+  "id": "jangsu-trail-spring-2027",
+  "name": "장수트레일레이스 Spring 노스페이스",
+  "date": "2027-04-03",
+  "confirmed": true,
+  "dateLabel": "2027-04-03 (토)",
+  "region": "domestic",
+  "city": "전북 장수",
+  "courses": [
+   "JTR 70"
+  ],
+  "regStatus": "접수중",
+  "regNote": "2026-12-02~2027-02-28 접수 중",
+  "url": "https://rocknrun.kr/",
+  "highlight": "장수종합경기장 · JTR 70 트레일",
+  "note": ""
+ },
+ {
+  "id": "berlin-half-2027",
+  "name": "제너럴리 베를린 하프 마라톤",
+  "date": "2027-04-04",
+  "confirmed": true,
+  "dateLabel": "2027-04-04 (일)",
+  "region": "intl",
+  "city": "독일 베를린",
+  "courses": [
+   "하프"
+  ],
+  "regStatus": "접수중",
+  "regNote": "2026-12-23~2027-02-26 접수 중",
+  "url": "https://www.generali-berliner-halbmarathon.de/en/",
+  "highlight": "베를린 · 하프",
+  "note": ""
+ },
+ {
+  "id": "seoul-spring-flower-race-2027",
+  "name": "2027 서울봄꽃레이스",
+  "date": "2027-04-04",
+  "confirmed": true,
+  "dateLabel": "2027-04-04 (일)",
+  "region": "domestic",
+  "city": "서울 신정교",
+  "courses": [
+   "하프",
+   "10K",
+   "5K"
+  ],
+  "regStatus": "접수중",
+  "regNote": "2026-12-25~2027-03-15 접수 중",
+  "url": "http://www.xn--js0b99nl8d01ed7b48jylb.kr/",
+  "highlight": "신정교하부육상트랙구장 · 하프·10K·5K",
+  "note": "",
+  "infoUrl": "https://www.everytrail.co.kr/marathon/seoul-spring-flower-race-2027"
+ },
+ {
+  "id": "cheongnamdae-ultra-2027",
+  "name": "제23회 청남대울트라마라톤대회",
+  "date": "2027-04-10",
+  "confirmed": true,
+  "dateLabel": "2027-04-10 (토)",
+  "region": "domestic",
+  "city": "충북 청주",
+  "courses": [
+   "100K"
+  ],
+  "regStatus": "접수예정",
+  "regNote": "2027-01-01 10:00 ~ 2027-02-28 17:00 접수 예정",
+  "regOpenDate": "2027-01-01",
+  "url": "https://cndu.kr/",
+  "highlight": "청남대 · 100K 울트라",
+  "note": ""
+ },
+ {
+  "id": "yangcheon-marathon-2027",
+  "name": "제16회 양천마라톤대회",
+  "date": "2027-04-10",
+  "confirmed": true,
+  "dateLabel": "2027-04-10 (토)",
+  "region": "domestic",
+  "city": "서울 양천",
+  "courses": [
+   "하프",
+   "10K",
+   "5K"
+  ],
+  "regStatus": "접수예정",
+  "regNote": "2027-01-16 10:00 ~ 2027-02-01 17:00 접수 예정",
+  "regOpenDate": "2027-01-16",
+  "url": "https://ycrun.com/",
+  "highlight": "목동 안양천 해마루축구장 · 하프·10K·5K",
+  "note": ""
+ },
+ {
+  "id": "anyangcheon-cherry-2027",
+  "name": "제2회 안양천 벚꽃 마라톤",
+  "date": "2027-04-11",
+  "confirmed": true,
+  "dateLabel": "2027-04-11 (일)",
+  "region": "domestic",
+  "city": "서울 신정교",
+  "courses": [
+   "하프",
+   "10K",
+   "5K"
+  ],
+  "regStatus": "접수중",
+  "regNote": "2026-12-09~2027-04-04 접수 중",
+  "url": "https://flowerrun.kr/",
+  "highlight": "안양천 영롱이 억새구장 · 하프·10K·5K",
+  "note": ""
+ },
+ {
+  "id": "buan-beach-2027",
+  "name": "2027 부안해변마라톤",
+  "date": "2027-04-11",
+  "confirmed": true,
+  "dateLabel": "2027-04-11 (일)",
+  "region": "domestic",
+  "city": "전북 부안",
+  "courses": [
+   "하프",
+   "10K",
+   "5K"
+  ],
+  "regStatus": "접수중",
+  "regNote": "2026-12-30 00:10 ~ 2027-02-28 18:00 (선착순 4,000명)",
+  "regOpenDate": "2026-12-30",
+  "url": "https://buan.myrunup.kr/",
+  "highlight": "변산해수욕장 · 하프·10K·5K",
+  "note": ""
+ },
+ {
+  "id": "gorae-marathon-2027",
+  "name": "2027 고래마라톤",
+  "date": "2027-04-11",
+  "confirmed": true,
+  "dateLabel": "2027-04-11 (일)",
+  "region": "domestic",
+  "city": "울산",
+  "courses": [
+   "하프",
+   "10K",
+   "5K"
+  ],
+  "regStatus": "접수중",
+  "regNote": "2026-12-21~2027-04-11 접수 중",
+  "url": "https://gorae-2027-load-check.poisedname32.chatgpt.site/",
+  "highlight": "태화강 둔치 · 하프·10K·5K",
+  "note": ""
+ },
+ {
+  "id": "muan-sunset-2027",
+  "name": "2027 무안 해안 노을길 걷기 및 마라톤",
+  "date": "2027-04-17",
+  "confirmed": true,
+  "dateLabel": "2027-04-17 (토)",
+  "region": "domestic",
+  "city": "전남 무안",
+  "courses": [
+   "하프",
+   "10K",
+   "5K"
+  ],
+  "regStatus": "접수중",
+  "regNote": "2026-12-16~2027-03-31 접수 중",
+  "url": "https://mara1080.com/event/d596615e-cf32-4f20-bdbe-13b633f51c4e",
+  "highlight": "무안 낙지공원 · 하프·10K·5K",
+  "note": ""
+ },
+ {
+  "id": "mudeungsan-doubleheart-trail-2027",
+  "name": "제4회 무등산더블하트국제트레일런",
+  "date": "2027-04-18",
+  "confirmed": true,
+  "dateLabel": "2027-04-18 (일)",
+  "region": "domestic",
+  "city": "광주",
+  "courses": [
+   "36K",
+   "16K"
+  ],
+  "regStatus": "접수중",
+  "regNote": "2026-12-04~2027-03-30 접수 중",
+  "url": "https://www.cuk-sports.com/",
+  "highlight": "조선대학교 출발 · 36K·16K 트레일",
+  "note": ""
+ },
+ {
+  "id": "nanum-race-yongin-2027",
+  "name": "2027 나눔 레이스 인 용인",
+  "date": "2027-04-18",
+  "confirmed": true,
+  "dateLabel": "2027-04-18 (일)",
+  "region": "domestic",
+  "city": "경기 용인",
+  "courses": [
+   "15K",
+   "10K",
+   "5K"
+  ],
+  "regStatus": "마감",
+  "regNote": "2026-12-01~2026-12-15 접수 종료",
+  "url": "https://nanumrun.or.kr/main.php",
+  "highlight": "용인 세리박 위드 용인 · 15K·10K·5K",
+  "note": ""
+ },
+ {
+  "id": "gangneung-heonhwaro-11k-2027",
+  "name": "2027 강릉 옥계헌화로11k RUN",
+  "date": "2027-04-24",
+  "confirmed": true,
+  "dateLabel": "2027-04-24 (토)",
+  "region": "domestic",
+  "city": "강원 강릉",
+  "courses": [
+   "11K"
+  ],
+  "regStatus": "접수예정",
+  "regNote": "2027-01-11 10:00 ~ 2027-02-15 17:00 접수 예정",
+  "regOpenDate": "2027-01-11",
+  "url": "https://www.xn--11k-9o7l940cuub9v9gd5a.com/",
+  "highlight": "강릉시 옥계면 · 11K",
+  "note": ""
+ },
+ {
+  "id": "seocheon-2027",
+  "name": "2027 서천마라톤",
+  "date": "2027-04-24",
+  "confirmed": true,
+  "dateLabel": "2027-04-24 (토)",
+  "region": "domestic",
+  "city": "충남 서천",
+  "courses": [
+   "하프",
+   "10K",
+   "5K",
+   "3K"
+  ],
+  "regStatus": "접수중",
+  "regNote": "2026-12-22~2027-02-28 접수 중",
+  "url": "http://scrun.co.kr/",
+  "highlight": "서천종합운동장 · 하프·10K·5K·3K",
+  "note": "",
+  "infoUrl": "https://www.everytrail.co.kr/marathon/seocheon-marathon-2027"
+ },
+ {
+  "id": "ulsan-couple-2027",
+  "name": "제25회 울산커플마라톤",
+  "date": "2027-04-25",
+  "confirmed": true,
+  "dateLabel": "2027-04-25 (일)",
+  "region": "domestic",
+  "city": "울산",
+  "courses": [
+   "10K",
+   "5K"
+  ],
+  "regStatus": "접수예정",
+  "regNote": "2027-01-06 10:00 ~ 2027-02-14 17:00 접수 예정",
+  "regOpenDate": "2027-01-06",
+  "url": "http://run.ksilbo.co.kr/main.html",
+  "highlight": "울산대공원 남문광장 · 10K·5K",
+  "note": "",
+  "infoUrl": "https://www.everytrail.co.kr/marathon/ulsan-couple-marathon-2027"
+ },
+ {
+  "id": "daejeon-hanbat-ultra-2027",
+  "name": "제20회 대전한밭 울트라마라톤",
+  "date": "2027-05-08",
+  "confirmed": true,
+  "dateLabel": "2027-05-08 (토)",
+  "region": "domestic",
+  "city": "대전",
+  "courses": [
+   "100K",
+   "50K"
+  ],
+  "regStatus": "접수중",
+  "regNote": "2026-12-22~2027-04-16 접수 중",
+  "url": "http://dhultra.kr/",
+  "highlight": "대전 서구 둔산대로 · 100K·50K 울트라",
+  "note": "",
+  "infoUrl": "https://www.everytrail.co.kr/marathon/daejeon-hanbat-ultra-marathon-2027"
+ },
+ {
+  "id": "jirisan-utmb-2027",
+  "name": "제39회 지리산 UTMB INDEX 및 ITRA",
+  "date": "2027-05-16",
+  "confirmed": true,
+  "dateLabel": "2027-05-16 (일)",
+  "region": "domestic",
+  "city": "전남 구례",
+  "courses": [
+   "48K",
+   "40K"
+  ],
+  "regStatus": "접수중",
+  "regNote": "2026-11-08~2027-04-30 접수 중",
+  "url": "http://koreatrail.net/home/main.php?link=event&einc=eindex&csno=20150930092416&opp=20260512131700",
+  "highlight": "화엄사 주차장 · 48K·40K 트레일",
+  "note": ""
+ },
+ {
+  "id": "sunmoon-hope-sharing-2027",
+  "name": "2027 선문대 희망나눔 마라톤",
+  "date": "2027-05-16",
+  "confirmed": true,
+  "dateLabel": "2027-05-16 (일)",
+  "region": "domestic",
+  "city": "충남 아산",
+  "courses": [
+   "10K",
+   "5K"
+  ],
+  "regStatus": "접수중",
+  "regNote": "2026-12-15~2027-04-30 접수 중",
+  "url": "https://sunmoonrun2027.imweb.me/",
+  "highlight": "선문대학교 · 10K·5K",
+  "note": ""
+ },
+ {
+  "id": "anyangcheon-rose-2027",
+  "name": "제2회 안양천 장미꽃 축제 마라톤",
+  "date": "2027-05-22",
+  "confirmed": true,
+  "dateLabel": "2027-05-22 (토)",
+  "region": "domestic",
+  "city": "서울 신정교",
+  "courses": [
+   "하프",
+   "10K",
+   "5K"
+  ],
+  "regStatus": "접수중",
+  "regNote": "2026-12-09~2027-05-16 접수 중",
+  "url": "https://roserun.kr/",
+  "highlight": "신정교 하부 영롱이 억새구장 · 하프·10K·5K",
+  "note": ""
+ },
+ {
+  "id": "geumgang-ultra-2027",
+  "name": "2027 금강울트라마라톤",
+  "date": "2027-05-22",
+  "confirmed": true,
+  "dateLabel": "2027-05-22 (토)",
+  "region": "domestic",
+  "city": "세종",
+  "courses": [
+   "100K",
+   "50K"
+  ],
+  "regStatus": "접수중",
+  "regNote": "2026-12-01~2027-04-30 접수 중",
+  "url": "https://gultra100k.kr/",
+  "highlight": "금강보행교 남단 수변광장 · 100K·50K 울트라",
+  "note": ""
+ },
+ {
+  "id": "ulaanbaatar-2027",
+  "name": "울란바토르 국제 마라톤",
+  "date": "2027-05-22",
+  "confirmed": true,
+  "dateLabel": "2027-05-22 (토)",
+  "region": "intl",
+  "city": "몽골 울란바토르",
+  "courses": [
+   "풀",
+   "하프",
+   "10K"
+  ],
+  "regStatus": "접수중",
+  "regNote": "2026-11-12~2026-12-31 접수 중",
+  "url": "https://ulaanbaatar.marathon.mn/",
+  "highlight": "울란바토르 · 풀·하프·10K",
+  "note": ""
+ },
+ {
+  "id": "masters-half-2027",
+  "name": "제4회 마스터즈 하프 마라톤",
+  "date": "2027-05-23",
+  "confirmed": true,
+  "dateLabel": "2027-05-23 (일)",
+  "region": "domestic",
+  "city": "서울 뚝섬",
+  "courses": [
+   "하프",
+   "10K",
+   "5K"
+  ],
+  "regStatus": "접수중",
+  "regNote": "2026-12-01~2027-05-23 접수 중",
+  "url": "https://mastershalf.kr/",
+  "highlight": "뚝섬한강공원 수변무대 · 하프·10K·5K",
+  "note": ""
+ },
+ {
+  "id": "saebyeok-riverside-2027",
+  "name": "희망드림 제24회 새벽강변 국제마라톤",
+  "date": "2027-05-23",
+  "confirmed": true,
+  "dateLabel": "2027-05-23 (일)",
+  "region": "domestic",
+  "city": "서울 여의도",
+  "courses": [
+   "하프",
+   "10K",
+   "5K",
+   "3K 가족런"
+  ],
+  "regStatus": "접수예정",
+  "regNote": "2027-01-25 10:00 ~ 2027-02-26 17:00 접수 예정",
+  "regOpenDate": "2027-01-25",
+  "url": "http://amarunsb.com/",
+  "highlight": "여의도 한강 물빛광장 · 하프·10K·5K·3K 가족런",
+  "note": "",
+  "infoUrl": "https://www.everytrail.co.kr/marathon/saebyeokgangbyeon-international-marathon-2027"
+ },
+ {
+  "id": "baekyangsan-forest-2027",
+  "name": "2027 백양산 숲길건강달리기",
+  "date": "2027-05-30",
+  "confirmed": true,
+  "dateLabel": "2027-05-30 (일)",
+  "region": "domestic",
+  "city": "부산",
+  "courses": [
+   "하프",
+   "10K",
+   "6K"
+  ],
+  "regStatus": "접수예정",
+  "regNote": "2027-01-01 10:00 ~ 2027-04-30 17:00 접수 예정",
+  "regOpenDate": "2027-01-01",
+  "url": "http://www.bsama.co.kr/",
+  "highlight": "성지곡 학생문화회관 · 하프·10K·6K",
+  "note": "",
+  "infoUrl": "https://www.everytrail.co.kr/marathon/baegyangsan-forest-run-2027"
+ },
+ {
+  "id": "yeongdeok-beach-2027",
+  "name": "제23회 영덕해변전국마라톤",
+  "date": "2027-06-13",
+  "confirmed": true,
+  "dateLabel": "2027-06-13 (일)",
+  "region": "domestic",
+  "city": "경북 영덕",
+  "courses": [
+   "하프",
+   "10K",
+   "5K"
+  ],
+  "regStatus": "접수예정",
+  "regNote": "2027-01-01 접수 재개 (~2027-03-25) · 2026-12-09 공식 공지",
+  "regOpenDate": "2027-01-01",
+  "url": "http://www.runmp.kr",
+  "highlight": "고래불해수욕장 해안도로 · 하프·10K·5K",
+  "note": "공식 홈페이지 공지: 2026-12-09부터 잠시 접수 중단, 2027-01-01부터 재개",
+  "infoUrl": "https://www.everytrail.co.kr/marathon/yeongdeok-haebyeon-marathon-2027"
+ },
+ {
+  "id": "coolvalley-trail-2027",
+  "name": "2027 쿨밸리트레일레이스",
+  "date": "2027-07-18",
+  "confirmed": true,
+  "dateLabel": "2027-07-18 (일)",
+  "region": "domestic",
+  "city": "전북 장수",
+  "courses": [
+   "18K"
+  ],
+  "regStatus": "접수예정",
+  "regNote": "2027-03-01 10:00 ~ 2027-05-31 17:00 접수 예정",
+  "regOpenDate": "2027-03-01",
+  "url": "https://rocknrun.kr/",
+  "highlight": "장수종합경기장 · 18K 트레일",
+  "note": ""
+ },
+ {
+  "id": "jangsu-night-trail-2027",
+  "name": "2027 장수 나이트 트레일",
+  "date": "2027-08-14",
+  "confirmed": true,
+  "dateLabel": "2027-08-14 (토)",
+  "region": "domestic",
+  "city": "전북 장수",
+  "courses": [
+   "38K"
+  ],
+  "regStatus": "접수예정",
+  "regNote": "2027-04-27 10:00 ~ 2027-07-27 17:00 접수 예정",
+  "regOpenDate": "2027-04-27",
+  "url": "https://rocknrun.kr/",
+  "highlight": "장수종합경기장 · 38K 트레일",
+  "note": ""
+ },
+ {
+  "id": "kim-wanki-utmb-jirisan-2027",
+  "name": "제40회 김완기배 UTMB지리산 종주",
+  "date": "2027-08-15",
+  "confirmed": true,
+  "dateLabel": "2027-08-15 (일)",
+  "region": "domestic",
+  "city": "전남 구례",
+  "courses": [
+   "42K",
+   "40K"
+  ],
+  "regStatus": "접수중",
+  "regNote": "2026-11-29~2027-07-31 접수 중",
+  "url": "http://koreatrail.net/home/main.php",
+  "highlight": "화엄사→중산리 · 42K·40K 트레일",
+  "note": ""
+ },
+ {
+  "id": "jangsu-trail-fall-2027",
+  "name": "장수트레일레이스 Fall with 노스페이스",
+  "date": "2027-09-25",
+  "confirmed": true,
+  "dateLabel": "2027-09-25 (토)",
+  "region": "domestic",
+  "city": "전북 장수",
+  "courses": [
+   "100K",
+   "JTR Miler",
+   "JTR 40J"
+  ],
+  "regStatus": "접수예정",
+  "regNote": "2027-02-10 10:00 ~ 2027-06-10 17:00 접수 예정",
+  "regOpenDate": "2027-02-10",
+  "url": "https://rocknrun.kr/",
+  "highlight": "장수종합경기장 · 100K 울트라 트레일",
+  "note": ""
+ },
+ {
+  "id": "isunshin-trail-2027",
+  "name": "2027 제3회 이순신트레일런",
+  "date": "2027-09-26",
+  "confirmed": true,
+  "dateLabel": "2027-09-26 (일)",
+  "region": "domestic",
+  "city": "충남 아산",
+  "courses": [
+   "60K"
+  ],
+  "regStatus": "접수예정",
+  "regNote": "2027-07-01 10:00 ~ 2027-08-31 17:00 접수 예정",
+  "regOpenDate": "2027-07-01",
+  "url": "http://www.isunshintrail.com/",
+  "highlight": "아산 신정호 공원 · 60K 트레일",
+  "note": ""
+ },
+ {
+  "id": "almaty-2027",
+  "name": "알마티 마라톤 2027",
+  "date": "2027-10-03",
+  "confirmed": true,
+  "dateLabel": "2027-10-03 (일)",
+  "region": "intl",
+  "city": "카자흐스탄 알마티",
+  "courses": [
+   "풀",
+   "하프",
+   "10K"
+  ],
+  "regStatus": "접수중",
+  "regNote": "2026-12-28~2027-03-31 접수 중",
+  "url": "https://almaty-marathon.kz/en/events/almaty_marathon_2027/",
+  "highlight": "알마티 · 풀·하프·10K",
+  "note": ""
+ },
+ {
+  "id": "cheonan-heungtaryeong-ultra-2027",
+  "name": "제7회 천안삼거리 흥타령울트라마라톤",
+  "date": "2027-10-09",
+  "confirmed": true,
+  "dateLabel": "2027-10-09 (토)",
+  "region": "domestic",
+  "city": "충남 천안",
+  "courses": [
+   "100K",
+   "60K"
+  ],
+  "regStatus": "접수예정",
+  "regNote": "2027-02-01 10:00 ~ 2027-09-30 17:00 접수 예정",
+  "regOpenDate": "2027-02-01",
+  "url": "http://www.chultra.kr/",
+  "highlight": "천안삼거리공원 · 100K·60K 울트라",
+  "note": ""
+ },
+ {
+  "id": "gyeongpo-2027",
+  "name": "2027 경포마라톤대회",
+  "date": "2027-10-16",
+  "confirmed": true,
+  "dateLabel": "2027-10-16 (토)",
+  "region": "domestic",
+  "city": "강원 강릉",
+  "courses": [
+   "하프",
+   "10K",
+   "하프단체전"
+  ],
+  "regStatus": "접수예정",
+  "regNote": "2027-06-14 10:00 ~ 2027-07-21 17:00 접수 예정",
+  "regOpenDate": "2027-06-14",
+  "url": "https://www.xn--289av7rnxbd06bmrc.com/",
+  "highlight": "강릉 경포해변 중앙광장 · 하프·10K",
+  "note": ""
+ }
+]
