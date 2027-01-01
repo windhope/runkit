@@ -372,8 +372,8 @@ button { cursor: pointer; }
 }
 .mchips::-webkit-scrollbar { display: none; }
 .mchip {
-  flex: 0 0 auto; display: inline-flex; align-items: center; gap: 4px;
-  min-height: 36px; padding: 0 11px; border-radius: 10px;
+  flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center;
+  min-height: 36px; padding: 0 12px; border-radius: 10px;
   border: 1px solid var(--line); background: var(--card);
   font-size: 13px; font-weight: 700; color: var(--ink); white-space: nowrap;
   transition: background-color .14s ease-out, color .14s ease-out, transform .1s ease-out;
@@ -381,8 +381,6 @@ button { cursor: pointer; }
 .mchip:active { transform: scale(.96); }
 .mchip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-on); }
 .mchip:disabled { opacity: .35; cursor: default; }
-.mchip-n { font-family: var(--cond); font-size: 12.5px; font-weight: 700; opacity: .72; }
-.mchip[aria-pressed="true"] .mchip-n { opacity: .9; }
 .count { font-size: 12.5px; color: var(--quiet); }
 .sync-note {
   margin: 10px 0 6px; padding: 9px 12px; border-radius: 12px;
@@ -1122,7 +1120,7 @@ button { cursor: pointer; }
 .upd-sheet-body ul { margin: 0; padding-left: 17px; display: grid; gap: 5px; font-size: 13px; line-height: 1.48; color: var(--ink); }
 .upd-sheet-body .un-foot { margin: 2px 2px 0; font-size: 12px; color: var(--quiet); text-align: center; }
 
-/* ---------- recent updates: 대회 탭 1월 위 '최근 업데이트' 텍스트 박스 (업데이트 소식 시트의 un-group과 같은 결) ---------- */
+/* ---------- recent updates: 대회 탭 월 버튼 줄 위 '최근 업데이트' 텍스트 박스 (업데이트 소식 시트의 un-group과 같은 결) ---------- */
 .recent-upd {
   margin: 8px 0 10px; padding: 8px 12px 9px;
   background: var(--field); border: 1px solid var(--line); border-radius: 14px;
@@ -1216,9 +1214,6 @@ button { cursor: pointer; }
       <p class="count" id="allCount"></p>
     </div>
     <p class="sync-note bq-window-note" id="bqFilterNote" hidden><strong>2028 보스턴 인정 기간 대회</strong> · 2026.9.19~2027년 9월 등록 주간 종료까지 열리는 풀코스 대회만 모았어요. 국내 대회는 대한육상연맹(KAAF) 공인, 해외 대회는 AIMS 또는 USATF 인증 코스여야 B.A.A.가 기록을 인정하니 지원 전에 각 대회 공식 홈페이지에서 공인 여부를 꼭 확인하세요. 이 캘린더에는 2027년 대회만 담겨 있어 2026년 9~12월 대회는 빠져 있어요.</p>
-    <div class="month-bar" id="monthBar" role="group" aria-label="월 선택">
-      <div class="mchips" id="monthChips"></div>
-    </div>
     <section class="recent-upd" id="recentUpd" aria-labelledby="recentUpdTitle" hidden>
       <div class="ru-head">
         <h3 class="ru-title" id="recentUpdTitle">최근 업데이트</h3>
@@ -1226,6 +1221,9 @@ button { cursor: pointer; }
       </div>
       <ul class="ru-list" id="recentUpdList"></ul>
     </section>
+    <div class="month-bar" id="monthBar" role="group" aria-label="월 선택">
+      <div class="mchips" id="monthChips"></div>
+    </div>
     <div id="allList" class="race-list"></div>
     </div>
 
@@ -2175,14 +2173,14 @@ button { cursor: pointer; }
       var mm = baseList[i].date.slice(5, 7);
       counts[mm] = (counts[mm] || 0) + 1;
     }
-    var h = '<button type="button" class="mchip" data-m="" aria-pressed="' + (state.month === '' ? 'true' : 'false') + '">전체<span class="mchip-n">' + baseList.length + '</span></button>';
+    var h = '<button type="button" class="mchip" data-m="" aria-pressed="' + (state.month === '' ? 'true' : 'false') + '">전체</button>';
     for (var m = 1; m <= 12; m++) {
       var key = pad2(m);
       var cnt = counts[key] || 0;
       var active = state.month === key;
       h += '<button type="button" class="mchip" data-m="' + key + '" aria-pressed="' + (active ? 'true' : 'false') + '"'
         + (cnt === 0 && !active ? ' disabled' : '') + '>'
-        + m + '월<span class="mchip-n">' + cnt + '</span></button>';
+        + m + '월</button>';
     }
     wrap.innerHTML = h;
   }
