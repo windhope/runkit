@@ -1714,9 +1714,9 @@ button.cert-save { width: 100%; font-family: inherit; -webkit-appearance: none; 
         <div class="cert-opt-row cert-row-label">
           <span class="cert-opt-k">글씨 스타일</span>
           <div class="bq-seg cert-seg" role="group" aria-label="글씨 스타일">
-            <button type="button" class="segbtn on" data-ststyle="basic" aria-pressed="true">기본</button>
-            <button type="button" class="segbtn" data-ststyle="strava" aria-pressed="false">스트라바풍</button>
-            <button type="button" class="segbtn" data-ststyle="runday" aria-pressed="false">런데이풍</button>
+            <button type="button" class="segbtn on" data-ststyle="basic" aria-pressed="true">스타일 1</button>
+            <button type="button" class="segbtn" data-ststyle="strava" aria-pressed="false">스타일 2</button>
+            <button type="button" class="segbtn" data-ststyle="runday" aria-pressed="false">스타일 3</button>
           </div>
         </div>
         <div class="cert-opt-row cert-row-label">
@@ -4305,7 +4305,7 @@ button.cert-save { width: 100%; font-family: inherit; -webkit-appearance: none; 
     else if (layout === 'mini') certDrawStickerMini(ctx, W, H, T, d, kmTxt, paceTxt, timeTxt, dateTxt);
     else certDrawStickerStack(ctx, W, H, T, d, kmTxt, paceTxt, timeTxt, dateTxt);
   }
-  /* ---------- 글씨 스타일 프리셋 (기본 · 스트라바풍 · 런데이풍) ---------- */
+  /* ---------- 글씨 스타일 프리셋 (스타일 1 · 스타일 2 · 스타일 3) ---------- */
   function certLS(ctx, px) { try { ctx.letterSpacing = px ? (px + 'px') : '0px'; } catch (e) {} }
   function certRoundRect(ctx, x, y, w, h, r) {
     var rr = Math.max(0, Math.min(r, h / 2, w / 2));
@@ -4479,7 +4479,7 @@ button.cert-save { width: 100%; font-family: inherit; -webkit-appearance: none; 
     certLS(ctx, 0);
   }
 
-  /* 런데이풍: 굵고 살짝 기운 숫자 + 둥근 민트 막대 + 친근한 한글 라벨 */
+  /* 스타일 3: 굵고 살짝 기운 숫자 + 둥근 민트 막대 + 친근한 한글 라벨 */
   var RUNDAY_ACCENT = '#00C4B3';
   var RUNDAY_ACCENT2 = '#1FB6FF';
   var RUNDAY_ON = '#04211E';
