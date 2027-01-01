@@ -1184,6 +1184,7 @@ button { cursor: pointer; }
 }
 .cert-save:active { transform: scale(.98); }
 .cert-save[aria-disabled="true"] { opacity: .42; }
+button.cert-save { width: 100%; font-family: inherit; -webkit-appearance: none; appearance: none; cursor: pointer; }
 .cert-save-note { margin-top: 6px; font-size: 11.5px; line-height: 1.4; color: var(--quiet); text-align: center; }
 /* 배경 사진 업로드 · 합성 컨트롤 */
 .ph-opt { font-weight: 700; color: var(--quiet); }
@@ -1321,6 +1322,7 @@ button { cursor: pointer; }
   background: var(--ground); border-top: 1px solid var(--line);
 }
 .cert-savebar .cert-save { margin-top: 0; min-height: 48px; }
+.cert-savebar .cert-reexport-btn { margin-top: 6px; min-height: 40px; font-size: 13px; font-weight: 700; background: var(--card); color: var(--ink); border: 1px solid var(--line); }
 .cert-savebar .cert-save-note { margin-top: 4px; font-size: 11px; line-height: 1.35; text-align: left; }
 .cert-exp-msg { margin-top: 5px; font-size: 11.5px; font-weight: 700; line-height: 1.4; color: var(--ok-fg); }
 .cert-exp-msg.is-err { color: var(--danger); }
@@ -1758,7 +1760,9 @@ button { cursor: pointer; }
       </section>
 
       <div class="cert-savebar">
+        <button type="button" class="cert-save cert-export-btn" id="stExportBtn" hidden>합성 영상 만들기</button>
         <a class="cert-save" id="stSaveBtn" download="runkit-sticker.png" aria-disabled="false">투명 PNG 저장 · 공유</a>
+        <button type="button" class="cert-save cert-reexport-btn" id="stReexportBtn" hidden>다시 만들기</button>
         <p class="cert-save-note" id="stSaveNote">피클 앱은 공유 메뉴가 열려요 · 갤러리 저장은 카톡(나와의 채팅)이나 웹앱 이용</p>
         <p class="cert-exp-msg" data-expmsg="st" hidden role="status"></p>
       </div>
@@ -1865,7 +1869,9 @@ button { cursor: pointer; }
       </section>
 
       <div class="cert-savebar">
+        <button type="button" class="cert-save cert-export-btn" id="ddExportBtn" hidden>합성 영상 만들기</button>
         <a class="cert-save" id="ddSaveBtn" download="runkit-dday.png" aria-disabled="false">인증 카드 저장 · 공유</a>
+        <button type="button" class="cert-save cert-reexport-btn" id="ddReexportBtn" hidden>다시 만들기</button>
         <p class="cert-save-note" id="ddSaveNote">피클 앱은 공유 메뉴가 열려요 · 갤러리 저장은 카톡(나와의 채팅)이나 웹앱 이용</p>
         <p class="cert-exp-msg" data-expmsg="dd" hidden role="status"></p>
       </div>
@@ -4933,22 +4939,81 @@ button { cursor: pointer; }
     var D = certMediaDesign(which, m.w, m.h);
     return certLayerKey(which) + '|' + D.W + 'x' + D.H + '|' + m.w + 'x' + m.h + '|' + (m.url || '');
   }
+  function certVideoReady(which) {
+    var vo = cert.videoOut;
+    return !!(cert.video && vo && vo.which === which && vo.key === certVideoKey(which));
+  }
+  /* 저장 버튼 영역 상태:
+     - 영상이 없으면: PNG/사진용 <a download> 저장 버튼만
+     - 영상이 있고 아직 합성 전(또는 설정이 바뀌어 다시 만들어야 하면): <button> 합성 영상 만들기만, <a>는 숨김 + href 제거
+     - 합성 중: <button>에 진행률 표시(비활성), <a>는 숨김 + href 제거
+     - 합성이 끝나 현재 설정과 일치하면: <a> 합성 영상 저장 · 공유(blob href) + 작은 '다시 만들기' 버튼 */
+  function certExportBtnSync(which) {
+    var a = el(which === 'st' ? 'stSaveBtn' : 'ddSaveBtn');
+    var b = el(which === 'st' ? 'stExportBtn' : 'ddExportBtn');
+    var r = el(which === 'st' ? 'stReexportBtn' : 'ddReexportBtn');
+    var cv = el(which === 'st' ? 'stCanvas' : 'ddCanvas');
+    if (!a || !b) return;
+    if (!cert.video) {
+      b.hidden = true; b.disabled = false; b.setAttribute('aria-disabled', 'false');
+      if (r) r.hidden = true;
+      a.hidden = false;
+      certShowExpMsg(which, '');
+      return;
+    }
+    var valid = !cv || cv.dataset.valid === '1';
+    var running = !!(cert.exp && cert.exp.which === which);
+    var vo = cert.videoOut;
+    var ready = !running && valid && !!(vo && vo.which === which && vo.key === certVideoKey(which));
+    if (running) {
+      b.hidden = false;
+      b.disabled = true;
+      b.setAttribute('aria-disabled', 'true');
+      if (r) r.hidden = true;
+      a.hidden = true;
+      a.removeAttribute('href');
+      a.setAttribute('aria-disabled', 'true');
+      return;
+    }
+    b.disabled = false;
+    b.setAttribute('aria-disabled', valid ? 'false' : 'true');
+    if (ready) {
+      b.hidden = true;
+      if (r) r.hidden = false;
+      a.hidden = false;
+      a.setAttribute('aria-disabled', 'false');
+      a.setAttribute('href', vo.url);
+      a.setAttribute('download', vo.name);
+      if (a.textContent !== '합성 영상 저장 · 공유') a.textContent = '합성 영상 저장 · 공유';
+    } else {
+      b.hidden = false;
+      if (b.textContent !== '합성 영상 만들기') b.textContent = '합성 영상 만들기';
+      if (r) r.hidden = true;
+      a.hidden = true;
+      a.removeAttribute('href');
+      a.setAttribute('aria-disabled', 'true');
+      a.setAttribute('download', 'runkit-video-' + certFileStamp(which) + '.mp4');
+      certShowExpMsg(which, '');   /* 설정이 바뀌어 다시 만들어야 하면 지난 완료 안내를 지워요 */
+    }
+  }
   function certExpUi(which, pct) {
     var box = document.querySelector('[data-exp="' + which + '"]');
     var txt = document.querySelector('[data-exptxt="' + which + '"]');
     var bar = document.querySelector('[data-expbar="' + which + '"]');
-    var a = el(which === 'st' ? 'stSaveBtn' : 'ddSaveBtn');
+    var b = el(which === 'st' ? 'stExportBtn' : 'ddExportBtn');
     if (pct == null || pct < 0) {
       if (box) box.hidden = true;
       if (bar) bar.style.width = '0%';
       certSaveUi(which);
+      certExportBtnSync(which);
       return;
     }
     if (box) box.hidden = false;
     var label = pct >= 100 ? '합성 마무리 중…' : ('합성 중… ' + pct + '%');
     if (txt) txt.textContent = label;
     if (bar) bar.style.width = Math.max(0, Math.min(100, pct)) + '%';
-    if (a) a.textContent = label;
+    certExportBtnSync(which);
+    if (b && !b.hidden) b.textContent = label;
   }
   function certShowExpMsg(which, msg, isErr) {
     var m = document.querySelector('[data-expmsg="' + which + '"]');
@@ -5030,16 +5095,11 @@ button { cursor: pointer; }
     if (prev && prev.url) { try { URL.revokeObjectURL(prev.url); } catch (e) {} }
     cert.videoOut = { which: which, key: exp.key, url: url, blob: blob, name: exp.fileName, ext: exp.ext, mime: exp.mime, bytes: blob.size, dur: exp.known ? exp.endAt : exp.dur };
     certPngSyncNow(which);
-    /* 합성 영상 다운로드/공유를 바로 시도하고, 버튼에도 같은 파일을 연결해 한 번 더 누르면 다시 저장돼요 */
-    var tmp = document.createElement('a');
-    tmp.href = url; tmp.download = exp.fileName; tmp.rel = 'noopener';
-    tmp.style.position = 'fixed'; tmp.style.left = '-9999px';
-    document.body.appendChild(tmp);
-    try { tmp.click(); } catch (e) {}
-    setTimeout(function () { try { tmp.remove(); } catch (e) {} }, 1500);
+    /* 자동으로 공유/다운로드를 띄우지 않고, 바로 보이는 '합성 영상 저장 · 공유' 버튼을 사용자가 직접 누르게 해요.
+       (피클 앱 WebView에서는 스크립트가 누른 <a download>가 공유 동작으로 이어지지 않을 수 있어요) */
     var sec = Math.max(1, Math.round(exp.known ? exp.endAt : exp.dur));
-    certShowExpMsg(which, '합성 영상이 준비됐어요 · ' + certVidClock(sec) + ' · ' + exp.ext.toUpperCase() + ' · ' + certFmtBytes(blob.size) + ' — 버튼을 한 번 더 누르면 같은 영상을 다시 저장해요', false);
-    toast('합성 영상을 저장해요');
+    certShowExpMsg(which, '합성 영상이 준비됐어요 · ' + certVidClock(sec) + ' · ' + exp.ext.toUpperCase() + ' · ' + certFmtBytes(blob.size) + ' — 바로 위의 「합성 영상 저장 · 공유」 버튼을 눌러 저장하거나 공유하세요', false);
+    toast('합성 영상이 준비됐어요 · 「합성 영상 저장 · 공유」를 눌러 주세요');
     certVidTimeUpdate(true);
   }
   function certExportFail(which, msg) {
@@ -5407,17 +5467,10 @@ button { cursor: pointer; }
     var a = el(k === 'st' ? 'stSaveBtn' : 'ddSaveBtn');
     if (!cv || !a) return;
     var seq = ++cert.pngSeq[k];
+    certExportBtnSync(k);
+    certSaveUi(k);
     if (cert.video) {
-      var valid = cv.dataset.valid === '1';
-      a.setAttribute('aria-disabled', valid ? 'false' : 'true');
-      var vo = cert.videoOut;
-      if (valid && vo && vo.which === k && vo.key === certVideoKey(k)) {
-        a.setAttribute('href', vo.url);
-        a.setAttribute('download', vo.name);
-      } else {
-        a.removeAttribute('href');
-        if (!(cert.exp && cert.exp.which === k)) a.setAttribute('download', 'runkit-video-' + certFileStamp(k) + '.mp4');
-      }
+      /* 영상 모드에서는 저장 버튼(<a>)의 href·download·표시 여부를 certExportBtnSync가 관리해요 */
       cert.pngDirty[k] = false;
       return;
     }
@@ -5503,21 +5556,35 @@ button { cursor: pointer; }
     var a = el(which === 'st' ? 'stSaveBtn' : 'ddSaveBtn');
     var note = el(which === 'st' ? 'stSaveNote' : 'ddSaveNote');
     var hasVid = !!cert.video, hasImg = !!cert.photo;
-    if (a && !(cert.exp && cert.exp.which === which)) {
-      var t = hasVid ? '합성 영상 저장 · 공유' : (hasImg ? '합성 사진 저장 · 공유' : (which === 'st' ? '투명 PNG 저장 · 공유' : '인증 카드 저장 · 공유'));
+    var ready = hasVid && certVideoReady(which);
+    if (a && !hasVid && !(cert.exp && cert.exp.which === which)) {
+      var t = hasImg ? '합성 사진 저장 · 공유' : (which === 'st' ? '투명 PNG 저장 · 공유' : '인증 카드 저장 · 공유');
       if (a.textContent !== t) a.textContent = t;
     }
     if (note) {
       var nt = hasVid
-        ? '영상 길이에 맞춰 변환돼요 · 안드로이드/크롬은 MP4 또는 WebM 저장 · 피클 앱은 공유 메뉴로 저장'
+        ? (ready
+            ? '합성 영상이 준비됐어요 · 위 「합성 영상 저장 · 공유」를 누르면 공유 메뉴가 열려요 · 설정을 바꾸면 다시 만들어야 해요'
+            : '합성 영상 만들기를 누르면 영상 길이만큼 변환돼요 · 완성되면 저장·공유 버튼이 나타나요(MP4 또는 WebM)')
         : '피클 앱은 공유 메뉴가 열려요 · 갤러리 저장은 카톡(나와의 채팅)이나 웹앱 이용';
       if (note.textContent !== nt) note.textContent = nt;
     }
+    certExportBtnSync(which);
+  }
+  function certExportClick(which) {
+    if (!cert.video) return;
+    if (cert.exp) { toast('합성 중이에요 · 끝나면 저장 버튼이 나타나요'); return; }
+    var cv = el(which === 'st' ? 'stCanvas' : 'ddCanvas');
+    if (cv && cv.dataset.valid !== '1') {
+      toast(which === 'st' ? '거리와 시간을 먼저 확인해 주세요' : '대회 날짜를 먼저 확인해 주세요');
+      return;
+    }
+    certVideoExport(which);
   }
   function certSaveClick(which, ev) {
     var a = el(which === 'st' ? 'stSaveBtn' : 'ddSaveBtn');
     if (!a) return;
-    if (cert.exp) { ev.preventDefault(); toast('합성 중이에요 · 끝나면 자동으로 저장돼요'); return; }
+    if (cert.exp) { ev.preventDefault(); toast('합성 중이에요 · 끝나면 저장 버튼이 나타나요'); return; }
     if (a.getAttribute('aria-disabled') === 'true') {
       ev.preventDefault();
       toast(which === 'st' ? '거리와 시간을 먼저 확인해 주세요' : '대회 날짜를 먼저 확인해 주세요');
@@ -5526,11 +5593,11 @@ button { cursor: pointer; }
     if (cert.video) {
       var vo = cert.videoOut;
       if (a.getAttribute('href') && vo && vo.which === which && vo.key === certVideoKey(which)) {
-        toast('합성 영상을 다시 저장해요');
+        toast('합성 영상을 저장·공유해요');
         return;   /* 앵커 기본 동작(다운로드·공유)에 맡겨요 */
       }
       ev.preventDefault();
-      certVideoExport(which);
+      toast('「합성 영상 만들기」 버튼을 먼저 눌러 주세요');
       return;
     }
     if (cert.pngDirty[which] || !a.getAttribute('href')) {
@@ -5736,6 +5803,14 @@ button { cursor: pointer; }
     if (stA) stA.addEventListener('click', function (ev) { certSaveClick('st', ev); });
     var ddA = el('ddSaveBtn');
     if (ddA) ddA.addEventListener('click', function (ev) { certSaveClick('dd', ev); });
+    var stE = el('stExportBtn');
+    if (stE) stE.addEventListener('click', function () { certExportClick('st'); });
+    var ddE = el('ddExportBtn');
+    if (ddE) ddE.addEventListener('click', function () { certExportClick('dd'); });
+    var stR = el('stReexportBtn');
+    if (stR) stR.addEventListener('click', function () { certExportClick('st'); });
+    var ddR = el('ddReexportBtn');
+    if (ddR) ddR.addEventListener('click', function () { certExportClick('dd'); });
     document.addEventListener('visibilitychange', function () {
       if (document.visibilityState === 'hidden' && cert.video) certVideoPause();
     });
