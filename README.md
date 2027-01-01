@@ -4,7 +4,7 @@ Pickle 미니앱 **런킷**을 누구나 브라우저에서 열 수 있는 **독
 서버·DB·API 키가 없고, 파일만 올리면 **월 0원** 정적 호스팅(GitHub Pages · Cloudflare Pages · Vercel 등)에서 그대로 동작합니다.
 
 - 「날씨」: **Open-Meteo**(무료·키 불필요·CORS 허용)에서 실시간 날씨·시간별 기온·3일 예보를, Open-Meteo Air Quality에서 PM10·PM2.5를 받아 러닝 복장을 추천
-- 「대회」: `data/races.json` 165개 대회 — D-DAY, 검색·필터, 내 대회 담기(브라우저 `localStorage`), 1월 위 「최근 업데이트」 섹션(`updatedAt`/`updateTag`/`updateNote` 가 있는 최신 변경 대회)
+- 「대회」: `data/races.json` 165개 대회 — D-DAY, 검색·필터, 내 대회 담기(브라우저 `localStorage`), 1월 위 「최근 업데이트」 텍스트 박스(`updatedAt`/`updateTag`/`updateNote` 가 있는 최신 변경 대회)
 - 「페이스」: 페이스 계산기(기록↔페이스, 스플릿)
 - 「BQ」: 보스턴 마라톤 BQ 판독기
 - 「러닝화」: 17종(중국신발 포함) 비교 + 상단 주황색 **내 신발 사이즈** 바 + 외부 최저가 검색 링크
@@ -86,7 +86,7 @@ fetch('./data/updates.json?t=' + Date.now(), { cache: 'no-store' })
 - `region`: `domestic` | `intl`
 - `regStatus`: `접수중` | `접수예정` | `공고전` | `마감` | `추첨마감`
 - `courses`: `풀` · `하프` · `10K` · `5K` 등. `풀`이 있으면 BQ 인정 기간 필터에 잡힙니다.
-- `updatedAt` · `updateTag` · `updateNote`(선택): 대회 탭 1월 위 **「최근 업데이트」** 섹션에 그대로 나타납니다. `updatedAt` 이 가장 늦은 날짜인 대회만 모아 날짜순으로 보여 주고, 누르면 그 자리에서 대회 카드가 펼쳐집니다. 바뀐 대회에만 이 세 필드를 달고, 날짜가 지나면 예전 `updatedAt` 은 그대로 두어도 최신 날짜 것만 표시됩니다.
+- `updatedAt` · `updateTag` · `updateNote`(선택): 대회 탭 1월 위 **「최근 업데이트」** 텍스트 박스(상단 「업데이트 소식」 시트와 같은 결)에 그대로 나타납니다. `updatedAt` 이 가장 늦은 날짜인 대회만 모아 날짜순으로 `M/D 대회명 · 태그 (메모)` 한 줄씩 보여 줍니다(누르는 버튼·펼침 카드 없음). 바뀐 대회에만 이 세 필드를 달고, 날짜가 지나면 예전 `updatedAt` 은 그대로 두어도 최신 날짜 것만 표시됩니다.
 
 ### `data/updates.json` 형식
 

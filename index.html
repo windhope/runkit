@@ -1122,48 +1122,31 @@ button { cursor: pointer; }
 .upd-sheet-body ul { margin: 0; padding-left: 17px; display: grid; gap: 5px; font-size: 13px; line-height: 1.48; color: var(--ink); }
 .upd-sheet-body .un-foot { margin: 2px 2px 0; font-size: 12px; color: var(--quiet); text-align: center; }
 
-/* ---------- recent updates: 대회 탭 1월 위 '최근 업데이트' ---------- */
+/* ---------- recent updates: 대회 탭 1월 위 '최근 업데이트' 텍스트 박스 (업데이트 소식 시트의 un-group과 같은 결) ---------- */
 .recent-upd {
-  margin: 2px 0 6px; padding: 10px;
-  background: var(--field); border: 1px solid var(--line); border-radius: 16px;
+  margin: 8px 0 10px; padding: 8px 12px 9px;
+  background: var(--field); border: 1px solid var(--line); border-radius: 14px;
   min-width: 0;
 }
-.ru-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding: 2px 4px 8px; }
-.ru-title { font-size: 14.5px; font-weight: 800; color: var(--ink); line-height: 1.3; }
-.ru-meta { font-size: 12px; font-weight: 700; color: var(--accent); white-space: nowrap; }
-.ru-list { display: grid; gap: 6px; }
-.ru-item { background: var(--card); border: 1px solid var(--line); border-radius: 12px; min-width: 0; overflow: hidden; }
-.ru-item.is-open { border-color: var(--accent); }
-.ru-b {
-  width: 100%; display: flex; align-items: center; gap: 10px;
-  min-height: 56px; padding: 8px 10px; border: 0; border-radius: 12px;
-  background: transparent; text-align: left; color: inherit;
-  transition: background-color .14s ease-out;
+.ru-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 2px; }
+.ru-title { margin: 0; font-size: 12px; font-weight: 800; color: var(--accent); line-height: 1.35; }
+.ru-meta { font-family: var(--cond); font-size: 12.5px; font-weight: 700; color: var(--quiet); white-space: nowrap; letter-spacing: .01em; }
+.ru-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 2px; }
+.ru-line {
+  position: relative; padding-left: 10px;
+  font-size: 12.5px; line-height: 1.4; color: var(--ink); min-width: 0;
+  word-break: keep-all; overflow-wrap: anywhere;
 }
-.ru-b:active { background: var(--field); }
-.ru-date { flex: 0 0 40px; display: flex; flex-direction: column; align-items: center; line-height: 1; }
-.ru-d { font-family: var(--cond); font-weight: 700; font-size: 20px; letter-spacing: .01em; color: var(--ink); }
-.ru-w { margin-top: 3px; font-size: 11px; font-weight: 800; color: var(--quiet); }
-.ru-w.sun { color: #C93B2F; }
-.ru-w.sat { color: #1D4ED8; }
-@media (prefers-color-scheme: dark) {
-  .ru-w.sun { color: #F87171; }
-  .ru-w.sat { color: #60A5FA; }
+.ru-line::before {
+  content: ''; position: absolute; left: 1px; top: 7px;
+  width: 4px; height: 4px; border-radius: 999px; background: var(--accent); opacity: .8;
 }
-.ru-mid { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
-.ru-name { font-size: 14.5px; font-weight: 700; line-height: 1.3; color: var(--ink); }
-.ru-sub { display: flex; flex-wrap: wrap; align-items: center; gap: 3px 6px; min-width: 0; }
-.ru-tag {
-  flex: 0 0 auto; display: inline-flex; align-items: center; height: 20px; padding: 0 7px;
-  border-radius: 999px; font-size: 11px; font-weight: 800; white-space: nowrap;
-  background: var(--mine-bg); color: var(--mine-fg);
-}
-.ru-note { font-size: 12px; line-height: 1.35; color: var(--quiet); min-width: 0; }
-.ru-chev { flex: 0 0 auto; font-size: 10px; color: var(--quiet); transition: transform .18s ease; }
-.ru-item.is-open .ru-chev { transform: rotate(180deg); }
-.ru-more { padding: 8px; border-top: 1px dashed var(--line); }
-.ru-more .race { margin-bottom: 0; }
-.ru-rest { padding: 2px 4px 0; font-size: 12px; color: var(--quiet); }
+.ru-d { font-family: var(--cond); font-size: 13.5px; font-weight: 700; color: var(--accent); letter-spacing: .01em; }
+.ru-n { font-weight: 700; color: var(--ink); }
+.ru-t { font-weight: 700; color: var(--mine-fg); }
+.ru-x { color: var(--quiet); }
+.ru-nw { white-space: nowrap; }
+.ru-rest { position: relative; padding-left: 10px; font-size: 12px; line-height: 1.42; color: var(--quiet); }
 
 /* ---------- 공개 웹(PWA) 보조 스타일 ---------- */
 .ac-note { margin-top: 8px; font-size: 12.5px; line-height: 1.45; color: var(--quiet); }
@@ -1241,7 +1224,7 @@ button { cursor: pointer; }
         <h3 class="ru-title" id="recentUpdTitle">최근 업데이트</h3>
         <span class="ru-meta" id="recentUpdMeta"></span>
       </div>
-      <div class="ru-list" id="recentUpdList"></div>
+      <ul class="ru-list" id="recentUpdList"></ul>
     </section>
     <div id="allList" class="race-list"></div>
     </div>
@@ -1646,7 +1629,7 @@ button { cursor: pointer; }
   var DATA_STATE = 'loading'; /* 'loading' | 'ready' | 'error' */
   var DOW = ['일', '월', '화', '수', '목', '금', '토'];
   var BELL_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>';
-  var state = { tab: 'all', filter: 'all', month: '', q: '', open: {}, ruOpen: {}, addOpen: false };
+  var state = { tab: 'all', filter: 'all', month: '', q: '', open: {}, addOpen: false };
   var toastTimer = null;
 
   /* ---------- Boston BQ: B.A.A. 공식 기준 (2027·2028) ---------- */
@@ -2240,23 +2223,19 @@ button { cursor: pointer; }
     var p = String(iso || '').split('-');
     return p.length === 3 ? (Number(p[1]) + '/' + Number(p[2])) : String(iso || '');
   }
-  function recentUpdHTML(r, open) {
-    var dowIdx = parseISO(r.date).getDay();
-    var dowCls = dowIdx === 0 ? ' sun' : (dowIdx === 6 ? ' sat' : '');
+  function ruNote(s) {
+    /* 날짜·기간이 줄바꿈 중간에서 끊기지 않게 (2027-01- / 01 ~ 04-30) 한 덩이로 묶는다 */
+    return esc(s).replace(/\d{4}-\d{2}-\d{2}|\d{2}-\d{2}/g, '<span class="ru-nw">$&</span>');
+  }
+  function recentUpdLine(r) {
     var tag = String(r.updateTag || '').trim();
     var note = String(r.updateNote || '').trim();
-    var rid = esc(r.id);
-    return '<div class="ru-item' + (open ? ' is-open' : '') + '" data-ru-item="' + rid + '">'
-      + '<button type="button" class="ru-b" data-ruopen="' + rid + '" aria-expanded="' + open + '" aria-controls="ruMore-' + rid + '">'
-      + '<span class="ru-date" aria-hidden="true"><span class="ru-d">' + Number(r.date.slice(5, 7)) + '/' + r.date.slice(8, 10) + '</span><span class="ru-w' + dowCls + '">' + DOW[dowIdx] + '</span></span>'
-      + '<span class="ru-mid">'
-      + '<span class="ru-name">' + esc(r.name) + '</span>'
-      + (tag || note ? '<span class="ru-sub">' + (tag ? '<span class="ru-tag">' + esc(tag) + '</span>' : '') + (note ? '<span class="ru-note">' + esc(note) + '</span>' : '') + '</span>' : '')
-      + '</span>'
-      + '<span class="ru-chev" aria-hidden="true">▼</span>'
-      + '</button>'
-      + '<div class="ru-more" id="ruMore-' + rid + '"' + (open ? '' : ' hidden') + '>' + rowHTML(r) + '</div>'
-      + '</div>';
+    return '<li class="ru-line">'
+      + '<span class="ru-d">' + shortMD(r.date) + '</span> '
+      + '<span class="ru-n">' + esc(r.name) + '</span>'
+      + (tag ? '<span class="ru-t"> · ' + esc(tag) + '</span>' : '')
+      + (note ? '<span class="ru-x"> (' + ruNote(note) + ')</span>' : '')
+      + '</li>';
   }
   function renderRecentUpd() {
     var box = el('recentUpd');
@@ -2276,11 +2255,13 @@ button { cursor: pointer; }
     list.sort(byDate);
     var shown = list.slice(0, RECENT_UPD_MAX);
     var h = '';
-    for (var j = 0; j < shown.length; j++) h += recentUpdHTML(shown[j], !!state.ruOpen[shown[j].id]);
-    if (list.length > shown.length) h += '<p class="ru-rest">외 ' + (list.length - shown.length) + '건은 아래 목록에서 확인하세요.</p>';
+    for (var j = 0; j < shown.length; j++) h += recentUpdLine(shown[j]);
+    if (list.length > shown.length) h += '<li class="ru-rest">외 ' + (list.length - shown.length) + '건은 아래 목록에서 확인하세요.</li>';
     if (listBox) listBox.innerHTML = h;
+    var title = el('recentUpdTitle');
+    if (title) title.textContent = shortMD(latest) + ' 대회 업데이트';
     var meta = el('recentUpdMeta');
-    if (meta) meta.textContent = shortMD(latest) + ' 업데이트 · ' + list.length + '건';
+    if (meta) meta.textContent = list.length + '건';
     box.hidden = false;
   }
 
@@ -3513,7 +3494,7 @@ button { cursor: pointer; }
   }
 
   /* ---------- events ---------- */
-  var CLICK_SEL = '[data-openurl],[data-closelink],[data-closeshoesheet],[data-retryraces],[data-wxretry],[data-goto],[data-tab],[data-sub],[data-hotcat],[data-shoecat],[data-shoepick],[data-f],[data-m],[data-alert],[data-main],[data-setmain],[data-unsel],[data-pick],[data-open],[data-hcourse],[data-course],[data-delcustom],[data-bqg],[data-bqraces],[data-bqshare],[data-pcmode],[data-pcdist],[data-pcsplit],[data-pctime],[data-pcp],[data-wrreg],[data-wrq],[data-wrmode],[data-wrgender],[data-wrdate],[data-wrhr],[data-ruopen]';
+  var CLICK_SEL = '[data-openurl],[data-closelink],[data-closeshoesheet],[data-retryraces],[data-wxretry],[data-goto],[data-tab],[data-sub],[data-hotcat],[data-shoecat],[data-shoepick],[data-f],[data-m],[data-alert],[data-main],[data-setmain],[data-unsel],[data-pick],[data-open],[data-hcourse],[data-course],[data-delcustom],[data-bqg],[data-bqraces],[data-bqshare],[data-pcmode],[data-pcdist],[data-pcsplit],[data-pctime],[data-pcp],[data-wrreg],[data-wrq],[data-wrmode],[data-wrgender],[data-wrdate],[data-wrhr]';
 
   document.addEventListener('click', function (e) {
     if (e.target && e.target.id === 'linkSheet') { closeLinkSheet(); return; }
@@ -3702,34 +3683,14 @@ button { cursor: pointer; }
       toast(was ? '내 대회에서 뺐어요' : '내 대회에 담았어요');
       return;
     }
-    if (t.hasAttribute('data-ruopen')) {
-      var idr = t.getAttribute('data-ruopen');
-      state.ruOpen[idr] = !state.ruOpen[idr];
-      var ruit = t.closest('.ru-item');
-      if (ruit) {
-        ruit.classList.toggle('is-open', !!state.ruOpen[idr]);
-        t.setAttribute('aria-expanded', String(!!state.ruOpen[idr]));
-        var rum = ruit.querySelector('.ru-more'); if (rum) rum.hidden = !state.ruOpen[idr];
-      }
-      return;
-    }
     if (t.hasAttribute('data-open')) {
       var ido = t.getAttribute('data-open');
       state.open[ido] = !state.open[ido];
-      /* 같은 대회가 '최근 업데이트'와 목록 양쪽에 있을 수 있어 모든 사본을 함께 연다 */
-      var rows = document.querySelectorAll('.race[data-race="' + ido + '"]');
-      for (var rj = 0; rj < rows.length; rj++) {
-        rows[rj].classList.toggle('is-open', !!state.open[ido]);
-        var rb = rows[rj].querySelector('.race-b'); if (rb) rb.setAttribute('aria-expanded', String(!!state.open[ido]));
-        var more = rows[rj].querySelector('.race-more'); if (more) more.hidden = !state.open[ido];
-      }
-      if (!rows.length) {
-        var row0 = t.closest('.race');
-        if (row0) {
-          row0.classList.toggle('is-open', !!state.open[ido]);
-          var rb0 = row0.querySelector('.race-b'); if (rb0) rb0.setAttribute('aria-expanded', String(!!state.open[ido]));
-          var more0 = row0.querySelector('.race-more'); if (more0) more0.hidden = !state.open[ido];
-        }
+      var row = t.closest('.race');
+      if (row) {
+        row.classList.toggle('is-open', !!state.open[ido]);
+        var rb = row.querySelector('.race-b'); if (rb) rb.setAttribute('aria-expanded', String(!!state.open[ido]));
+        var more = row.querySelector('.race-more'); if (more) more.hidden = !state.open[ido];
       }
       return;
     }
