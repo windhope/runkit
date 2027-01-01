@@ -1184,8 +1184,35 @@ button { cursor: pointer; }
 }
 .cert-save:active { transform: scale(.98); }
 .cert-save[aria-disabled="true"] { opacity: .42; }
+.cert-save-note { margin-top: 6px; font-size: 11.5px; line-height: 1.4; color: var(--quiet); text-align: center; }
+/* 배경 사진 업로드 · 합성 컨트롤 */
+.ph-opt { font-weight: 700; color: var(--quiet); }
+.ph-row { display: flex; align-items: center; gap: 8px; margin-top: 10px; }
+.ph-btn {
+  appearance: none; -webkit-appearance: none; display: inline-flex; align-items: center; justify-content: center;
+  min-height: 46px; padding: 0 18px; border-radius: 12px; border: 1px solid var(--ink);
+  background: var(--ink); color: var(--ground); font-family: inherit; font-size: 13.5px; font-weight: 800;
+  letter-spacing: -0.01em; cursor: pointer; flex: 0 0 auto;
+}
+.ph-pick { position: relative; overflow: hidden; }
+.ph-pick input[type="file"] { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; font-size: 0; }
+.ph-pick:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+.ph-pick:active, .ph-btn:active { transform: scale(.97); }
+.ph-clear { background: var(--field); color: var(--quiet); border-color: var(--line); }
+.ph-thumb { display: block; width: 46px; height: 46px; border-radius: 12px; border: 1px solid var(--line); background: var(--field); flex: 0 0 auto; margin-left: auto; }
+.ph-help { margin-top: 8px; font-size: 12px; line-height: 1.45; color: var(--quiet); }
+.ph-slide-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.ph-val { font-family: var(--cond); font-size: 14px; font-weight: 800; color: var(--ink); letter-spacing: .02em; }
+.ph-range { -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 44px; margin: 0; background: transparent; cursor: pointer; }
+.ph-range::-webkit-slider-runnable-track { height: 6px; border-radius: 999px; background: var(--seg); }
+.ph-range::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 28px; height: 28px; margin-top: -11px; border-radius: 50%; background: var(--accent); border: 3px solid var(--card); box-shadow: 0 1px 4px rgba(0,0,0,.28); }
+.ph-range::-moz-range-track { height: 6px; border-radius: 999px; background: var(--seg); }
+.ph-range::-moz-range-thumb { width: 22px; height: 22px; border-radius: 50%; background: var(--accent); border: 3px solid var(--card); box-shadow: 0 1px 4px rgba(0,0,0,.28); }
+.ph-range:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 10px; }
+.cert-canvas-wrap.is-photo { background-color: var(--field); background-image: none; }
 @media (max-width: 359px) {
   .cert-seg .segbtn { font-size: 11.5px; }
+  .ph-btn { padding: 0 14px; }
 }
 
 /* ---------- 공개 웹(PWA) 보조 스타일 ---------- */
@@ -1497,7 +1524,7 @@ button { cursor: pointer; }
   <section id="panel-cert" role="tabpanel" aria-labelledby="tab-cert" hidden>
     <section class="bq-hero" aria-label="인증 이미지 만들기">
       <h2>인증 이미지 만들기</h2>
-      <p class="bq-sub">투명 배경 러닝 기록 스티커와 내 대회 D-DAY 인증 카드를 만들어 PNG로 저장해요. 모두 이 기기 안에서 그려요.</p>
+      <p class="bq-sub">투명 배경 러닝 기록 스티커와 내 대회 D-DAY 인증 카드를 만들어 PNG로 저장해요. 러닝 사진을 고르면 사진 위에 합성해요. 모두 이 기기 안에서 그려요.</p>
       <div class="bq-hero-facts">
         <div class="bq-fact"><span class="bq-fact-k">평균 페이스</span><span class="bq-fact-v" id="certHeroPace">5'20"</span><span class="bq-fact-n">분/km</span></div>
         <div class="bq-fact"><span class="bq-fact-k">다음 대회</span><span class="bq-fact-v" id="certHeroDday">D-79</span><span class="bq-fact-n" id="certHeroRace">2027 서울마라톤</span></div>
@@ -1521,7 +1548,7 @@ button { cursor: pointer; }
       </section>
 
       <section class="bq-card" aria-label="스티커 스타일">
-        <div class="bq-card-head"><h3>스타일</h3><span class="bq-card-note">배경이 투명한 PNG로 저장돼요</span></div>
+        <div class="bq-card-head"><h3>스타일</h3><span class="bq-card-note" id="stStyleNote">배경이 투명한 PNG로 저장돼요</span></div>
         <div class="cert-opt-row">
           <span class="cert-opt-k">색상 테마</span>
           <div class="bq-seg cert-seg" role="group" aria-label="색상 테마">
@@ -1540,11 +1567,51 @@ button { cursor: pointer; }
         </div>
       </section>
 
+      <section class="bq-card" aria-label="배경 사진" data-phcard="st">
+        <div class="bq-card-head"><h3>배경 사진 <span class="ph-opt">(선택)</span></h3><span class="bq-card-note" data-phnote>선택 안 함</span></div>
+        <div class="ph-row">
+          <label class="ph-btn ph-pick">
+            <input type="file" accept="image/*" data-phfile aria-label="배경 사진 선택">
+            <span data-phpicktxt>사진 선택</span>
+          </label>
+          <button type="button" class="ph-btn ph-clear" data-phclear hidden>사진 빼기</button>
+          <canvas class="ph-thumb" width="96" height="96" data-phthumb hidden aria-hidden="true"></canvas>
+        </div>
+        <p class="ph-help" data-phhelp="st">러닝 사진을 고르면 기록 스티커를 사진 위에 합성해요. 사진은 기기 밖으로 나가지 않아요.</p>
+        <div class="ph-opts" data-phopts hidden>
+          <div class="cert-opt-row">
+            <span class="cert-opt-k">사진 비율</span>
+            <div class="bq-seg cert-seg" role="group" aria-label="사진 비율">
+              <button type="button" class="segbtn on" data-phratio="story" aria-pressed="true">스토리 9:16</button>
+              <button type="button" class="segbtn" data-phratio="feed" aria-pressed="false">피드 4:5</button>
+              <button type="button" class="segbtn" data-phratio="orig" aria-pressed="false">원본 비율</button>
+            </div>
+          </div>
+          <div class="cert-opt-row">
+            <span class="cert-opt-k">위치</span>
+            <div class="bq-seg cert-seg" role="group" aria-label="오버레이 위치">
+              <button type="button" class="segbtn" data-phpos="top" aria-pressed="false">상단</button>
+              <button type="button" class="segbtn" data-phpos="center" aria-pressed="false">중앙</button>
+              <button type="button" class="segbtn on" data-phpos="bottom" aria-pressed="true">하단</button>
+            </div>
+          </div>
+          <div class="cert-opt-row">
+            <div class="ph-slide-head"><label class="cert-opt-k" for="phScaleSt">크기</label><span class="ph-val" data-phscaleval>100%</span></div>
+            <input type="range" class="ph-range" id="phScaleSt" data-phscale min="60" max="130" step="5" value="100" aria-label="오버레이 크기">
+          </div>
+          <div class="cert-opt-row">
+            <div class="ph-slide-head"><label class="cert-opt-k" for="phDimSt">어둡게</label><span class="ph-val" data-phdimval>25%</span></div>
+            <input type="range" class="ph-range" id="phDimSt" data-phdim min="0" max="65" step="5" value="25" aria-label="배경 어둡게">
+          </div>
+        </div>
+      </section>
+
       <section class="bq-card" aria-label="스티커 미리보기">
-        <div class="bq-card-head"><h3>미리보기</h3><span class="bq-card-note">체크무늬가 투명한 부분이에요</span></div>
+        <div class="bq-card-head"><h3>미리보기</h3><span class="bq-card-note" id="stPreviewNote">체크무늬가 투명한 부분이에요</span></div>
         <div class="cert-canvas-wrap" id="stPreviewWrap"><canvas id="stCanvas" width="1080" height="840" aria-label="투명 스티커 미리보기"></canvas></div>
         <p class="cert-err" id="stErr" hidden></p>
-        <a class="cert-save" id="stSaveBtn" download="runkit-sticker.png" aria-disabled="false">투명 PNG 저장</a>
+        <a class="cert-save" id="stSaveBtn" download="runkit-sticker.png" aria-disabled="false">투명 PNG 저장 · 공유</a>
+        <p class="cert-save-note">피클 앱에서는 공유 메뉴가 열려요 · ‘이미지/내 파일 저장’ 선택</p>
       </section>
     </div>
 
@@ -1596,11 +1663,43 @@ button { cursor: pointer; }
         </div>
       </section>
 
+      <section class="bq-card" aria-label="배경 사진" data-phcard="dd">
+        <div class="bq-card-head"><h3>배경 사진 <span class="ph-opt">(선택)</span></h3><span class="bq-card-note" data-phnote>선택 안 함</span></div>
+        <div class="ph-row">
+          <label class="ph-btn ph-pick">
+            <input type="file" accept="image/*" data-phfile aria-label="배경 사진 선택">
+            <span data-phpicktxt>사진 선택</span>
+          </label>
+          <button type="button" class="ph-btn ph-clear" data-phclear hidden>사진 빼기</button>
+          <canvas class="ph-thumb" width="96" height="96" data-phthumb hidden aria-hidden="true"></canvas>
+        </div>
+        <p class="ph-help" data-phhelp="dd">러닝 사진을 고르면 D-DAY 카드를 사진 위에 합성해요. 사진은 기기 밖으로 나가지 않아요.</p>
+        <div class="ph-opts" data-phopts hidden>
+          <div class="cert-opt-row">
+            <span class="cert-opt-k">위치</span>
+            <div class="bq-seg cert-seg" role="group" aria-label="오버레이 위치">
+              <button type="button" class="segbtn" data-phpos="top" aria-pressed="false">상단</button>
+              <button type="button" class="segbtn" data-phpos="center" aria-pressed="false">중앙</button>
+              <button type="button" class="segbtn on" data-phpos="bottom" aria-pressed="true">하단</button>
+            </div>
+          </div>
+          <div class="cert-opt-row">
+            <div class="ph-slide-head"><label class="cert-opt-k" for="phScaleDd">크기</label><span class="ph-val" data-phscaleval>100%</span></div>
+            <input type="range" class="ph-range" id="phScaleDd" data-phscale min="60" max="130" step="5" value="100" aria-label="오버레이 크기">
+          </div>
+          <div class="cert-opt-row">
+            <div class="ph-slide-head"><label class="cert-opt-k" for="phDimDd">어둡게</label><span class="ph-val" data-phdimval>25%</span></div>
+            <input type="range" class="ph-range" id="phDimDd" data-phdim min="0" max="65" step="5" value="25" aria-label="배경 어둡게">
+          </div>
+        </div>
+      </section>
+
       <section class="bq-card" aria-label="D-DAY 카드 미리보기">
         <div class="bq-card-head"><h3>미리보기</h3><span class="bq-card-note" id="ddPreviewNote">1080×1920 PNG</span></div>
         <div class="cert-canvas-wrap cert-canvas-wrap-dd" id="ddPreviewWrap"><canvas id="ddCanvas" width="1080" height="1920" aria-label="D-DAY 카드 미리보기"></canvas></div>
         <p class="cert-err" id="ddErr" hidden></p>
-        <a class="cert-save" id="ddSaveBtn" download="runkit-dday.png" aria-disabled="false">인증 카드 저장</a>
+        <a class="cert-save" id="ddSaveBtn" download="runkit-dday.png" aria-disabled="false">인증 카드 저장 · 공유</a>
+        <p class="cert-save-note">피클 앱에서는 공유 메뉴가 열려요 · ‘이미지/내 파일 저장’ 선택</p>
       </section>
     </div>
   </section>
@@ -3644,13 +3743,21 @@ button { cursor: pointer; }
     dark: { bg: '#121417', ink: '#F5F4EF', sub: 'rgba(245,244,239,.66)', line: 'rgba(245,244,239,.22)', accent: '#FF5A3C', wm: 'rgba(245,244,239,.5)' },
     badge: { ink: '#FFFFFF', sub: 'rgba(255,255,255,.78)', line: 'rgba(255,255,255,.3)', accent: '#FF5A3C', wm: 'rgba(255,255,255,.6)', panel: 'rgba(18,20,23,.9)', stroke: 'rgba(255,255,255,.3)' }
   };
+  var DD_PHOTO = { ink: '#FFFFFF', sub: 'rgba(255,255,255,.86)', line: 'rgba(255,255,255,.42)', accent: '#FF6A4D', wm: 'rgba(255,255,255,.7)' };
+  var CERT_PH_MAX = 2560;      /* 불러온 사진의 긴 변 최대 픽셀 (메모리·속도 균형) */
+  var CERT_PH_BASE = 0.84;     /* 크기 100%일 때 캔버스 폭 대비 오버레이 폭 */
+  var CERT_PH_MARGIN = 0.06;   /* 위·아래 여백 (캔버스 짧은 변 기준) */
   var cert = {
     sub: 'sticker',
     st: { theme: 'white', layout: 'stack' },
     dd: { style: 'light', ratio: 'story', wm: true, log: true },
+    ph: { ratio: 'story', pos: 'bottom', scale: 100, dim: 25 },
+    photo: null, phSeq: 0, offs: {},
     ddayId: '', customOn: false, customName: '', customDate: '',
-    loaded: false, urls: { st: '', dd: '' }, pngSeq: { st: 0, dd: 0 }, fontsHooked: false
+    loaded: false, urls: { st: '', dd: '' }, pngSeq: { st: 0, dd: 0 }, pngDirty: { st: false, dd: false }, pngTimer: { st: 0, dd: 0 }, fontsHooked: false
   };
+
+  function certClampInt(v, lo, hi, dflt) { var n = parseInt(v, 10); if (!isFinite(n)) return dflt; return Math.max(lo, Math.min(hi, n)); }
 
   function certIsoToday() { var n = new Date(); return n.getFullYear() + '-' + pad2(n.getMonth() + 1) + '-' + pad2(n.getDate()); }
   function certDateDots(iso) { return /^\d{4}-\d{2}-\d{2}$/.test(iso || '') ? iso.replace(/-/g, '.') : (iso || ''); }
@@ -3698,7 +3805,7 @@ button { cursor: pointer; }
   function certSave() {
     try {
       sessionStorage.setItem('rk_cert_state', JSON.stringify({
-        sub: cert.sub, st: cert.st, dd: cert.dd, ddayId: cert.ddayId,
+        sub: cert.sub, st: cert.st, dd: cert.dd, ph: cert.ph, ddayId: cert.ddayId,
         customOn: cert.customOn, customName: cert.customName, customDate: cert.customDate,
         f: {
           stKm: el('stKm').value, stTime: el('stTime').value, stDate: el('stDate').value, stMemo: el('stMemo').value,
@@ -3722,6 +3829,12 @@ button { cursor: pointer; }
         style: ['light', 'dark', 'badge'].indexOf(o.dd.style) >= 0 ? o.dd.style : 'light',
         ratio: o.dd.ratio === 'feed' ? 'feed' : 'story',
         wm: o.dd.wm !== false, log: o.dd.log !== false
+      };
+      if (o.ph) cert.ph = {
+        ratio: ['story', 'feed', 'orig'].indexOf(o.ph.ratio) >= 0 ? o.ph.ratio : 'story',
+        pos: ['top', 'center', 'bottom'].indexOf(o.ph.pos) >= 0 ? o.ph.pos : 'bottom',
+        scale: certClampInt(o.ph.scale, 60, 130, 100),
+        dim: certClampInt(o.ph.dim, 0, 65, 25)
       };
       if (typeof o.ddayId === 'string' && o.ddayId) cert.ddayId = o.ddayId;
       cert.customOn = !!o.customOn;
@@ -3965,6 +4078,77 @@ button { cursor: pointer; }
     ctx.fillText('RUNKIT', pad, 542);
   }
 
+  /* ---------- 배경 사진 합성 (사진은 메모리에만 두고 저장하지 않아요 · 전부 기기 안 캔버스) ---------- */
+  function certOff(key) {
+    if (!cert.offs[key]) cert.offs[key] = document.createElement('canvas');
+    return cert.offs[key];
+  }
+  function certStickerH(layout) { return layout === 'bar' ? 300 : (layout === 'mini' ? 560 : 840); }
+  function certDrawStickerInto(ctx, W, H, T, layout, d, kmTxt, paceTxt, timeTxt, dateTxt) {
+    if (layout === 'bar') certDrawStickerBar(ctx, W, H, T, d, kmTxt, paceTxt, timeTxt, dateTxt);
+    else if (layout === 'mini') certDrawStickerMini(ctx, W, H, T, d, kmTxt, paceTxt, timeTxt, dateTxt);
+    else certDrawStickerStack(ctx, W, H, T, d, kmTxt, paceTxt, timeTxt, dateTxt);
+  }
+  function certOriginalSize(pw, ph) {
+    var s = Math.min(1080 / pw, 1920 / ph);
+    return { w: Math.max(1, Math.round(pw * s)), h: Math.max(1, Math.round(ph * s)) };
+  }
+  function certDrawCover(ctx, img, iw, ih, dx, dy, dw, dh) {
+    var sAsp = iw / ih, dAsp = dw / dh, sw, sh, sx, sy;
+    if (sAsp > dAsp) { sh = ih; sw = ih * dAsp; sx = (iw - sw) / 2; sy = 0; }
+    else { sw = iw; sh = iw / dAsp; sx = 0; sy = (ih - sh) / 2; }
+    ctx.drawImage(img, sx, sy, sw, sh, dx, dy, dw, dh);
+  }
+  function certDrawScrim(ctx, W, H, pos, dim) {
+    var a = certClampInt(dim, 0, 65, 25) / 100;
+    if (a <= 0) return;
+    ctx.fillStyle = 'rgba(8,10,14,' + a.toFixed(3) + ')';
+    ctx.fillRect(0, 0, W, H);
+    var g, gA = Math.min(0.6, a * 1.9).toFixed(3);
+    if (pos === 'top') {
+      g = ctx.createLinearGradient(0, 0, 0, H * 0.62);
+      g.addColorStop(0, 'rgba(8,10,14,' + gA + ')');
+      g.addColorStop(1, 'rgba(8,10,14,0)');
+    } else if (pos === 'bottom') {
+      g = ctx.createLinearGradient(0, H * 0.38, 0, H);
+      g.addColorStop(0, 'rgba(8,10,14,0)');
+      g.addColorStop(1, 'rgba(8,10,14,' + gA + ')');
+    } else {
+      g = ctx.createRadialGradient(W / 2, H / 2, Math.min(W, H) * 0.18, W / 2, H / 2, Math.max(W, H) * 0.72);
+      g.addColorStop(0, 'rgba(8,10,14,0)');
+      g.addColorStop(1, 'rgba(8,10,14,' + Math.min(0.5, a * 1.5).toFixed(3) + ')');
+    }
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, W, H);
+  }
+  function certOverlayFit(W, H, blockW, blockH, scalePct, pos) {
+    var margin = Math.round(Math.min(W, H) * CERT_PH_MARGIN);
+    var k = (certClampInt(scalePct, 60, 130, 100) / 100) * (W * CERT_PH_BASE) / blockW;
+    var dw = blockW * k, dh = blockH * k, maxH = H - margin * 2;
+    if (dh > maxH && dh > 0) { k *= maxH / dh; dw = blockW * k; dh = blockH * k; }
+    var x = Math.round((W - dw) / 2);
+    var y = pos === 'top' ? margin : (pos === 'center' ? Math.round((H - dh) / 2) : Math.round(H - dh - margin));
+    return { x: x, y: y, k: k, w: dw, h: dh };
+  }
+  function certDrawStickerPhoto(ctx, cv, T, layout, d, kmTxt, paceTxt, timeTxt, dateTxt) {
+    var p = cert.photo, ratio = cert.ph.ratio || 'story';
+    var W = 1080, H = 1920;
+    if (ratio === 'feed') H = 1350;
+    else if (ratio === 'orig') { var os = certOriginalSize(p.w, p.h); W = os.w; H = os.h; }
+    cv.width = W; cv.height = H;
+    ctx.clearRect(0, 0, W, H);
+    certDrawCover(ctx, p.canvas, p.w, p.h, 0, 0, W, H);
+    certDrawScrim(ctx, W, H, cert.ph.pos, cert.ph.dim);
+    if (!d || !d.ok) return;
+    var H0 = certStickerH(layout);
+    var fit = certOverlayFit(W, H, 1080, H0, cert.ph.scale, cert.ph.pos);
+    ctx.save();
+    ctx.translate(fit.x, fit.y);
+    ctx.scale(fit.k, fit.k);
+    certDrawStickerInto(ctx, 1080, H0, T, layout, d, kmTxt, paceTxt, timeTxt, dateTxt);
+    ctx.restore();
+  }
+
   function drawSticker() {
     var cv = el('stCanvas'); if (!cv) return;
     var ctx = cv.getContext('2d');
@@ -3975,17 +4159,16 @@ button { cursor: pointer; }
     if (errEl) { errEl.hidden = d.ok; if (!d.ok) errEl.textContent = '거리(0.1~500km)와 시간을 확인해 주세요.'; }
     var T = ST_THEMES[cert.st.theme] || ST_THEMES.white;
     var layout = cert.st.layout || 'stack';
-    var W = 1080, H = layout === 'bar' ? 300 : (layout === 'mini' ? 560 : 840);
+    var kmTxt = d.ok ? certFmtKm(d.km) : '';
+    var paceTxt = d.ok ? certPaceTxt(d.pace) : '';
+    var timeTxt = d.ok ? pcFmtTime(d.sec) : '';
+    var dateTxt = certDateDots(d.date);
+    if (cert.photo) { certDrawStickerPhoto(ctx, cv, T, layout, d, kmTxt, paceTxt, timeTxt, dateTxt); return; }
+    var W = 1080, H = certStickerH(layout);
     cv.width = W; cv.height = H;
     ctx.clearRect(0, 0, W, H);
     if (!d.ok) return;
-    var kmTxt = certFmtKm(d.km);
-    var paceTxt = certPaceTxt(d.pace);
-    var timeTxt = pcFmtTime(d.sec);
-    var dateTxt = certDateDots(d.date);
-    if (layout === 'bar') certDrawStickerBar(ctx, W, H, T, d, kmTxt, paceTxt, timeTxt, dateTxt);
-    else if (layout === 'mini') certDrawStickerMini(ctx, W, H, T, d, kmTxt, paceTxt, timeTxt, dateTxt);
-    else certDrawStickerStack(ctx, W, H, T, d, kmTxt, paceTxt, timeTxt, dateTxt);
+    certDrawStickerInto(ctx, W, H, T, layout, d, kmTxt, paceTxt, timeTxt, dateTxt);
   }
 
   function certDrawDdayFull(ctx, W, H, style, info, log) {
@@ -4136,6 +4319,101 @@ button { cursor: pointer; }
     }
   }
 
+  /* D-DAY 내용을 투명 바탕에 흰 글씨 블록으로 그려요 (사진 위 합성용 · 디자인 좌표 폭 1080, 높이 반환) */
+  function certDdayPhotoBlock(ctx, info, log, dry) {
+    var W = 1080, pad = 64, cw = W - pad * 2, y = 0;
+    var C = DD_PHOTO;
+    function mm(text, weight, size, family) {
+      ctx.font = weight + ' ' + size + 'px ' + family;
+      var m = ctx.measureText(text);
+      var asc = (typeof m.actualBoundingBoxAscent === 'number' && isFinite(m.actualBoundingBoxAscent)) ? m.actualBoundingBoxAscent : size * 0.76;
+      var desc = (typeof m.actualBoundingBoxDescent === 'number' && isFinite(m.actualBoundingBoxDescent)) ? m.actualBoundingBoxDescent : 0;
+      return { asc: asc, desc: desc };
+    }
+    function line(text, weight, size, family, color, align, gap) {
+      var b = mm(text, weight, size, family);
+      if (!dry) {
+        ctx.font = weight + ' ' + size + 'px ' + family;
+        ctx.fillStyle = color;
+        ctx.textAlign = align || 'left';
+        ctx.textBaseline = 'alphabetic';
+        ctx.fillText(text, align === 'right' ? W - pad : pad, y + b.asc);
+      }
+      y += b.asc + b.desc + (gap || 0);
+    }
+    function rowPair(lText, lW, lS, lF, lC, rText, rW, rS, rF, rC, gap) {
+      var bl = mm(lText || ' ', lW, lS, lF), br = mm(rText || ' ', rW, rS, rF);
+      var asc = Math.max(bl.asc, br.asc), desc = Math.max(bl.desc, br.desc);
+      if (asc <= 0 && desc <= 0) return;
+      if (!dry) {
+        ctx.textBaseline = 'alphabetic';
+        if (lText) { ctx.font = lW + ' ' + lS + 'px ' + lF; ctx.fillStyle = lC; ctx.textAlign = 'left'; ctx.fillText(lText, pad, y + asc); }
+        if (rText) { ctx.font = rW + ' ' + rS + 'px ' + rF; ctx.fillStyle = rC; ctx.textAlign = 'right'; ctx.fillText(rText, W - pad, y + asc); }
+      }
+      y += asc + desc + (gap || 0);
+    }
+
+    ctx.save();
+    line('RACE DAY COUNTDOWN', '700', 44, CERT_COND, C.accent, 'left', 20);
+    var ddSize = certFit(ctx, info.label, '800', CERT_COND, 400, cw);
+    line(info.label, '800', ddSize, CERT_COND, C.ink, 'left', 34);
+    if (!dry) { ctx.fillStyle = C.line; ctx.fillRect(pad, y, cw, 4); }
+    y += 4 + 46;
+    var nameSize = certFit(ctx, info.name, '800', CERT_SANS, 78, cw);
+    line(info.name, '800', nameSize, CERT_SANS, C.ink, 'left', 26);
+    var dateTxt = certDateDisplay(info.date) + (info.city ? ' · ' + info.city : '');
+    var dateSize = certFit(ctx, dateTxt, '700', CERT_COND, 56, cw);
+    line(dateTxt, '700', dateSize, CERT_COND, C.sub, 'left', info.goal ? 20 : 0);
+    if (info.goal) line('목표 ' + info.goal, '700', 52, CERT_COND, C.accent, 'left', 0);
+    if (log.hasLog) {
+      y += 48;
+      if (!dry) { ctx.fillStyle = C.line; ctx.fillRect(pad, y, cw, 3); }
+      y += 3 + 28;
+      line('오늘 기록', '800', 38, CERT_SANS, C.sub, 'left', 20);
+      var rowSize = 112;
+      var leftTxt = log.km ? (certFmtKm(log.km) + ' KM') : '';
+      var rightTxt = log.sec ? pcFmtTime(log.sec) : '';
+      if (!leftTxt && rightTxt) { leftTxt = rightTxt; rightTxt = ''; }
+      rowPair(leftTxt, '800', rowSize, CERT_COND, C.ink, rightTxt, '800', rowSize, CERT_COND, C.ink, 18);
+      var pTxt = log.pace ? ('평균 페이스 ' + certPaceTxt(log.pace) + '/km') : '';
+      var mTxt = log.memo || '';
+      var mSize = mTxt ? certFit(ctx, mTxt, '700', CERT_SANS, 44, cw * 0.5) : 44;
+      rowPair(pTxt, '700', 46, CERT_COND, C.sub, mTxt, '700', mSize, CERT_SANS, C.ink, 0);
+    }
+    if (cert.dd.wm) {
+      y += 34;
+      line('RUNKIT', '800', 40, CERT_COND, C.wm, 'right', 0);
+    }
+    ctx.restore();
+    return y;
+  }
+
+  function certDrawDdayPhoto(ctx, cv, info, log, style) {
+    var p = cert.photo;
+    var W = 1080, H = cert.dd.ratio === 'feed' ? 1350 : 1920;
+    cv.width = W; cv.height = H;
+    ctx.clearRect(0, 0, W, H);
+    certDrawCover(ctx, p.canvas, p.w, p.h, 0, 0, W, H);
+    certDrawScrim(ctx, W, H, cert.ph.pos, cert.ph.dim);
+    if (!info) return;
+    if (style === 'badge') {
+      var off = certOff('badge');
+      var octx = off.getContext('2d');
+      certDrawDdayBadge(octx, off, info, log);
+      var fitB = certOverlayFit(W, H, off.width, off.height, cert.ph.scale, cert.ph.pos);
+      ctx.drawImage(off, 0, 0, off.width, off.height, fitB.x, fitB.y, fitB.w, fitB.h);
+      return;
+    }
+    var mctx = certOff('measure').getContext('2d');
+    var bh = certDdayPhotoBlock(mctx, info, log, true);
+    var fit = certOverlayFit(W, H, 1080, bh, cert.ph.scale, cert.ph.pos);
+    ctx.save();
+    ctx.translate(fit.x, fit.y);
+    ctx.scale(fit.k, fit.k);
+    certDdayPhotoBlock(ctx, info, log, false);
+    ctx.restore();
+  }
+
   function drawDdayCard() {
     var cv = el('ddCanvas'); if (!cv) return;
     var ctx = cv.getContext('2d');
@@ -4146,7 +4424,10 @@ button { cursor: pointer; }
     cv.dataset.valid = info ? '1' : '0';
     if (errEl) { errEl.hidden = !!info; if (!info) errEl.textContent = '대회 이름과 날짜를 넣어 주세요.'; }
     var style = cert.dd.style || 'light';
-    if (noteEl) noteEl.textContent = style === 'badge' ? '투명 PNG · 내용에 맞춰 자동 크기' : (cert.dd.ratio === 'feed' ? '1080×1350 PNG' : '1080×1920 PNG');
+    if (noteEl) noteEl.textContent = cert.photo
+      ? ('사진 합성 · ' + (cert.dd.ratio === 'feed' ? '1080×1350' : '1080×1920') + ' PNG')
+      : (style === 'badge' ? '투명 PNG · 내용에 맞춰 자동 크기' : (cert.dd.ratio === 'feed' ? '1080×1350 PNG' : '1080×1920 PNG'));
+    if (cert.photo) { certDrawDdayPhoto(ctx, cv, info, log, style); return; }
     if (style === 'badge') { certDrawDdayBadge(ctx, cv, info, log); return; }
     var W = 1080, H = cert.dd.ratio === 'feed' ? 1350 : 1920;
     cv.width = W; cv.height = H;
@@ -4159,31 +4440,42 @@ button { cursor: pointer; }
     if (kind === 'st') { var d = el('stDate').value; if (/^\d{4}-\d{2}-\d{2}$/.test(d)) return d.replace(/-/g, ''); }
     return certIsoToday().replace(/-/g, '');
   }
-  function certSyncPng(kind) {
+  function certPngName(k) {
+    return (cert.photo ? 'runkit-photo-' : ('runkit-' + (k === 'st' ? 'sticker' : 'dday') + '-')) + certFileStamp(k) + '.png';
+  }
+  function certPngSyncNow(k) {
+    var cv = el(k === 'st' ? 'stCanvas' : 'ddCanvas');
+    var a = el(k === 'st' ? 'stSaveBtn' : 'ddSaveBtn');
+    if (!cv || !a) return;
+    var seq = ++cert.pngSeq[k];
+    a.setAttribute('download', certPngName(k));
+    if (cv.dataset.valid !== '1') {
+      a.setAttribute('aria-disabled', 'true');
+      a.removeAttribute('href');
+      cert.pngDirty[k] = false;
+      return;
+    }
+    a.setAttribute('aria-disabled', 'false');
+    var done = function (blob) {
+      if (seq !== cert.pngSeq[k]) return;
+      if (!blob) { try { a.setAttribute('href', cv.toDataURL('image/png')); cert.pngDirty[k] = false; } catch (e) {} return; }
+      if (cert.urls[k]) { try { URL.revokeObjectURL(cert.urls[k]); } catch (e) {} }
+      cert.urls[k] = URL.createObjectURL(blob);
+      a.setAttribute('href', cert.urls[k]);
+      cert.pngDirty[k] = false;
+    };
+    try {
+      if (cv.toBlob) cv.toBlob(done, 'image/png');
+      else done(null);
+    } catch (e) { done(null); }
+  }
+  function certSyncPng(kind, delay) {
     var kinds = kind ? [kind] : ['st', 'dd'];
     kinds.forEach(function (k) {
-      var cv = el(k === 'st' ? 'stCanvas' : 'ddCanvas');
-      var a = el(k === 'st' ? 'stSaveBtn' : 'ddSaveBtn');
-      if (!cv || !a) return;
-      var seq = ++cert.pngSeq[k];
-      a.setAttribute('download', 'runkit-' + (k === 'st' ? 'sticker' : 'dday') + '-' + certFileStamp(k) + '.png');
-      if (cv.dataset.valid !== '1') {
-        a.setAttribute('aria-disabled', 'true');
-        a.removeAttribute('href');
-        return;
-      }
-      a.setAttribute('aria-disabled', 'false');
-      var done = function (blob) {
-        if (seq !== cert.pngSeq[k]) return;
-        if (!blob) { try { a.setAttribute('href', cv.toDataURL('image/png')); } catch (e) {} return; }
-        if (cert.urls[k]) { try { URL.revokeObjectURL(cert.urls[k]); } catch (e) {} }
-        cert.urls[k] = URL.createObjectURL(blob);
-        a.setAttribute('href', cert.urls[k]);
-      };
-      try {
-        if (cv.toBlob) cv.toBlob(done, 'image/png');
-        else done(null);
-      } catch (e) { done(null); }
+      cert.pngDirty[k] = true;
+      if (cert.pngTimer[k]) { clearTimeout(cert.pngTimer[k]); cert.pngTimer[k] = 0; }
+      if (delay > 0) cert.pngTimer[k] = setTimeout(function () { cert.pngTimer[k] = 0; certPngSyncNow(k); }, delay);
+      else certPngSyncNow(k);
     });
   }
 
@@ -4198,6 +4490,102 @@ button { cursor: pointer; }
       var lg = certDdayLogData();
       po.textContent = lg.pace ? ('평균 페이스 ' + certPaceTxt(lg.pace) + '/km') : (lg.on ? '거리와 시간을 넣으면 평균 페이스를 계산해요' : '오늘 기록 없이 D-DAY만 담아요');
     }
+  }
+
+  /* ---------- 배경 사진 UI (두 하위 화면이 같은 사진·옵션을 공유해요) ---------- */
+  function certDrawThumb(c) {
+    var p = cert.photo; if (!p || !c) return;
+    var ctx = c.getContext('2d');
+    var S = c.width;
+    ctx.clearRect(0, 0, S, S);
+    certDrawCover(ctx, p.canvas, p.w, p.h, 0, 0, S, S);
+  }
+  function certPhotoSyncUi() {
+    var has = !!cert.photo;
+    document.querySelectorAll('[data-phpicktxt]').forEach(function (e) { e.textContent = has ? '사진 바꾸기' : '사진 선택'; });
+    document.querySelectorAll('[data-phclear]').forEach(function (e) { e.hidden = !has; });
+    document.querySelectorAll('[data-phopts]').forEach(function (e) { e.hidden = !has; });
+    document.querySelectorAll('[data-phnote]').forEach(function (e) { e.textContent = has ? '사진 합성 중' : '선택 안 함'; });
+    document.querySelectorAll('[data-phhelp]').forEach(function (e) {
+      if (e.getAttribute('data-phhelp') === 'st') {
+        e.textContent = has ? '사진 위에 스티커를 합성해요. 위치·크기·어둡게를 바꿔 보세요.' : '러닝 사진을 고르면 기록 스티커를 사진 위에 합성해요. 사진은 기기 밖으로 나가지 않아요.';
+      } else {
+        e.textContent = has ? '사진 위에 D-DAY 카드를 합성해요. 위치·크기·어둡게를 바꿔 보세요.' : '러닝 사진을 고르면 D-DAY 카드를 사진 위에 합성해요. 사진은 기기 밖으로 나가지 않아요.';
+      }
+    });
+    document.querySelectorAll('[data-phthumb]').forEach(function (c) { c.hidden = !has; if (has) certDrawThumb(c); });
+    document.querySelectorAll('[data-phpos]').forEach(function (b) {
+      var on = b.getAttribute('data-phpos') === cert.ph.pos;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    document.querySelectorAll('[data-phratio]').forEach(function (b) {
+      var on = b.getAttribute('data-phratio') === cert.ph.ratio;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    document.querySelectorAll('[data-phscale]').forEach(function (inp) { if (inp.value !== String(cert.ph.scale)) inp.value = String(cert.ph.scale); });
+    document.querySelectorAll('[data-phdim]').forEach(function (inp) { if (inp.value !== String(cert.ph.dim)) inp.value = String(cert.ph.dim); });
+    document.querySelectorAll('[data-phscaleval]').forEach(function (e) { e.textContent = cert.ph.scale + '%'; });
+    document.querySelectorAll('[data-phdimval]').forEach(function (e) { e.textContent = cert.ph.dim + '%'; });
+    var sw = el('stPreviewWrap'); if (sw) sw.classList.toggle('is-photo', has);
+    var dw = el('ddPreviewWrap'); if (dw) dw.classList.toggle('is-photo', has);
+    var sn = el('stPreviewNote'); if (sn) sn.textContent = has ? '사진 위에 합성한 미리보기' : '체크무늬가 투명한 부분이에요';
+    var stn = el('stStyleNote'); if (stn) stn.textContent = has ? '배경 사진 위에 합성돼요' : '배경이 투명한 PNG로 저장돼요';
+    var stA = el('stSaveBtn'); if (stA) stA.textContent = has ? '합성 사진 저장 · 공유' : '투명 PNG 저장 · 공유';
+    var ddA = el('ddSaveBtn'); if (ddA) ddA.textContent = has ? '합성 사진 저장 · 공유' : '인증 카드 저장 · 공유';
+  }
+  function certPhotoClear() {
+    cert.photo = null;
+    cert.phSeq++;
+    document.querySelectorAll('[data-phfile]').forEach(function (inp) { try { inp.value = ''; } catch (e) {} });
+    certOnPhotoChange();
+    toast('배경 사진을 뺐어요');
+  }
+  function certPhotoLoad(file) {
+    if (!file) return;
+    if (file.type && file.type.indexOf('image/') !== 0) { toast('이미지 파일만 고를 수 있어요'); return; }
+    var seq = ++cert.phSeq;
+    var url = URL.createObjectURL(file);
+    var img = new Image();
+    function fail() { if (seq === cert.phSeq) { toast('사진을 읽지 못했어요. 다른 사진으로 해 보세요'); } }
+    img.onload = function () {
+      try {
+        if (seq !== cert.phSeq) return;
+        var iw = img.naturalWidth || img.width, ih = img.naturalHeight || img.height;
+        if (!iw || !ih) { fail(); return; }
+        var sc = Math.min(1, CERT_PH_MAX / Math.max(iw, ih));
+        var cw = Math.max(1, Math.round(iw * sc)), ch = Math.max(1, Math.round(ih * sc));
+        var c = document.createElement('canvas');
+        c.width = cw; c.height = ch;
+        c.getContext('2d').drawImage(img, 0, 0, cw, ch);   /* 브라우저가 EXIF 방향을 반영해 그려요 */
+        cert.photo = { canvas: c, w: cw, h: ch };
+        certOnPhotoChange();
+        toast('사진 위에 합성했어요');
+      } catch (e) { fail(); }
+      finally { try { URL.revokeObjectURL(url); } catch (e) {} }
+    };
+    img.onerror = function () { try { URL.revokeObjectURL(url); } catch (e) {} fail(); };
+    img.src = url;
+  }
+  function certOnPhotoChange() {
+    certSave();
+    certPhotoSyncUi();
+    drawSticker();
+    drawDdayCard();
+    certSyncPng();
+  }
+  function certOnPhotoSlide() {
+    certSave();
+    certPhotoSyncUi();
+    if (cert.sub === 'sticker') { drawSticker(); certSyncPng('st', 150); }
+    else { drawDdayCard(); certSyncPng('dd', 150); }
+  }
+  function certOnPhotoSlideEnd() {
+    certSave();
+    drawSticker();
+    drawDdayCard();
+    certSyncPng();
   }
 
   function renderCert() {
@@ -4229,6 +4617,7 @@ button { cursor: pointer; }
     if (ddWrap) ddWrap.classList.toggle('is-dark-bg', cert.dd.style === 'badge');
     certFillRaceSelect();
     certRefreshHero();
+    certPhotoSyncUi();
     drawSticker();
     drawDdayCard();
     certSyncPng();
@@ -4265,17 +4654,40 @@ button { cursor: pointer; }
       certSave();
       renderCert();
     });
+    document.querySelectorAll('[data-phfile]').forEach(function (inp) {
+      inp.addEventListener('change', function () {
+        var f = inp.files && inp.files[0];
+        if (f) certPhotoLoad(f);
+        try { inp.value = ''; inp.blur(); } catch (e) {}
+      });
+    });
+    document.querySelectorAll('[data-phscale]').forEach(function (inp) {
+      inp.addEventListener('input', function () { cert.ph.scale = certClampInt(inp.value, 60, 130, 100); certOnPhotoSlide(); });
+      inp.addEventListener('change', function () { cert.ph.scale = certClampInt(inp.value, 60, 130, 100); certOnPhotoSlideEnd(); });
+    });
+    document.querySelectorAll('[data-phdim]').forEach(function (inp) {
+      inp.addEventListener('input', function () { cert.ph.dim = certClampInt(inp.value, 0, 65, 25); certOnPhotoSlide(); });
+      inp.addEventListener('change', function () { cert.ph.dim = certClampInt(inp.value, 0, 65, 25); certOnPhotoSlideEnd(); });
+    });
     var stA = el('stSaveBtn');
     if (stA) stA.addEventListener('click', function (ev) {
       if (stA.getAttribute('aria-disabled') === 'true') { ev.preventDefault(); toast('거리와 시간을 먼저 확인해 주세요'); return; }
-      if (!stA.getAttribute('href')) { try { stA.setAttribute('href', el('stCanvas').toDataURL('image/png')); } catch (e) {} }
-      toast('투명 PNG 준비됐어요');
+      if (cert.pngDirty.st || !stA.getAttribute('href')) {
+        if (cert.pngTimer.st) { clearTimeout(cert.pngTimer.st); cert.pngTimer.st = 0; }
+        cert.pngSeq.st++;
+        try { stA.setAttribute('href', el('stCanvas').toDataURL('image/png')); cert.pngDirty.st = false; } catch (e) {}
+      }
+      toast(cert.photo ? '합성 사진 준비됐어요' : '투명 PNG 준비됐어요');
     });
     var ddA = el('ddSaveBtn');
     if (ddA) ddA.addEventListener('click', function (ev) {
       if (ddA.getAttribute('aria-disabled') === 'true') { ev.preventDefault(); toast('대회 날짜를 먼저 확인해 주세요'); return; }
-      if (!ddA.getAttribute('href')) { try { ddA.setAttribute('href', el('ddCanvas').toDataURL('image/png')); } catch (e) {} }
-      toast('인증 카드 PNG 준비됐어요');
+      if (cert.pngDirty.dd || !ddA.getAttribute('href')) {
+        if (cert.pngTimer.dd) { clearTimeout(cert.pngTimer.dd); cert.pngTimer.dd = 0; }
+        cert.pngSeq.dd++;
+        try { ddA.setAttribute('href', el('ddCanvas').toDataURL('image/png')); cert.pngDirty.dd = false; } catch (e) {}
+      }
+      toast(cert.photo ? '합성 사진 준비됐어요' : '인증 카드 PNG 준비됐어요');
     });
     certHookFonts();
   }
@@ -4320,7 +4732,7 @@ button { cursor: pointer; }
   }
 
   /* ---------- events ---------- */
-  var CLICK_SEL = '[data-openurl],[data-closelink],[data-closeshoesheet],[data-retryraces],[data-wxretry],[data-goto],[data-tab],[data-sub],[data-hotcat],[data-shoecat],[data-shoepick],[data-f],[data-m],[data-alert],[data-main],[data-setmain],[data-unsel],[data-pick],[data-open],[data-hcourse],[data-course],[data-delcustom],[data-bqg],[data-bqraces],[data-bqshare],[data-pcmode],[data-pcdist],[data-pcsplit],[data-pctime],[data-pcp],[data-wrreg],[data-wrq],[data-wrmode],[data-wrgender],[data-wrdate],[data-wrhr],[data-pbsub],[data-certtab],[data-sttheme],[data-stlayout],[data-ddstyle],[data-ddratio],[data-certlog],[data-certwm]';
+  var CLICK_SEL = '[data-openurl],[data-closelink],[data-closeshoesheet],[data-retryraces],[data-wxretry],[data-goto],[data-tab],[data-sub],[data-hotcat],[data-shoecat],[data-shoepick],[data-f],[data-m],[data-alert],[data-main],[data-setmain],[data-unsel],[data-pick],[data-open],[data-hcourse],[data-course],[data-delcustom],[data-bqg],[data-bqraces],[data-bqshare],[data-pcmode],[data-pcdist],[data-pcsplit],[data-pctime],[data-pcp],[data-wrreg],[data-wrq],[data-wrmode],[data-wrgender],[data-wrdate],[data-wrhr],[data-pbsub],[data-certtab],[data-sttheme],[data-stlayout],[data-ddstyle],[data-ddratio],[data-certlog],[data-certwm],[data-phpos],[data-phratio],[data-phclear]';
 
   document.addEventListener('click', function (e) {
     if (e.target && e.target.id === 'linkSheet') { closeLinkSheet(); return; }
@@ -4380,6 +4792,17 @@ button { cursor: pointer; }
     if (t.hasAttribute('data-ddratio')) { cert.dd.ratio = t.getAttribute('data-ddratio') === 'feed' ? 'feed' : 'story'; certSave(); renderCert(); return; }
     if (t.hasAttribute('data-certlog')) { cert.dd.log = !cert.dd.log; certSave(); renderCert(); return; }
     if (t.hasAttribute('data-certwm')) { cert.dd.wm = !cert.dd.wm; certSave(); renderCert(); return; }
+    if (t.hasAttribute('data-phpos')) {
+      var vp = t.getAttribute('data-phpos');
+      if (['top', 'center', 'bottom'].indexOf(vp) >= 0) cert.ph.pos = vp;
+      certOnPhotoChange(); return;
+    }
+    if (t.hasAttribute('data-phratio')) {
+      var vr = t.getAttribute('data-phratio');
+      if (['story', 'feed', 'orig'].indexOf(vr) >= 0) cert.ph.ratio = vr;
+      certOnPhotoChange(); return;
+    }
+    if (t.hasAttribute('data-phclear')) { certPhotoClear(); return; }
     if (t.hasAttribute('data-goto')) { switchTab(t.getAttribute('data-goto')); return; }
     if (t.hasAttribute('data-tab')) { switchTab(t.getAttribute('data-tab')); return; }
     if (t.hasAttribute('data-sub')) { setRaceSub(t.getAttribute('data-sub')); return; }
