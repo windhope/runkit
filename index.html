@@ -200,9 +200,9 @@ button { cursor: pointer; }
 .ticket-add { border-style: dashed; color: var(--quiet); }
 .ticket-add .tk-d { color: var(--quiet); }
 
-/* ---------- top 5 tabs (날씨 / 대회 / 페이스 / BQ / 핫코스) ---------- */
+/* ---------- bottom tabs (날씨 / 대회 / 페이스·BQ / 인증 / 러닝화) ---------- */
 .tabs {
-  display: grid; grid-template-columns: minmax(0, .86fr) minmax(0, .86fr) minmax(0, 1.08fr) minmax(0, .72fr) minmax(0, 1.08fr); gap: 3px; padding: 4px;
+  display: grid; grid-template-columns: minmax(0, .82fr) minmax(0, .82fr) minmax(0, 1.34fr) minmax(0, .86fr) minmax(0, 1.06fr); gap: 3px; padding: 4px;
   border-radius: 18px; background: var(--card); border: 1px solid var(--line);
   margin: 0 0 14px;
   box-shadow: 0 2px 10px rgba(0,0,0,.04);
@@ -1146,6 +1146,48 @@ button { cursor: pointer; }
 .ru-nw { white-space: nowrap; }
 .ru-rest { position: relative; padding-left: 10px; font-size: 12px; line-height: 1.42; color: var(--quiet); }
 
+/* ============================================================
+   인증 이미지 탭 — 투명 스티커 · D-DAY 카드 (모두 기기 안에서 캔버스로 그려요)
+   ============================================================ */
+.cert-form { margin-top: 10px; }
+.cert-auto { margin-top: 8px; font-family: var(--cond); font-size: 14px; font-weight: 700; color: var(--quiet); letter-spacing: .02em; }
+.cert-opt-row { display: flex; flex-direction: column; gap: 6px; margin-top: 12px; }
+.cert-opt-row:first-of-type { margin-top: 8px; }
+.cert-opt-k { font-size: 12px; font-weight: 700; color: var(--quiet); }
+.cert-seg { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%; gap: 3px; padding: 3px; border-radius: 14px; background: var(--seg); }
+.cert-seg.cols2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.cert-seg .segbtn { min-height: 42px; padding: 0 4px; border-radius: 10px; font-size: 12.5px; font-weight: 800; white-space: nowrap; letter-spacing: -0.02em; }
+.cert-seg .segbtn.on { background: var(--ink); color: var(--ground); }
+.cert-toggle { appearance: none; -webkit-appearance: none; min-height: 38px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--line); background: var(--field); color: var(--quiet); font-size: 12.5px; font-weight: 800; align-self: flex-start; }
+.cert-toggle[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-on); }
+.cert-toggle:active { transform: scale(.97); }
+.cert-canvas-wrap {
+  margin-top: 10px; padding: 12px; border-radius: 14px; border: 1px solid var(--line);
+  display: flex; justify-content: center; align-items: center; overflow: hidden;
+  background-color: #F7F5F0;
+  background-image: linear-gradient(45deg, #E2DFD7 25%, transparent 25%, transparent 75%, #E2DFD7 75%), linear-gradient(45deg, #E2DFD7 25%, transparent 25%, transparent 75%, #E2DFD7 75%);
+  background-size: 18px 18px; background-position: 0 0, 9px 9px;
+}
+.cert-canvas-wrap canvas { display: block; max-width: 100%; height: auto; }
+.cert-canvas-wrap.is-dark-bg {
+  background-color: #2E3238;
+  background-image: linear-gradient(45deg, #3B4048 25%, transparent 25%, transparent 75%, #3B4048 75%), linear-gradient(45deg, #3B4048 25%, transparent 25%, transparent 75%, #3B4048 75%);
+}
+.cert-canvas-wrap-dd canvas { max-height: 68vh; width: auto; }
+.cert-err { margin-top: 8px; font-size: 12.5px; font-weight: 700; color: var(--danger); }
+.cert-save {
+  margin-top: 10px; display: flex; align-items: center; justify-content: center;
+  min-height: 52px; padding: 0 18px; border-radius: 14px; border: 0;
+  background: var(--accent); color: var(--accent-on); font-size: 15.5px; font-weight: 800;
+  text-decoration: none; text-align: center;
+  transition: transform .1s ease-out;
+}
+.cert-save:active { transform: scale(.98); }
+.cert-save[aria-disabled="true"] { opacity: .42; }
+@media (max-width: 359px) {
+  .cert-seg .segbtn { font-size: 11.5px; }
+}
+
 /* ---------- 공개 웹(PWA) 보조 스타일 ---------- */
 .ac-note { margin-top: 8px; font-size: 12.5px; line-height: 1.45; color: var(--quiet); }
 .shoe-cta { background: var(--accent); color: #fff; }
@@ -1170,7 +1212,7 @@ button { cursor: pointer; }
       <h1>런킷</h1>
       <button type="button" id="updOpenBtn" class="upd-btn" aria-haspopup="dialog" aria-controls="updSheet">업데이트 소식<span class="upd-dot" id="updDot" hidden></span></button>
     </div>
-    <p class="top-desc">날씨, 대회일정(D-DAY), 페이스계산기, 보스턴 BQ, 러닝화</p>
+    <p class="top-desc">날씨, 대회일정(D-DAY), 페이스·BQ, 인증 이미지, 러닝화</p>
     <div class="top-meta">
       <p class="top-date" id="todayText"></p>
       <p class="top-sub" id="topSub"></p>
@@ -1180,8 +1222,8 @@ button { cursor: pointer; }
   <nav class="tabs" role="tablist" aria-label="보기">
     <button type="button" role="tab" id="tab-wear" data-tab="wear" aria-selected="true" aria-controls="panel-wear">날씨</button>
     <button type="button" role="tab" id="tab-races" data-tab="races" aria-selected="false" aria-controls="panel-races">대회</button>
-    <button type="button" role="tab" id="tab-pace" data-tab="pace" aria-selected="false" aria-controls="panel-pace">페이스</button>
-    <button type="button" role="tab" id="tab-bq" data-tab="bq" aria-selected="false" aria-controls="panel-bq">BQ</button>
+    <button type="button" role="tab" id="tab-pacebq" data-tab="pacebq" aria-selected="false" aria-controls="panel-pacebq">페이스·BQ</button>
+    <button type="button" role="tab" id="tab-cert" data-tab="cert" aria-selected="false" aria-controls="panel-cert">인증</button>
     <button type="button" role="tab" id="tab-shoes" data-tab="shoes" aria-selected="false" aria-controls="panel-shoes">러닝화</button>
   </nav>
 
@@ -1280,7 +1322,13 @@ button { cursor: pointer; }
     </div>
   </section>
 
-  <section id="panel-bq" role="tabpanel" aria-labelledby="tab-bq" hidden>
+  <section id="panel-pacebq" role="tabpanel" aria-labelledby="tab-pacebq" hidden>
+    <div class="race-subtabs pcs-tabs" role="tablist" aria-label="페이스·BQ 보기">
+      <button type="button" role="tab" class="race-subtab" id="subtab-pace" data-pbsub="pace" aria-selected="true" aria-controls="panel-pace">페이스 계산기</button>
+      <button type="button" role="tab" class="race-subtab" id="subtab-bq" data-pbsub="bq" aria-selected="false" aria-controls="panel-bq">보스턴 BQ</button>
+    </div>
+
+  <section id="panel-bq" role="tabpanel" aria-labelledby="subtab-bq" hidden>
     <section class="bq-hero" aria-label="보스턴 마라톤 BQ">
       <h2>보스턴 마라톤 BQ 판독기</h2>
       <p class="bq-sub">대회일 기준 내 나이로 공식 BQ 기준과 실제 합격 안전권을 계산하고, 현재 기록이 통과하는지 판정해 드려요.</p>
@@ -1357,7 +1405,7 @@ button { cursor: pointer; }
     <p class="bq-foot">기준·컷오프·일정은 B.A.A. 공식 발표 기준이에요. 2029·2030년 대회 날짜는 아직 공식 발표 전이라 4월 셋째 월요일로 참고 계산했고, 기준표는 2027·2028년 기준을 그대로 적용했어요.</p>
   </section>
 
-  <section id="panel-pace" role="tabpanel" aria-labelledby="tab-pace" hidden>
+  <section id="panel-pace" role="tabpanel" aria-labelledby="subtab-pace" hidden>
     <section class="bq-hero" aria-label="페이스 계산기">
       <h2>페이스 계산기</h2>
       <p class="bq-sub">거리와 목표 기록을 넣으면 평균 페이스·시속·구간 통과 시간(스플릿)을 바로 계산해 드려요.</p>
@@ -1443,6 +1491,118 @@ button { cursor: pointer; }
       <div class="bq-card-head"><h3>이 페이스 그대로 달릴 때</h3><span class="bq-card-note">단순 등속 환산</span></div>
       <div class="pc-equiv" id="pcEquiv"></div>
     </section>
+  </section>
+  </section>
+
+  <section id="panel-cert" role="tabpanel" aria-labelledby="tab-cert" hidden>
+    <section class="bq-hero" aria-label="인증 이미지 만들기">
+      <h2>인증 이미지 만들기</h2>
+      <p class="bq-sub">투명 배경 러닝 기록 스티커와 내 대회 D-DAY 인증 카드를 만들어 PNG로 저장해요. 모두 이 기기 안에서 그려요.</p>
+      <div class="bq-hero-facts">
+        <div class="bq-fact"><span class="bq-fact-k">평균 페이스</span><span class="bq-fact-v" id="certHeroPace">5'20"</span><span class="bq-fact-n">분/km</span></div>
+        <div class="bq-fact"><span class="bq-fact-k">다음 대회</span><span class="bq-fact-v" id="certHeroDday">D-79</span><span class="bq-fact-n" id="certHeroRace">2027 서울마라톤</span></div>
+      </div>
+    </section>
+
+    <div class="race-subtabs" role="tablist" aria-label="인증 이미지 종류">
+      <button type="button" role="tab" class="race-subtab" id="certtab-sticker" data-certtab="sticker" aria-selected="true" aria-controls="cert-panel-sticker">투명 스티커</button>
+      <button type="button" role="tab" class="race-subtab" id="certtab-dday" data-certtab="dday" aria-selected="false" aria-controls="cert-panel-dday">D-DAY 카드</button>
+    </div>
+
+    <div id="cert-panel-sticker" role="tabpanel" aria-labelledby="certtab-sticker">
+      <section class="bq-card" aria-label="기록 입력">
+        <div class="bq-card-head"><h3>기록 입력</h3><span class="bq-card-note" id="stLivePace">평균 페이스 5'20"/km</span></div>
+        <div class="bq-form cert-form">
+          <label class="bq-fld"><span>거리 (km)</span><input id="stKm" type="number" inputmode="decimal" min="0.1" max="500" step="0.01" value="10.00" aria-label="거리 km"></label>
+          <label class="bq-fld"><span>날짜</span><input id="stDate" type="date" aria-label="날짜"></label>
+          <label class="bq-fld wide"><span>시간 (분:초 또는 시:분:초)</span><input id="stTime" type="text" inputmode="numeric" autocomplete="off" enterkeyhint="done" maxlength="9" value="53:20" placeholder="53:20 또는 1:45:00" aria-label="시간"></label>
+          <label class="bq-fld wide"><span>코스 · 메모 (선택)</span><input id="stMemo" type="text" maxlength="22" autocomplete="off" placeholder="한강 러닝" aria-label="코스 또는 메모"></label>
+        </div>
+      </section>
+
+      <section class="bq-card" aria-label="스티커 스타일">
+        <div class="bq-card-head"><h3>스타일</h3><span class="bq-card-note">배경이 투명한 PNG로 저장돼요</span></div>
+        <div class="cert-opt-row">
+          <span class="cert-opt-k">색상 테마</span>
+          <div class="bq-seg cert-seg" role="group" aria-label="색상 테마">
+            <button type="button" class="segbtn on" data-sttheme="white" aria-pressed="true">화이트</button>
+            <button type="button" class="segbtn" data-sttheme="black" aria-pressed="false">블랙</button>
+            <button type="button" class="segbtn" data-sttheme="red" aria-pressed="false">레드 포인트</button>
+          </div>
+        </div>
+        <div class="cert-opt-row">
+          <span class="cert-opt-k">레이아웃</span>
+          <div class="bq-seg cert-seg" role="group" aria-label="레이아웃">
+            <button type="button" class="segbtn on" data-stlayout="stack" aria-pressed="true">세로형</button>
+            <button type="button" class="segbtn" data-stlayout="bar" aria-pressed="false">가로형</button>
+            <button type="button" class="segbtn" data-stlayout="mini" aria-pressed="false">숫자 미니멀</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="bq-card" aria-label="스티커 미리보기">
+        <div class="bq-card-head"><h3>미리보기</h3><span class="bq-card-note">체크무늬가 투명한 부분이에요</span></div>
+        <div class="cert-canvas-wrap" id="stPreviewWrap"><canvas id="stCanvas" width="1080" height="840" aria-label="투명 스티커 미리보기"></canvas></div>
+        <p class="cert-err" id="stErr" hidden></p>
+        <a class="cert-save" id="stSaveBtn" download="runkit-sticker.png" aria-disabled="false">투명 PNG 저장</a>
+      </section>
+    </div>
+
+    <div id="cert-panel-dday" role="tabpanel" aria-labelledby="certtab-dday" hidden>
+      <section class="bq-card" aria-label="대회 선택">
+        <div class="bq-card-head"><h3>대회</h3><span class="bq-card-note">내 대회에서 자동으로 채워요</span></div>
+        <div class="bq-form cert-form">
+          <label class="bq-fld wide"><span>대회</span><select id="ddRace" aria-label="대회 선택"></select></label>
+          <label class="bq-fld wide" id="ddCustomNameWrap" hidden><span>대회 이름 (직접 입력)</span><input id="ddCustomName" type="text" maxlength="30" autocomplete="off" placeholder="예: 2027 춘천마라톤"></label>
+          <label class="bq-fld" id="ddCustomDateWrap" hidden><span>대회 날짜</span><input id="ddCustomDate" type="date"></label>
+        </div>
+      </section>
+
+      <section class="bq-card" aria-label="오늘 기록 포함">
+        <div class="bq-card-head">
+          <h3>오늘 기록 포함</h3>
+          <button type="button" class="cert-toggle" id="ddLogToggle" data-certlog="1" aria-pressed="true">포함</button>
+        </div>
+        <div id="ddLogFields">
+          <div class="bq-form cert-form">
+            <label class="bq-fld"><span>거리 (km)</span><input id="ddKm" type="number" inputmode="decimal" min="0.1" max="500" step="0.01" placeholder="10.00" aria-label="오늘 거리 km"></label>
+            <label class="bq-fld"><span>시간</span><input id="ddTime" type="text" inputmode="numeric" autocomplete="off" enterkeyhint="done" maxlength="9" placeholder="53:20" aria-label="오늘 시간"></label>
+            <label class="bq-fld wide"><span>한 줄 메모 (선택)</span><input id="ddMemo" type="text" maxlength="28" autocomplete="off" placeholder="오늘도 꾸준히!" aria-label="한 줄 메모"></label>
+          </div>
+          <p class="cert-auto" id="ddPaceOut">평균 페이스 –</p>
+        </div>
+      </section>
+
+      <section class="bq-card" aria-label="카드 스타일">
+        <div class="bq-card-head"><h3>스타일</h3><span class="bq-card-note" id="ddDdayOut">D-79</span></div>
+        <div class="cert-opt-row">
+          <span class="cert-opt-k">스타일</span>
+          <div class="bq-seg cert-seg" role="group" aria-label="카드 스타일">
+            <button type="button" class="segbtn on" data-ddstyle="light" aria-pressed="true">화이트·레드</button>
+            <button type="button" class="segbtn" data-ddstyle="dark" aria-pressed="false">다크 트랙</button>
+            <button type="button" class="segbtn" data-ddstyle="badge" aria-pressed="false">투명 뱃지</button>
+          </div>
+        </div>
+        <div class="cert-opt-row">
+          <span class="cert-opt-k">비율</span>
+          <div class="bq-seg cert-seg cols2" role="group" aria-label="비율">
+            <button type="button" class="segbtn on" data-ddratio="story" aria-pressed="true">스토리 9:16</button>
+            <button type="button" class="segbtn" data-ddratio="feed" aria-pressed="false">피드 4:5</button>
+          </div>
+        </div>
+        <div class="cert-opt-row">
+          <span class="cert-opt-k">런킷 표기</span>
+          <button type="button" class="cert-toggle" id="ddWmToggle" data-certwm="1" aria-pressed="true">표시</button>
+        </div>
+      </section>
+
+      <section class="bq-card" aria-label="D-DAY 카드 미리보기">
+        <div class="bq-card-head"><h3>미리보기</h3><span class="bq-card-note" id="ddPreviewNote">1080×1920 PNG</span></div>
+        <div class="cert-canvas-wrap cert-canvas-wrap-dd" id="ddPreviewWrap"><canvas id="ddCanvas" width="1080" height="1920" aria-label="D-DAY 카드 미리보기"></canvas></div>
+        <p class="cert-err" id="ddErr" hidden></p>
+        <a class="cert-save" id="ddSaveBtn" download="runkit-dday.png" aria-disabled="false">인증 카드 저장</a>
+      </section>
+    </div>
   </section>
 
   <section id="panel-wear" role="tabpanel" aria-labelledby="tab-wear" hidden>
@@ -1627,7 +1787,7 @@ button { cursor: pointer; }
   var DATA_STATE = 'loading'; /* 'loading' | 'ready' | 'error' */
   var DOW = ['일', '월', '화', '수', '목', '금', '토'];
   var BELL_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>';
-  var state = { tab: 'all', filter: 'all', month: '', q: '', open: {}, addOpen: false };
+  var state = { tab: 'all', filter: 'all', month: '', q: '', open: {}, addOpen: false, pacebqSub: 'pace' };
   var toastTimer = null;
 
   /* ---------- Boston BQ: B.A.A. 공식 기준 (2027·2028) ---------- */
@@ -2411,6 +2571,8 @@ button { cursor: pointer; }
   function renderAllCore() {
     renderHero(); renderStrip(); renderMine(); renderCounts(); renderCustomList();
     renderAll();
+    var cp = el('panel-cert');
+    if (cp && !cp.hidden) renderCert();
   }
 
   function setAddOpen(open) {
@@ -2443,14 +2605,31 @@ button { cursor: pointer; }
     if (sub === 'mine') { renderHero(); renderStrip(); renderMine(); renderCustomList(); }
   }
 
+  function setPaceBqSub(sub) {
+    if (sub !== 'pace' && sub !== 'bq') sub = 'pace';
+    state.pacebqSub = sub;
+    var sp = el('subtab-pace'), sb = el('subtab-bq');
+    if (sp) sp.setAttribute('aria-selected', sub === 'pace' ? 'true' : 'false');
+    if (sb) sb.setAttribute('aria-selected', sub === 'bq' ? 'true' : 'false');
+    var pp = el('panel-pace'), pb = el('panel-bq');
+    if (pp) pp.hidden = sub !== 'pace';
+    if (pb) pb.hidden = sub !== 'bq';
+    if (sub === 'pace') renderPace();
+    if (sub === 'bq') { syncBqControls(); renderBq(); }
+  }
+
   function switchTab(tab) {
     if (tab === 'all' || tab === 'mine') {
       state.raceSub = tab;
       tab = 'races';
     }
-    if (tab !== 'wear' && tab !== 'races' && tab !== 'pace' && tab !== 'bq' && tab !== 'hot' && tab !== 'shoes') tab = 'wear';
+    if (tab === 'pace' || tab === 'bq') {
+      state.pacebqSub = tab;
+      tab = 'pacebq';
+    }
+    if (tab !== 'wear' && tab !== 'races' && tab !== 'pacebq' && tab !== 'cert' && tab !== 'hot' && tab !== 'shoes') tab = 'wear';
     state.tab = tab;
-    ['wear', 'races', 'pace', 'bq', 'hot', 'shoes'].forEach(function (k) {
+    ['wear', 'races', 'pacebq', 'cert', 'hot', 'shoes'].forEach(function (k) {
       var on = k === tab;
       var tb = el('tab-' + k);
       var pn = el('panel-' + k);
@@ -2459,8 +2638,8 @@ button { cursor: pointer; }
     });
     if (tab === 'wear') { renderWear(); }
     if (tab === 'races') { setRaceSub(state.raceSub || 'all'); }
-    if (tab === 'pace') { renderPace(); }
-    if (tab === 'bq') { syncBqControls(); renderBq(); }
+    if (tab === 'pacebq') { setPaceBqSub(state.pacebqSub || 'pace'); }
+    if (tab === 'cert') { renderCert(); }
     if (tab === 'hot') { renderHot(); }
     if (tab === 'shoes') { renderShoes(); }
     // Reset scroll so entering any tab (especially Hot Courses from bottom of Weather) starts at top
@@ -3452,6 +3631,655 @@ button { cursor: pointer; }
     }).join('');
   }
 
+  /* ---------- 인증 이미지: 투명 기록 스티커 · D-DAY 인증 카드 (전부 기기 안에서 캔버스로 그림) ---------- */
+  var CERT_SANS = 'Pretendard, system-ui, -apple-system, sans-serif';
+  var CERT_COND = "'Barlow Condensed', Pretendard, sans-serif";
+  var ST_THEMES = {
+    white: { ink: '#FFFFFF', sub: 'rgba(255,255,255,.76)', rule: 'rgba(255,255,255,.4)', unit: 'rgba(255,255,255,.78)' },
+    black: { ink: '#121417', sub: 'rgba(18,20,23,.66)', rule: 'rgba(18,20,23,.32)', unit: 'rgba(18,20,23,.68)' },
+    red: { ink: '#FFFFFF', sub: 'rgba(255,255,255,.82)', rule: 'rgba(255,255,255,.5)', unit: '#E63B2E' }
+  };
+  var DD_STYLES = {
+    light: { bg: '#F5F3EE', ink: '#121417', sub: 'rgba(18,20,23,.62)', line: 'rgba(18,20,23,.22)', accent: '#E63B2E', wm: 'rgba(18,20,23,.46)' },
+    dark: { bg: '#121417', ink: '#F5F4EF', sub: 'rgba(245,244,239,.66)', line: 'rgba(245,244,239,.22)', accent: '#FF5A3C', wm: 'rgba(245,244,239,.5)' },
+    badge: { ink: '#FFFFFF', sub: 'rgba(255,255,255,.78)', line: 'rgba(255,255,255,.3)', accent: '#FF5A3C', wm: 'rgba(255,255,255,.6)', panel: 'rgba(18,20,23,.9)', stroke: 'rgba(255,255,255,.3)' }
+  };
+  var cert = {
+    sub: 'sticker',
+    st: { theme: 'white', layout: 'stack' },
+    dd: { style: 'light', ratio: 'story', wm: true, log: true },
+    ddayId: '', customOn: false, customName: '', customDate: '',
+    loaded: false, urls: { st: '', dd: '' }, pngSeq: { st: 0, dd: 0 }, fontsHooked: false
+  };
+
+  function certIsoToday() { var n = new Date(); return n.getFullYear() + '-' + pad2(n.getMonth() + 1) + '-' + pad2(n.getDate()); }
+  function certDateDots(iso) { return /^\d{4}-\d{2}-\d{2}$/.test(iso || '') ? iso.replace(/-/g, '.') : (iso || ''); }
+  function certDateDisplay(iso) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(iso || '')) return iso || '';
+    return iso.replace(/-/g, '.') + ' (' + DOW[parseISO(iso).getDay()] + ')';
+  }
+  function certFmtKm(km) {
+    var r = Math.round(km * 1000) / 1000;
+    var s = String(r);
+    if (s.indexOf('.') < 0) return km.toFixed(2);
+    var p = s.split('.');
+    return p[0] + '.' + (p[1] + '00').slice(0, Math.max(2, p[1].length));
+  }
+  function certPaceTxt(spk) {
+    var r = Math.round(spk);
+    if (!isFinite(r) || r <= 0) return '-';
+    return Math.floor(r / 60) + "'" + pad2(r % 60) + '"';
+  }
+  function certParseTime(str) {
+    var s = String(str == null ? '' : str).trim().replace(/[^\d:]/g, '');
+    if (!s) return 0;
+    var p = s.split(':');
+    if (p.length === 1) {
+      var d = p[0].replace(/^0+(?=\d)/, '');
+      if (d.length <= 2) return (parseInt(d, 10) || 0) * 60;
+      if (d.length <= 4) return (parseInt(d.slice(0, -2), 10) || 0) * 60 + (parseInt(d.slice(-2), 10) || 0);
+      return (parseInt(d.slice(0, -4), 10) || 0) * 3600 + (parseInt(d.slice(-4, -2), 10) || 0) * 60 + (parseInt(d.slice(-2), 10) || 0);
+    }
+    if (p.length === 2) return (parseInt(p[0], 10) || 0) * 60 + Math.min(59, parseInt(p[1], 10) || 0);
+    return (parseInt(p[0], 10) || 0) * 3600 + (parseInt(p[1], 10) || 0) * 60 + Math.min(59, parseInt(p[2], 10) || 0);
+  }
+  function certFit(ctx, text, weight, family, maxSize, maxW) {
+    var size = maxSize;
+    ctx.font = weight + ' ' + size + 'px ' + family;
+    var w = ctx.measureText(text).width;
+    if (w > maxW && w > 0 && maxW > 0) {
+      size = Math.max(10, Math.floor(size * maxW / w));
+      ctx.font = weight + ' ' + size + 'px ' + family;
+    }
+    return size;
+  }
+  function certDdayLabel(iso) { var n = daysTo(iso); return n > 0 ? ('D-' + n) : (n === 0 ? 'D-DAY' : ('D+' + (-n))); }
+
+  function certSave() {
+    try {
+      sessionStorage.setItem('rk_cert_state', JSON.stringify({
+        sub: cert.sub, st: cert.st, dd: cert.dd, ddayId: cert.ddayId,
+        customOn: cert.customOn, customName: cert.customName, customDate: cert.customDate,
+        f: {
+          stKm: el('stKm').value, stTime: el('stTime').value, stDate: el('stDate').value, stMemo: el('stMemo').value,
+          ddKm: el('ddKm').value, ddTime: el('ddTime').value, ddMemo: el('ddMemo').value
+        }
+      }));
+    } catch (e) {}
+  }
+  function certLoad() {
+    if (cert.loaded) return;
+    cert.loaded = true;
+    var o = null;
+    try { o = JSON.parse(sessionStorage.getItem('rk_cert_state') || 'null'); } catch (e) {}
+    if (o) {
+      if (o.sub === 'sticker' || o.sub === 'dday') cert.sub = o.sub;
+      if (o.st) cert.st = {
+        theme: ['white', 'black', 'red'].indexOf(o.st.theme) >= 0 ? o.st.theme : 'white',
+        layout: ['stack', 'bar', 'mini'].indexOf(o.st.layout) >= 0 ? o.st.layout : 'stack'
+      };
+      if (o.dd) cert.dd = {
+        style: ['light', 'dark', 'badge'].indexOf(o.dd.style) >= 0 ? o.dd.style : 'light',
+        ratio: o.dd.ratio === 'feed' ? 'feed' : 'story',
+        wm: o.dd.wm !== false, log: o.dd.log !== false
+      };
+      if (typeof o.ddayId === 'string' && o.ddayId) cert.ddayId = o.ddayId;
+      cert.customOn = !!o.customOn;
+      if (typeof o.customName === 'string') cert.customName = o.customName;
+      if (typeof o.customDate === 'string') cert.customDate = o.customDate;
+      if (o.f) {
+        if (typeof o.f.stKm === 'string' && o.f.stKm !== '') el('stKm').value = o.f.stKm;
+        if (typeof o.f.stTime === 'string' && o.f.stTime !== '') el('stTime').value = o.f.stTime;
+        if (typeof o.f.stDate === 'string' && o.f.stDate) el('stDate').value = o.f.stDate;
+        if (typeof o.f.stMemo === 'string') el('stMemo').value = o.f.stMemo;
+        if (typeof o.f.ddKm === 'string') el('ddKm').value = o.f.ddKm;
+        if (typeof o.f.ddTime === 'string') el('ddTime').value = o.f.ddTime;
+        if (typeof o.f.ddMemo === 'string') el('ddMemo').value = o.f.ddMemo;
+      }
+    }
+    if (!el('stDate').value) el('stDate').value = certIsoToday();
+  }
+
+  function certRaceList() {
+    var out = [];
+    selectedRaces().forEach(function (r) { out.push({ id: r.id, name: r.name, date: r.date, city: r.city || '', goal: goalOf(r) }); });
+    if (!out.length) {
+      var tIso = certIsoToday();
+      var up = BASE.filter(function (r) { return r.date && r.date >= tIso; }).sort(byDate);
+      var pref = up.filter(function (r) { return String(r.name || '').indexOf('2027 서울마라톤') >= 0; });
+      if (!pref.length) pref = up.filter(function (r) { return String(r.name || '').indexOf('서울마라톤') >= 0; });
+      var restAll = up.filter(function (r) { return (!r.courses || r.courses.indexOf('풀') >= 0) && pref.indexOf(r) < 0; });
+      var rest = restAll.filter(function (r) { return r.region === 'domestic'; }).concat(restAll.filter(function (r) { return r.region !== 'domestic'; })).slice(0, 8);
+      pref.concat(rest).forEach(function (r) { out.push({ id: r.id, name: r.name, date: r.date, city: r.city || '', goal: goalOf(r) }); });
+    }
+    return out;
+  }
+  function certDdayResolve() {
+    if (cert.ddayId === '__custom') {
+      var nm = ((el('ddCustomName') && el('ddCustomName').value) || cert.customName || '').trim() || '나의 마라톤';
+      var dt = (el('ddCustomDate') && el('ddCustomDate').value) || cert.customDate || '';
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(dt)) return null;
+      return { id: '__custom', name: nm, date: dt, city: '', goal: '', label: certDdayLabel(dt) };
+    }
+    var list = certRaceList();
+    for (var i = 0; i < list.length; i++) {
+      if (list[i].id === cert.ddayId) { list[i].label = certDdayLabel(list[i].date); return list[i]; }
+    }
+    return null;
+  }
+  function certFillRaceSelect() {
+    var sl = el('ddRace'); if (!sl) return;
+    var list = certRaceList();
+    var nc = el('ddCustomName'), nd = el('ddCustomDate');
+    if (!list.length) {
+      var prev = cert.ddayId;
+      sl.innerHTML = '<option value="">대회를 불러오는 중이에요</option><option value="__custom">직접 입력 (대회 이름·날짜)</option>';
+      sl.value = prev === '__custom' ? '__custom' : '';
+      if (prev !== '__custom') cert.ddayId = '';
+      var isC0 = cert.ddayId === '__custom';
+      el('ddCustomNameWrap').hidden = !isC0;
+      el('ddCustomDateWrap').hidden = !isC0;
+      if (isC0) {
+        if (nc && nc.value !== cert.customName) nc.value = cert.customName;
+        if (nd && nd.value !== cert.customDate) nd.value = cert.customDate;
+      }
+      return;
+    }
+    var ids = list.map(function (x) { return x.id; });
+    var cur = cert.ddayId;
+    if (cur !== '__custom' || !cert.customOn) {
+      if (ids.indexOf(cur) < 0) {
+        var mid = mainId();
+        cur = (mid && ids.indexOf(mid) >= 0) ? mid : ids[0];
+      }
+    }
+    cert.ddayId = cur;
+    var mid2 = mainId();
+    sl.innerHTML = list.map(function (x) {
+      return '<option value="' + esc(x.id) + '">' + (x.id === mid2 ? '★ ' : '') + esc(x.name) + ' · ' + esc(x.date) + '</option>';
+    }).join('') + '<option value="__custom">직접 입력 (대회 이름·날짜)</option>';
+    sl.value = cert.ddayId;
+    var isC = cert.ddayId === '__custom';
+    cert.customOn = isC;
+    el('ddCustomNameWrap').hidden = !isC;
+    el('ddCustomDateWrap').hidden = !isC;
+    if (isC) {
+      if (nc && nc.value !== cert.customName) nc.value = cert.customName;
+      if (nd && nd.value !== cert.customDate) nd.value = cert.customDate;
+    }
+  }
+  function certStickerData() {
+    var km = parseFloat(el('stKm').value);
+    var sec = certParseTime(el('stTime').value);
+    var ok = isFinite(km) && km > 0 && km <= 500 && sec > 0;
+    return { ok: ok, km: km, sec: sec, pace: ok ? sec / km : 0, date: el('stDate').value || '', memo: (el('stMemo').value || '').trim() };
+  }
+  function certDdayLogData() {
+    var kmRaw = (el('ddKm').value || '').trim();
+    var km = parseFloat(kmRaw);
+    var hasKm = kmRaw !== '' && isFinite(km) && km > 0 && km <= 500;
+    var sec = certParseTime(el('ddTime').value);
+    var memo = (el('ddMemo').value || '').trim();
+    return { on: !!cert.dd.log, hasLog: !!cert.dd.log && (hasKm || sec > 0 || !!memo), km: hasKm ? km : 0, sec: sec, pace: (hasKm && sec > 0) ? sec / km : 0, memo: memo };
+  }
+
+  function certDrawStickerStack(ctx, W, H, T, d, kmTxt, paceTxt, timeTxt, dateTxt) {
+    var pad = 72, cw = W - pad * 2;
+    ctx.textBaseline = 'alphabetic';
+    ctx.textAlign = 'left';
+    ctx.font = '700 44px ' + CERT_COND;
+    ctx.fillStyle = T.sub;
+    ctx.fillText(dateTxt, pad, 108);
+    if (d.memo) {
+      var mSize = certFit(ctx, d.memo, '700', CERT_SANS, 40, cw - 330);
+      ctx.font = '700 ' + mSize + 'px ' + CERT_SANS;
+      ctx.textAlign = 'right';
+      ctx.fillStyle = T.ink;
+      ctx.fillText(d.memo, W - pad, 108);
+      ctx.textAlign = 'left';
+    }
+    ctx.font = '800 70px ' + CERT_COND;
+    var unitW = ctx.measureText('KM').width;
+    var numSize = certFit(ctx, kmTxt, '800', CERT_COND, 300, cw - unitW - 22);
+    ctx.fillStyle = T.ink;
+    ctx.font = '800 ' + numSize + 'px ' + CERT_COND;
+    ctx.fillText(kmTxt, pad, 408);
+    var numW = ctx.measureText(kmTxt).width;
+    ctx.font = '800 70px ' + CERT_COND;
+    ctx.fillStyle = T.unit;
+    ctx.fillText('KM', pad + numW + 14, 408);
+    ctx.fillStyle = T.rule;
+    ctx.fillRect(pad, 462, cw, 3);
+    ctx.font = '700 34px ' + CERT_SANS;
+    ctx.fillStyle = T.sub;
+    ctx.fillText('평균 페이스', pad, 548);
+    ctx.textAlign = 'right';
+    ctx.fillText('기록', W - pad, 548);
+    ctx.textAlign = 'left';
+    var pSize = certFit(ctx, paceTxt, '800', CERT_COND, 150, cw - 430);
+    ctx.font = '800 ' + pSize + 'px ' + CERT_COND;
+    ctx.fillStyle = T.ink;
+    ctx.fillText(paceTxt, pad, 700);
+    var pW = ctx.measureText(paceTxt).width;
+    ctx.font = '700 54px ' + CERT_COND;
+    ctx.fillStyle = T.unit;
+    ctx.fillText('/km', pad + pW + 10, 700);
+    var tSize = certFit(ctx, timeTxt, '800', CERT_COND, 140, 420);
+    ctx.font = '800 ' + tSize + 'px ' + CERT_COND;
+    ctx.fillStyle = T.ink;
+    ctx.textAlign = 'right';
+    ctx.fillText(timeTxt, W - pad, 700);
+    ctx.textAlign = 'left';
+    ctx.font = '800 36px ' + CERT_COND;
+    ctx.fillStyle = T.sub;
+    ctx.fillText('RUNKIT', pad, 792);
+  }
+
+  function certDrawStickerBar(ctx, W, H, T, d, kmTxt, paceTxt, timeTxt, dateTxt) {
+    var pad = 56, cw = W - pad * 2;
+    var blocks = [
+      { main: kmTxt, unit: 'KM', w: '800', s: 150, uw: '800', us: 58 },
+      { main: paceTxt, unit: '/km', w: '800', s: 124, uw: '700', us: 46 },
+      { main: timeTxt, w: '800', s: 112 },
+      { main: dateTxt, w: '700', s: 56, color: 'sub' }
+    ];
+    function blockW(b, scale) {
+      ctx.font = b.w + ' ' + (b.s * scale) + 'px ' + CERT_COND;
+      var w = ctx.measureText(b.main).width;
+      if (b.unit) {
+        ctx.font = (b.uw || '700') + ' ' + (b.us * scale) + 'px ' + CERT_COND;
+        w += 10 * scale + ctx.measureText(b.unit).width;
+      }
+      return w;
+    }
+    var gap = 40, sepW = 3, total = 0;
+    blocks.forEach(function (b) { total += blockW(b, 1); });
+    var sepTotal = (blocks.length - 1) * (sepW + gap * 2);
+    var scale = Math.min(1, (cw - sepTotal) / total);
+    var x = pad, midY = H / 2;
+    ctx.textBaseline = 'alphabetic';
+    blocks.forEach(function (b, i) {
+      if (i > 0) {
+        x += gap;
+        ctx.fillStyle = T.rule;
+        ctx.fillRect(x, midY - 62, sepW, 124);
+        x += sepW + gap;
+      }
+      var size = b.s * scale;
+      var base = midY + size * 0.35;
+      ctx.textAlign = 'left';
+      ctx.font = b.w + ' ' + size + 'px ' + CERT_COND;
+      ctx.fillStyle = b.color === 'sub' ? T.sub : T.ink;
+      ctx.fillText(b.main, x, base);
+      x += ctx.measureText(b.main).width;
+      if (b.unit) {
+        var us = b.us * scale;
+        ctx.font = (b.uw || '700') + ' ' + us + 'px ' + CERT_COND;
+        ctx.fillStyle = T.unit;
+        ctx.fillText(b.unit, x + 10 * scale, base);
+        x += 10 * scale + ctx.measureText(b.unit).width;
+      }
+    });
+  }
+
+  function certDrawStickerMini(ctx, W, H, T, d, kmTxt, paceTxt, timeTxt, dateTxt) {
+    var pad = 68, cw = W - pad * 2;
+    ctx.textBaseline = 'alphabetic';
+    ctx.textAlign = 'left';
+    ctx.font = '700 42px ' + CERT_COND;
+    ctx.fillStyle = T.sub;
+    ctx.fillText(dateTxt, pad, 96);
+    if (d.memo) {
+      var mSize = certFit(ctx, d.memo, '700', CERT_SANS, 38, cw - 330);
+      ctx.font = '700 ' + mSize + 'px ' + CERT_SANS;
+      ctx.textAlign = 'right';
+      ctx.fillStyle = T.ink;
+      ctx.fillText(d.memo, W - pad, 96);
+      ctx.textAlign = 'left';
+    }
+    ctx.font = '800 64px ' + CERT_COND;
+    var unitW = ctx.measureText('KM').width;
+    var numSize = certFit(ctx, kmTxt, '800', CERT_COND, 330, cw - unitW - 20);
+    ctx.font = '800 ' + numSize + 'px ' + CERT_COND;
+    ctx.fillStyle = T.ink;
+    ctx.fillText(kmTxt, pad, 372);
+    var numW = ctx.measureText(kmTxt).width;
+    ctx.font = '800 64px ' + CERT_COND;
+    ctx.fillStyle = T.unit;
+    ctx.fillText('KM', pad + numW + 12, 372);
+    var pSize = certFit(ctx, paceTxt, '800', CERT_COND, 100, cw - 260);
+    ctx.font = '800 ' + pSize + 'px ' + CERT_COND;
+    ctx.fillStyle = T.ink;
+    ctx.fillText(paceTxt, pad, 488);
+    var pW = ctx.measureText(paceTxt).width;
+    ctx.font = '700 42px ' + CERT_COND;
+    ctx.fillStyle = T.unit;
+    ctx.fillText('/km', pad + pW + 8, 488);
+    ctx.font = '700 54px ' + CERT_COND;
+    ctx.fillStyle = T.sub;
+    ctx.textAlign = 'right';
+    ctx.fillText(timeTxt, W - pad, 488);
+    ctx.textAlign = 'left';
+    ctx.font = '700 30px ' + CERT_COND;
+    ctx.fillStyle = T.sub;
+    ctx.fillText('RUNKIT', pad, 542);
+  }
+
+  function drawSticker() {
+    var cv = el('stCanvas'); if (!cv) return;
+    var ctx = cv.getContext('2d');
+    var d = certStickerData();
+    var errEl = el('stErr'), live = el('stLivePace');
+    if (live) live.textContent = d.ok ? ('평균 페이스 ' + certPaceTxt(d.pace) + '/km') : '거리와 시간을 넣어 주세요';
+    cv.dataset.valid = d.ok ? '1' : '0';
+    if (errEl) { errEl.hidden = d.ok; if (!d.ok) errEl.textContent = '거리(0.1~500km)와 시간을 확인해 주세요.'; }
+    var T = ST_THEMES[cert.st.theme] || ST_THEMES.white;
+    var layout = cert.st.layout || 'stack';
+    var W = 1080, H = layout === 'bar' ? 300 : (layout === 'mini' ? 560 : 840);
+    cv.width = W; cv.height = H;
+    ctx.clearRect(0, 0, W, H);
+    if (!d.ok) return;
+    var kmTxt = certFmtKm(d.km);
+    var paceTxt = certPaceTxt(d.pace);
+    var timeTxt = pcFmtTime(d.sec);
+    var dateTxt = certDateDots(d.date);
+    if (layout === 'bar') certDrawStickerBar(ctx, W, H, T, d, kmTxt, paceTxt, timeTxt, dateTxt);
+    else if (layout === 'mini') certDrawStickerMini(ctx, W, H, T, d, kmTxt, paceTxt, timeTxt, dateTxt);
+    else certDrawStickerStack(ctx, W, H, T, d, kmTxt, paceTxt, timeTxt, dateTxt);
+  }
+
+  function certDrawDdayFull(ctx, W, H, style, info, log) {
+    var C = DD_STYLES[style] || DD_STYLES.light;
+    var story = H >= 1800;
+    var pad = 84, cw = W - pad * 2;
+    ctx.fillStyle = C.bg;
+    ctx.fillRect(0, 0, W, H);
+    ctx.textBaseline = 'alphabetic';
+    ctx.textAlign = 'left';
+    ctx.font = '700 44px ' + CERT_COND;
+    ctx.fillStyle = C.accent;
+    ctx.fillText('RACE DAY COUNTDOWN', pad, story ? 176 : 122);
+    var ddSize = certFit(ctx, info.label, '800', CERT_COND, story ? 470 : 330, cw);
+    ctx.font = '800 ' + ddSize + 'px ' + CERT_COND;
+    ctx.fillStyle = C.ink;
+    ctx.fillText(info.label, pad, story ? 600 : 428);
+    ctx.fillStyle = C.line;
+    ctx.fillRect(pad, story ? 672 : 486, cw, 4);
+    var nameSize = certFit(ctx, info.name, '800', CERT_SANS, story ? 84 : 66, cw);
+    ctx.font = '800 ' + nameSize + 'px ' + CERT_SANS;
+    ctx.fillStyle = C.ink;
+    ctx.fillText(info.name, pad, story ? 792 : 584);
+    var dateTxt = certDateDisplay(info.date) + (info.city ? ' · ' + info.city : '');
+    var dateSize = certFit(ctx, dateTxt, '700', CERT_COND, story ? 58 : 48, cw);
+    ctx.font = '700 ' + dateSize + 'px ' + CERT_COND;
+    ctx.fillStyle = C.sub;
+    ctx.fillText(dateTxt, pad, story ? 872 : 652);
+    if (info.goal) {
+      ctx.font = '700 54px ' + CERT_COND;
+      ctx.fillStyle = C.accent;
+      ctx.fillText('목표 ' + info.goal, pad, story ? 950 : 720);
+    }
+    if (log.hasLog) {
+      ctx.fillStyle = C.line;
+      ctx.fillRect(pad, story ? 1210 : 884, cw, 3);
+      ctx.font = '800 40px ' + CERT_SANS;
+      ctx.fillStyle = C.sub;
+      ctx.fillText('오늘 기록', pad, story ? 1280 : 944);
+      var rowBase = story ? 1410 : 1066;
+      var rowSize = story ? 116 : 100;
+      var leftTxt = log.km ? (certFmtKm(log.km) + ' KM') : '';
+      var rightTxt = log.sec ? pcFmtTime(log.sec) : '';
+      if (!leftTxt && rightTxt) { leftTxt = rightTxt; rightTxt = ''; }
+      if (leftTxt) {
+        ctx.font = '800 ' + rowSize + 'px ' + CERT_COND;
+        ctx.fillStyle = C.ink;
+        ctx.fillText(leftTxt, pad, rowBase);
+      }
+      if (rightTxt) {
+        ctx.textAlign = 'right';
+        ctx.font = '800 ' + rowSize + 'px ' + CERT_COND;
+        ctx.fillStyle = C.ink;
+        ctx.fillText(rightTxt, W - pad, rowBase);
+        ctx.textAlign = 'left';
+      }
+      var subBase = story ? 1488 : 1142;
+      if (log.pace) {
+        ctx.font = '700 46px ' + CERT_COND;
+        ctx.fillStyle = C.sub;
+        ctx.fillText('평균 페이스 ' + certPaceTxt(log.pace) + '/km', pad, subBase);
+      }
+      if (log.memo) {
+        var mSize = certFit(ctx, log.memo, '700', CERT_SANS, 44, cw - 400);
+        ctx.font = '700 ' + mSize + 'px ' + CERT_SANS;
+        ctx.fillStyle = C.ink;
+        ctx.textAlign = 'right';
+        ctx.fillText(log.memo, W - pad, subBase);
+        ctx.textAlign = 'left';
+      }
+    }
+    if (cert.dd.wm) {
+      ctx.font = '800 44px ' + CERT_COND;
+      ctx.fillStyle = C.wm;
+      ctx.textAlign = 'right';
+      ctx.fillText('RUNKIT', W - pad, story ? 1812 : 1272);
+      ctx.textAlign = 'left';
+    }
+  }
+
+  function certDrawDdayBadge(ctx, cv, info, log) {
+    var W = 1080, inset = 30, radius = 54, padX = 68;
+    if (!info) { cv.width = W; cv.height = 600; ctx.clearRect(0, 0, W, 600); return; }
+    var contentW = W - inset * 2 - padX * 2;
+    var heroH = 200;
+    var logH = log.hasLog ? (30 + 86 + 56) : 0;
+    var wmH = cert.dd.wm ? 52 : 0;
+    var padTop = 54, padBot = 46;
+    var panelH = padTop + heroH + logH + wmH + padBot;
+    var H = panelH + inset * 2;
+    cv.width = W; cv.height = H;
+    ctx.clearRect(0, 0, W, H);
+    var C = DD_STYLES.badge;
+    ctx.beginPath();
+    ctx.moveTo(inset + radius, inset);
+    ctx.arcTo(inset + W - inset * 2, inset, inset + W - inset * 2, inset + panelH, radius);
+    ctx.arcTo(inset + W - inset * 2, inset + panelH, inset, inset + panelH, radius);
+    ctx.arcTo(inset, inset + panelH, inset, inset, radius);
+    ctx.arcTo(inset, inset, inset + W - inset * 2, inset, radius);
+    ctx.closePath();
+    ctx.fillStyle = C.panel; ctx.fill();
+    ctx.lineWidth = 3; ctx.strokeStyle = C.stroke; ctx.stroke();
+    var x0 = inset + padX, rx = W - inset - padX;
+    ctx.textBaseline = 'alphabetic';
+    ctx.textAlign = 'left';
+    var size = certFit(ctx, info.label, '800', CERT_COND, 196, contentW - 430);
+    ctx.font = '800 ' + size + 'px ' + CERT_COND;
+    ctx.fillStyle = C.ink;
+    ctx.fillText(info.label, x0, inset + padTop + 168);
+    var nameSize = certFit(ctx, info.name, '800', CERT_SANS, 46, 400);
+    ctx.textAlign = 'right';
+    ctx.font = '800 ' + nameSize + 'px ' + CERT_SANS;
+    ctx.fillStyle = C.ink;
+    ctx.fillText(info.name, rx, inset + padTop + 104);
+    var dateTxt = certDateDisplay(info.date) + (info.city ? ' · ' + info.city : '');
+    var dSize = certFit(ctx, dateTxt, '700', CERT_COND, 38, 400);
+    ctx.font = '700 ' + dSize + 'px ' + CERT_COND;
+    ctx.fillStyle = C.sub;
+    ctx.fillText(dateTxt, rx, inset + padTop + 154);
+    ctx.textAlign = 'left';
+    var y = inset + padTop + heroH;
+    if (log.hasLog) {
+      ctx.fillStyle = C.line;
+      ctx.fillRect(x0, y + 2, contentW, 3);
+      var rowBase = y + 30 + 74;
+      var leftTxt = log.km ? (certFmtKm(log.km) + ' KM') : '';
+      var rightTxt = log.sec ? pcFmtTime(log.sec) : '';
+      if (!leftTxt && rightTxt) { leftTxt = rightTxt; rightTxt = ''; }
+      if (leftTxt) { ctx.font = '800 74px ' + CERT_COND; ctx.fillStyle = C.ink; ctx.fillText(leftTxt, x0, rowBase); }
+      if (rightTxt) { ctx.textAlign = 'right'; ctx.font = '800 74px ' + CERT_COND; ctx.fillStyle = C.ink; ctx.fillText(rightTxt, rx, rowBase); ctx.textAlign = 'left'; }
+      var subBase = rowBase + 52;
+      if (log.pace) { ctx.font = '700 40px ' + CERT_COND; ctx.fillStyle = C.accent; ctx.fillText(certPaceTxt(log.pace) + '/km', x0, subBase); }
+      if (log.memo) {
+        var ms = certFit(ctx, log.memo, '700', CERT_SANS, 38, contentW - 240);
+        ctx.font = '700 ' + ms + 'px ' + CERT_SANS;
+        ctx.fillStyle = C.sub;
+        ctx.textAlign = 'right';
+        ctx.fillText(log.memo, rx, subBase);
+        ctx.textAlign = 'left';
+      }
+    }
+    if (cert.dd.wm) {
+      ctx.font = '700 32px ' + CERT_COND;
+      ctx.fillStyle = C.wm;
+      ctx.textAlign = 'right';
+      ctx.fillText('RUNKIT', rx, inset + panelH - padBot + 30);
+      ctx.textAlign = 'left';
+    }
+  }
+
+  function drawDdayCard() {
+    var cv = el('ddCanvas'); if (!cv) return;
+    var ctx = cv.getContext('2d');
+    var info = certDdayResolve();
+    var log = certDdayLogData();
+    var errEl = el('ddErr'), noteEl = el('ddPreviewNote'), ddayOut = el('ddDdayOut');
+    if (ddayOut) ddayOut.textContent = info ? info.label : '날짜 확인';
+    cv.dataset.valid = info ? '1' : '0';
+    if (errEl) { errEl.hidden = !!info; if (!info) errEl.textContent = '대회 이름과 날짜를 넣어 주세요.'; }
+    var style = cert.dd.style || 'light';
+    if (noteEl) noteEl.textContent = style === 'badge' ? '투명 PNG · 내용에 맞춰 자동 크기' : (cert.dd.ratio === 'feed' ? '1080×1350 PNG' : '1080×1920 PNG');
+    if (style === 'badge') { certDrawDdayBadge(ctx, cv, info, log); return; }
+    var W = 1080, H = cert.dd.ratio === 'feed' ? 1350 : 1920;
+    cv.width = W; cv.height = H;
+    ctx.clearRect(0, 0, W, H);
+    if (!info) return;
+    certDrawDdayFull(ctx, W, H, style, info, log);
+  }
+
+  function certFileStamp(kind) {
+    if (kind === 'st') { var d = el('stDate').value; if (/^\d{4}-\d{2}-\d{2}$/.test(d)) return d.replace(/-/g, ''); }
+    return certIsoToday().replace(/-/g, '');
+  }
+  function certSyncPng(kind) {
+    var kinds = kind ? [kind] : ['st', 'dd'];
+    kinds.forEach(function (k) {
+      var cv = el(k === 'st' ? 'stCanvas' : 'ddCanvas');
+      var a = el(k === 'st' ? 'stSaveBtn' : 'ddSaveBtn');
+      if (!cv || !a) return;
+      var seq = ++cert.pngSeq[k];
+      a.setAttribute('download', 'runkit-' + (k === 'st' ? 'sticker' : 'dday') + '-' + certFileStamp(k) + '.png');
+      if (cv.dataset.valid !== '1') {
+        a.setAttribute('aria-disabled', 'true');
+        a.removeAttribute('href');
+        return;
+      }
+      a.setAttribute('aria-disabled', 'false');
+      var done = function (blob) {
+        if (seq !== cert.pngSeq[k]) return;
+        if (!blob) { try { a.setAttribute('href', cv.toDataURL('image/png')); } catch (e) {} return; }
+        if (cert.urls[k]) { try { URL.revokeObjectURL(cert.urls[k]); } catch (e) {} }
+        cert.urls[k] = URL.createObjectURL(blob);
+        a.setAttribute('href', cert.urls[k]);
+      };
+      try {
+        if (cv.toBlob) cv.toBlob(done, 'image/png');
+        else done(null);
+      } catch (e) { done(null); }
+    });
+  }
+
+  function certRefreshHero() {
+    var d = certStickerData();
+    var hp = el('certHeroPace'); if (hp) hp.textContent = d.ok ? certPaceTxt(d.pace) : '–';
+    var info = certDdayResolve();
+    var hd = el('certHeroDday'); if (hd) hd.textContent = info ? info.label : '–';
+    var hr = el('certHeroRace'); if (hr) hr.textContent = info ? info.name : '대회를 골라 주세요';
+    var po = el('ddPaceOut');
+    if (po) {
+      var lg = certDdayLogData();
+      po.textContent = lg.pace ? ('평균 페이스 ' + certPaceTxt(lg.pace) + '/km') : (lg.on ? '거리와 시간을 넣으면 평균 페이스를 계산해요' : '오늘 기록 없이 D-DAY만 담아요');
+    }
+  }
+
+  function renderCert() {
+    if (!el('panel-cert')) return;
+    document.querySelectorAll('[data-certtab]').forEach(function (b) {
+      b.setAttribute('aria-selected', b.getAttribute('data-certtab') === cert.sub ? 'true' : 'false');
+    });
+    el('cert-panel-sticker').hidden = cert.sub !== 'sticker';
+    el('cert-panel-dday').hidden = cert.sub !== 'dday';
+    function seg(sel, attr, val) {
+      document.querySelectorAll(sel).forEach(function (b) {
+        var on = b.getAttribute(attr) === val;
+        b.classList.toggle('on', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+    }
+    seg('[data-sttheme]', 'data-sttheme', cert.st.theme);
+    seg('[data-stlayout]', 'data-stlayout', cert.st.layout);
+    seg('[data-ddstyle]', 'data-ddstyle', cert.dd.style);
+    seg('[data-ddratio]', 'data-ddratio', cert.dd.ratio);
+    var lt = el('ddLogToggle');
+    if (lt) { lt.setAttribute('aria-pressed', cert.dd.log ? 'true' : 'false'); lt.textContent = cert.dd.log ? '포함' : '제외'; }
+    var wt = el('ddWmToggle');
+    if (wt) { wt.setAttribute('aria-pressed', cert.dd.wm ? 'true' : 'false'); wt.textContent = cert.dd.wm ? '표시' : '숨김'; }
+    var lf = el('ddLogFields'); if (lf) lf.hidden = !cert.dd.log;
+    var stWrap = el('stPreviewWrap');
+    if (stWrap) stWrap.classList.toggle('is-dark-bg', cert.st.theme !== 'black');
+    var ddWrap = el('ddPreviewWrap');
+    if (ddWrap) ddWrap.classList.toggle('is-dark-bg', cert.dd.style === 'badge');
+    certFillRaceSelect();
+    certRefreshHero();
+    drawSticker();
+    drawDdayCard();
+    certSyncPng();
+  }
+
+  function certOnStickerChange() { certSave(); certRefreshHero(); drawSticker(); certSyncPng('st'); }
+  function certOnDdayChange() { certSave(); certRefreshHero(); drawDdayCard(); certSyncPng('dd'); }
+  function certHookFonts() {
+    if (cert.fontsHooked) return;
+    cert.fontsHooked = true;
+    try {
+      if (document.fonts && document.fonts.ready && document.fonts.ready.then) {
+        document.fonts.ready.then(function () { drawSticker(); drawDdayCard(); certSyncPng(); });
+      }
+    } catch (e) {}
+  }
+  function certBind() {
+    ['stKm', 'stTime', 'stMemo'].forEach(function (id) {
+      var e = el(id); if (e) e.addEventListener('input', certOnStickerChange);
+    });
+    var sd = el('stDate');
+    if (sd) { sd.addEventListener('input', certOnStickerChange); sd.addEventListener('change', certOnStickerChange); }
+    ['ddKm', 'ddTime', 'ddMemo'].forEach(function (id) {
+      var e = el(id); if (e) e.addEventListener('input', certOnDdayChange);
+    });
+    var cn = el('ddCustomName');
+    if (cn) cn.addEventListener('input', function () { cert.customName = cn.value; certOnDdayChange(); });
+    var cd = el('ddCustomDate');
+    if (cd) { var fc = function () { cert.customDate = cd.value; certOnDdayChange(); }; cd.addEventListener('input', fc); cd.addEventListener('change', fc); }
+    var rs = el('ddRace');
+    if (rs) rs.addEventListener('change', function () {
+      cert.ddayId = rs.value;
+      cert.customOn = rs.value === '__custom';
+      certSave();
+      renderCert();
+    });
+    var stA = el('stSaveBtn');
+    if (stA) stA.addEventListener('click', function (ev) {
+      if (stA.getAttribute('aria-disabled') === 'true') { ev.preventDefault(); toast('거리와 시간을 먼저 확인해 주세요'); return; }
+      if (!stA.getAttribute('href')) { try { stA.setAttribute('href', el('stCanvas').toDataURL('image/png')); } catch (e) {} }
+      toast('투명 PNG 준비됐어요');
+    });
+    var ddA = el('ddSaveBtn');
+    if (ddA) ddA.addEventListener('click', function (ev) {
+      if (ddA.getAttribute('aria-disabled') === 'true') { ev.preventDefault(); toast('대회 날짜를 먼저 확인해 주세요'); return; }
+      if (!ddA.getAttribute('href')) { try { ddA.setAttribute('href', el('ddCanvas').toDataURL('image/png')); } catch (e) {} }
+      toast('인증 카드 PNG 준비됐어요');
+    });
+    certHookFonts();
+  }
+
   /* ---------- actions ---------- */
   function deleteCustom(id) {
     lsDel('rk_custom_' + id);
@@ -3492,7 +4320,7 @@ button { cursor: pointer; }
   }
 
   /* ---------- events ---------- */
-  var CLICK_SEL = '[data-openurl],[data-closelink],[data-closeshoesheet],[data-retryraces],[data-wxretry],[data-goto],[data-tab],[data-sub],[data-hotcat],[data-shoecat],[data-shoepick],[data-f],[data-m],[data-alert],[data-main],[data-setmain],[data-unsel],[data-pick],[data-open],[data-hcourse],[data-course],[data-delcustom],[data-bqg],[data-bqraces],[data-bqshare],[data-pcmode],[data-pcdist],[data-pcsplit],[data-pctime],[data-pcp],[data-wrreg],[data-wrq],[data-wrmode],[data-wrgender],[data-wrdate],[data-wrhr]';
+  var CLICK_SEL = '[data-openurl],[data-closelink],[data-closeshoesheet],[data-retryraces],[data-wxretry],[data-goto],[data-tab],[data-sub],[data-hotcat],[data-shoecat],[data-shoepick],[data-f],[data-m],[data-alert],[data-main],[data-setmain],[data-unsel],[data-pick],[data-open],[data-hcourse],[data-course],[data-delcustom],[data-bqg],[data-bqraces],[data-bqshare],[data-pcmode],[data-pcdist],[data-pcsplit],[data-pctime],[data-pcp],[data-wrreg],[data-wrq],[data-wrmode],[data-wrgender],[data-wrdate],[data-wrhr],[data-pbsub],[data-certtab],[data-sttheme],[data-stlayout],[data-ddstyle],[data-ddratio],[data-certlog],[data-certwm]';
 
   document.addEventListener('click', function (e) {
     if (e.target && e.target.id === 'linkSheet') { closeLinkSheet(); return; }
@@ -3532,6 +4360,26 @@ button { cursor: pointer; }
       return;
     }
 
+    if (t.hasAttribute('data-pbsub')) { setPaceBqSub(t.getAttribute('data-pbsub')); return; }
+    if (t.hasAttribute('data-certtab')) { cert.sub = t.getAttribute('data-certtab') === 'dday' ? 'dday' : 'sticker'; certSave(); renderCert(); return; }
+    if (t.hasAttribute('data-sttheme')) {
+      var vSt = t.getAttribute('data-sttheme');
+      if (['white', 'black', 'red'].indexOf(vSt) >= 0) cert.st.theme = vSt;
+      certSave(); renderCert(); return;
+    }
+    if (t.hasAttribute('data-stlayout')) {
+      var vSl = t.getAttribute('data-stlayout');
+      if (['stack', 'bar', 'mini'].indexOf(vSl) >= 0) cert.st.layout = vSl;
+      certSave(); renderCert(); return;
+    }
+    if (t.hasAttribute('data-ddstyle')) {
+      var vDs = t.getAttribute('data-ddstyle');
+      if (['light', 'dark', 'badge'].indexOf(vDs) >= 0) cert.dd.style = vDs;
+      certSave(); renderCert(); return;
+    }
+    if (t.hasAttribute('data-ddratio')) { cert.dd.ratio = t.getAttribute('data-ddratio') === 'feed' ? 'feed' : 'story'; certSave(); renderCert(); return; }
+    if (t.hasAttribute('data-certlog')) { cert.dd.log = !cert.dd.log; certSave(); renderCert(); return; }
+    if (t.hasAttribute('data-certwm')) { cert.dd.wm = !cert.dd.wm; certSave(); renderCert(); return; }
     if (t.hasAttribute('data-goto')) { switchTab(t.getAttribute('data-goto')); return; }
     if (t.hasAttribute('data-tab')) { switchTab(t.getAttribute('data-tab')); return; }
     if (t.hasAttribute('data-sub')) { setRaceSub(t.getAttribute('data-sub')); return; }
@@ -3830,6 +4678,9 @@ button { cursor: pointer; }
     renderHot();
     renderShoes();
     renderAllCore();
+    certLoad();
+    certBind();
+    renderCert();
     switchTab('wear');
     loadRaces();
     wxLoad(wr.regionId, false);

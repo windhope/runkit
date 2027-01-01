@@ -5,14 +5,13 @@ Pickle 미니앱 **런킷**을 누구나 브라우저에서 열 수 있는 **독
 
 - 「날씨」: **Open-Meteo**(무료·키 불필요·CORS 허용)에서 실시간 날씨·시간별 기온·3일 예보를, Open-Meteo Air Quality에서 PM10·PM2.5를 받아 러닝 복장을 추천
 - 「대회」: `data/races.json` 165개 대회 — D-DAY, 검색·필터, 내 대회 담기(브라우저 `localStorage`), 월 버튼 줄 위 「최근 업데이트」 텍스트 박스(`updatedAt`/`updateTag`/`updateNote` 가 있는 최신 변경 대회)
-- 「페이스」: 페이스 계산기(기록↔페이스, 스플릿)
-- 「BQ」: 보스턴 마라톤 BQ 판독기
+- 「페이스·BQ」: 안에서 「페이스 계산기」(기록↔페이스, 스플릿) | 「보스턴 BQ」 판독기를 전환
+- 「인증」: 안에서 「투명 스티커」(기록 스티커 PNG — 화이트·블랙·레드 포인트 / 세로형·가로형·숫자 미니멀) | 「D-DAY 카드」(내 대회 또는 직접 입력 D-DAY + 오늘 기록 인증 카드 PNG — 화이트·레드·다크 트랙·투명 뱃지, 스토리 9:16·피드 4:5)를 기기 안 캔버스로 그려 저장
 - 「러닝화」: 17종(중국신발 포함) 비교 + 상단 주황색 **내 신발 사이즈** 바 + 외부 최저가 검색 링크
 - 「업데이트 소식」 시트: `data/updates.json`을 실행 중에 불러옴
 - 「핫코스」: 날씨 탭에서 진입 시 항상 맨 위부터
 
-> 원본 Pickle 미니앱(`work/marathon-dday-2027/`, `mini-apps/marathon-dday-2027/`)은 **손대지 않았습니다.**
-> `index.html`은 원본 `template.html`을 읽어 `tools/build.py`가 변환해 만든 사본입니다.
+> Pickle 미니앱 원본은 `work/marathon-dday-2027/template.html` 이고, `index.html`은 그 `template.html`을 읽어 `tools/build.py`가 변환해 만든 사본입니다.
 
 ---
 
