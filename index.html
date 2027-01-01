@@ -5206,7 +5206,11 @@ button.cert-save { width: 100%; font-family: inherit; -webkit-appearance: none; 
     cert.exp = null;
     certShowExpMsg(which, '소리 없이 다시 시도 중… (' + (why || 'start') + ')', false);
     toast('소리 없이 다시 시도할게요…');
-    certVideoExport(which, { noAudio: true });
+    try {
+      certVideoExport(which, { noAudio: true });
+    } catch (e) {
+      certExportFail(which, '합성 오류: ' + ((e && e.message) ? e.message : String(e)), 'err');
+    }
   }
   function certVideoExportCancel() {
     var exp = cert.exp;
